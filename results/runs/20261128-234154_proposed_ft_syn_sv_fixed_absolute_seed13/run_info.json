@@ -1,0 +1,30 @@
+{
+  "started": "2026-11-28T23:41:54",
+  "config_file": "D:\\SenseShift_A3\\clone\\configs\\default.yaml",
+  "command": "D:\\SenseShift_A3\\clone\\src\\proposed.py recluster --run results/runs/20261115-121844_proposed_ft_syn_sv_seed13 --set seed=13 --set clustering.threshold_selection=fixed",
+  "git": {
+    "commit": "30965fb0c6efa67508db3ead8de756e2f7a7df8c",
+    "uncommitted_changes": true
+  },
+  "data_fingerprint": "ac3c4874234f570e227bb9879c18db3c27da4cd7d40474b7b93dd5bd3eb109c8",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "executable": "D:\\SenseShift_A3\\.venv\\Scripts\\python.exe",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scipy": "1.16.3",
+      "sklearn": "1.6.1",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.20.2",
+      "bcubed": "unknown",
+      "yaml": "6.0.4"
+    },
+    "cuda_available": false,
+    "gpu": null,
+    "cuda_version": null
+  },
+  "system": "proposed_ft_syn_sv_fixed_absolute",
+  "vectors_from": "results\\runs\\20261115-121844_proposed_ft_syn_sv_seed13"
+}

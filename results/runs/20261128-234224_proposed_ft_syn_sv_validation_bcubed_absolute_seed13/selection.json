@@ -1,0 +1,174 @@
+{
+  "system": "proposed_ft_syn_sv_validation_bcubed_absolute",
+  "subtask2_mode": "absolute",
+  "subtask2_all_modes_macro_f1 (test words; ablation only, not used for choices)": {
+    "absolute": 0.5301823558553468,
+    "rank": 0.49009782934954665,
+    "cluster": 0.2711974696072792
+  },
+  "clustering_method": "agglomerative",
+  "clustering_selection": "validation_bcubed",
+  "per_test_word": {
+    "dumpa": {
+      "fold": 0,
+      "validation_word": "exportera",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.2589,
+        "min_size": 5,
+        "val_f1": 0.9501638258228038,
+        "n_clusters": 3
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7348,
+        "rank_threshold": 0.7,
+        "cluster_chosen": 2
+      }
+    },
+    "exportera": {
+      "fold": 1,
+      "validation_word": "fru",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.325,
+        "min_size": 30,
+        "val_f1": 0.8959003637519366,
+        "n_clusters": 1
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7851,
+        "rank_threshold": 0.7,
+        "cluster_chosen": 0
+      }
+    },
+    "fru": {
+      "fold": 2,
+      "validation_word": "fröken",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.3402,
+        "min_size": 30,
+        "val_f1": 0.818799240432997,
+        "n_clusters": 1
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7872,
+        "rank_threshold": 0.7,
+        "cluster_chosen": 0
+      }
+    },
+    "fröken": {
+      "fold": 3,
+      "validation_word": "förort",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.3519,
+        "min_size": 30,
+        "val_f1": 0.8043147070716155,
+        "n_clusters": 1
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7444,
+        "rank_threshold": 0.8,
+        "cluster_chosen": 0
+      }
+    },
+    "förort": {
+      "fold": 4,
+      "validation_word": "herre",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.5191,
+        "min_size": 30,
+        "val_f1": 0.8148517605644081,
+        "n_clusters": 1
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7343,
+        "rank_threshold": 0.8,
+        "cluster_chosen": 0
+      }
+    },
+    "herre": {
+      "fold": 5,
+      "validation_word": "kvinna",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.3409,
+        "min_size": 30,
+        "val_f1": 0.7867069117564337,
+        "n_clusters": 1
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7873,
+        "rank_threshold": 0.7,
+        "cluster_chosen": 0
+      }
+    },
+    "kvinna": {
+      "fold": 6,
+      "validation_word": "motiv",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.2712,
+        "min_size": 30,
+        "val_f1": 0.9158574928192789,
+        "n_clusters": 1
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7669,
+        "rank_threshold": 0.75,
+        "cluster_chosen": 0
+      }
+    },
+    "motiv": {
+      "fold": 7,
+      "validation_word": "skär",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.3348,
+        "min_size": 15,
+        "val_f1": 0.614214159178323,
+        "n_clusters": 2
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7423,
+        "rank_threshold": 0.65,
+        "cluster_chosen": 0
+      }
+    },
+    "skär": {
+      "fold": 8,
+      "validation_word": "suga",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.254,
+        "min_size": 5,
+        "val_f1": 0.5773480451499042,
+        "n_clusters": 3
+      },
+      "subtask2": {
+        "absolute_threshold": 0.786,
+        "rank_threshold": 0.7,
+        "cluster_chosen": 0
+      }
+    },
+    "suga": {
+      "fold": 9,
+      "validation_word": "dumpa",
+      "clustering": {
+        "mode": "validation_bcubed",
+        "threshold": 0.4765,
+        "min_size": 30,
+        "val_f1": 0.849245005324675,
+        "n_clusters": 1
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7868,
+        "rank_threshold": 0.7,
+        "cluster_chosen": 0
+      }
+    }
+  },
+  "vectors_from": "results\\runs\\20261115-121844_proposed_ft_syn_sv_seed13"
+}
