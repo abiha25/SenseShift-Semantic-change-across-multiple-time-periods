@@ -140,3 +140,20 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 - **Why:** Assignment 2 did not say how to average rho over seeds.
 - **Effect:** `results/summary/seed_comparisons.csv`; the single-seed tests in
   `comparisons.csv` are unchanged.
+
+### D12. E4 re-clustering run on a laptop CPU from the saved vectors (Person 2, 29 Nov 2026)
+- **What:** the E4 runs (`*_proposed_ft_syn_sv_kmeans_absolute_seed*` for all five seeds; the
+  `nine_words`, `fixed` and `validation_bcubed` rules for seeds 13, 87, 1234 and 2027) ran with
+  `python -m src.proposed recluster` on a Windows laptop (CPU; scipy 1.16.3, scikit-learn 1.6.1,
+  as on Colab and Kaggle) from the `vectors/` folders of the five main runs (Kaggle output of
+  the main-runs notebook; Assignment 2 Drive for seeds 42 and 13). The seed-42 rule runs are
+  the Assignment 2 ones.
+- **Check before use:** re-clustering each vectors folder with the default settings reproduced
+  the main run's 1a, 1b and Subtask 2 scores exactly for all five seeds, and APD exactly for
+  seeds 13, 42, 1234 and 2027. For seed 87 the APD values differ by at most 6e-8 (GPU vs CPU
+  float rounding); because the collapsed seed-87 vectors give several almost-tied APD values,
+  this swaps 6 of 65 ranks and moves APD rho from 0.055 to 0.056.
+- **Effect:** E4 only changes the clusters, so its 1a and 1b comparisons are unaffected. Its
+  APD differences for seed 87 (about 0.002) come from this rounding, not from the clustering;
+  Section 8.1 reports no APD result for E4. The vectors are not stored in the repository
+  (`.gitignore`); they stay on Kaggle and the Assignment 2 Drive.
