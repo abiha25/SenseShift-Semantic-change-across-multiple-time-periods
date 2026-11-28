@@ -26,13 +26,25 @@
     "42": "20261115-115607_proposed_frozen_seed42"
   },
   "proposed_ft_syn_sv_nine_words_absolute": {
-    "42": "20261115-115724_proposed_ft_syn_sv_nine_words_absolute_seed42"
+    "42": "20261115-115724_proposed_ft_syn_sv_nine_words_absolute_seed42",
+    "13": "20261128-233116_proposed_ft_syn_sv_nine_words_absolute_seed13",
+    "87": "20261128-234609_proposed_ft_syn_sv_nine_words_absolute_seed87",
+    "1234": "20261128-235511_proposed_ft_syn_sv_nine_words_absolute_seed1234",
+    "2027": "20261129-000541_proposed_ft_syn_sv_nine_words_absolute_seed2027"
   },
   "proposed_ft_syn_sv_fixed_absolute": {
-    "42": "20261115-121002_proposed_ft_syn_sv_fixed_absolute_seed42"
+    "42": "20261115-121002_proposed_ft_syn_sv_fixed_absolute_seed42",
+    "13": "20261128-234154_proposed_ft_syn_sv_fixed_absolute_seed13",
+    "87": "20261128-235205_proposed_ft_syn_sv_fixed_absolute_seed87",
+    "1234": "20261129-000132_proposed_ft_syn_sv_fixed_absolute_seed1234",
+    "2027": "20261129-001156_proposed_ft_syn_sv_fixed_absolute_seed2027"
   },
   "proposed_ft_syn_sv_validation_bcubed_absolute": {
-    "42": "20261115-121051_proposed_ft_syn_sv_validation_bcubed_absolute_seed42"
+    "42": "20261115-121051_proposed_ft_syn_sv_validation_bcubed_absolute_seed42",
+    "13": "20261128-234224_proposed_ft_syn_sv_validation_bcubed_absolute_seed13",
+    "87": "20261128-235231_proposed_ft_syn_sv_validation_bcubed_absolute_seed87",
+    "1234": "20261129-000201_proposed_ft_syn_sv_validation_bcubed_absolute_seed1234",
+    "2027": "20261129-001227_proposed_ft_syn_sv_validation_bcubed_absolute_seed2027"
   },
   "proposed_ft_syn_sv_validation_pairs_rank": {
     "42": "20261115-121651_proposed_ft_syn_sv_validation_pairs_rank_seed42"
@@ -96,5 +108,12 @@
     "87": "20261128-112943_proposed_ft_syn_sv_changejsd_seed87",
     "1234": "20261128-113025_proposed_ft_syn_sv_changejsd_seed1234",
     "2027": "20261128-113132_proposed_ft_syn_sv_changejsd_seed2027"
+  },
+  "proposed_ft_syn_sv_kmeans_absolute": {
+    "13": "20261128-233027_proposed_ft_syn_sv_kmeans_absolute_seed13",
+    "42": "20261128-233831_proposed_ft_syn_sv_kmeans_absolute_seed42",
+    "87": "20261128-234528_proposed_ft_syn_sv_kmeans_absolute_seed87",
+    "1234": "20261128-235427_proposed_ft_syn_sv_kmeans_absolute_seed1234",
+    "2027": "20261129-000457_proposed_ft_syn_sv_kmeans_absolute_seed2027"
   }
 }
