@@ -1,0 +1,294 @@
+{
+  "system": "proposed_ft_syn_sv_kmeans_absolute",
+  "subtask2_mode": "absolute",
+  "subtask2_all_modes_macro_f1 (test words; ablation only, not used for choices)": {
+    "absolute": 0.4551880465725411,
+    "rank": 0.4574174913087089,
+    "cluster": 0.3552584617420643
+  },
+  "clustering_method": "kmeans",
+  "clustering_selection": "kmeans_silhouette",
+  "per_test_word": {
+    "dumpa": {
+      "fold": 0,
+      "validation_word": "exportera",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 2,
+        "silhouette": 0.3930263857946097,
+        "silhouettes": {
+          "2": 0.3930263857946097,
+          "3": 0.36514778487493416,
+          "4": 0.3872477460646103,
+          "5": 0.2500078871428349,
+          "6": 0.21341602546027633,
+          "7": 0.22078201892694502,
+          "8": 0.20260650159941673,
+          "9": 0.20877237752475356,
+          "10": 0.193296945004386
+        },
+        "n_clusters": 2
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7474,
+        "rank_threshold": 0.8,
+        "cluster_chosen": 1
+      }
+    },
+    "exportera": {
+      "fold": 1,
+      "validation_word": "fru",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 2,
+        "silhouette": 0.3206872037127601,
+        "silhouettes": {
+          "2": 0.3206872037127601,
+          "3": 0.25676384042975187,
+          "4": 0.24680585889472673,
+          "5": 0.1909577318846721,
+          "6": 0.20318948782057478,
+          "7": 0.1675389745362379,
+          "8": 0.16167663196072507,
+          "9": 0.17557474514115048,
+          "10": 0.16380769787186378
+        },
+        "n_clusters": 2
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7688,
+        "rank_threshold": 0.7,
+        "cluster_chosen": 1
+      }
+    },
+    "fru": {
+      "fold": 2,
+      "validation_word": "fröken",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 4,
+        "silhouette": 0.1995648332793124,
+        "silhouettes": {
+          "2": 0.1923254195194796,
+          "3": 0.19807891121359092,
+          "4": 0.1995648332793124,
+          "5": 0.14497618178306845,
+          "6": 0.14986965759881277,
+          "7": 0.14592237227170773,
+          "8": 0.13980866208141438,
+          "9": 0.13739024589149054,
+          "10": 0.14688425982270145
+        },
+        "n_clusters": 4
+      },
+      "subtask2": {
+        "absolute_threshold": 0.8155,
+        "rank_threshold": 0.75,
+        "cluster_chosen": 0
+      }
+    },
+    "fröken": {
+      "fold": 3,
+      "validation_word": "förort",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 2,
+        "silhouette": 0.2468602019079776,
+        "silhouettes": {
+          "2": 0.2468602019079776,
+          "3": 0.21546561584708793,
+          "4": 0.23409441886210217,
+          "5": 0.20504035571393364,
+          "6": 0.1757231805694167,
+          "7": 0.18625435532141266,
+          "8": 0.17191022220829205,
+          "9": 0.19049703990979502,
+          "10": 0.18271796512630525
+        },
+        "n_clusters": 2
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7484,
+        "rank_threshold": 0.7,
+        "cluster_chosen": 0
+      }
+    },
+    "förort": {
+      "fold": 4,
+      "validation_word": "herre",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 2,
+        "silhouette": 0.2323915480777135,
+        "silhouettes": {
+          "2": 0.2323915480777135,
+          "3": 0.1844451031546589,
+          "4": 0.1669599834969583,
+          "5": 0.13600671444897017,
+          "6": 0.15820287548704465,
+          "7": 0.17279877035244326,
+          "8": 0.13766291291987118,
+          "9": 0.13067894164715804,
+          "10": 0.15393042119133554
+        },
+        "n_clusters": 2
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7914,
+        "rank_threshold": 0.75,
+        "cluster_chosen": 1
+      }
+    },
+    "herre": {
+      "fold": 5,
+      "validation_word": "kvinna",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 3,
+        "silhouette": 0.39506653395908353,
+        "silhouettes": {
+          "2": 0.3496356912181884,
+          "3": 0.39506653395908353,
+          "4": 0.2972107541552269,
+          "5": 0.28004925696043287,
+          "6": 0.2761839147563406,
+          "7": 0.2580102109342066,
+          "8": 0.2664540913480855,
+          "9": 0.19537160090378544,
+          "10": 0.19965732300395317
+        },
+        "n_clusters": 3
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7624,
+        "rank_threshold": 0.6,
+        "cluster_chosen": 2
+      }
+    },
+    "kvinna": {
+      "fold": 6,
+      "validation_word": "motiv",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 2,
+        "silhouette": 0.22422219605746735,
+        "silhouettes": {
+          "2": 0.22422219605746735,
+          "3": 0.1728696465108283,
+          "4": 0.17466940971694048,
+          "5": 0.18420889078906946,
+          "6": 0.17204146523695682,
+          "7": 0.16698819926525194,
+          "8": 0.17312558000422795,
+          "9": 0.16014485585845462,
+          "10": 0.12506834481286902
+        },
+        "n_clusters": 2
+      },
+      "subtask2": {
+        "absolute_threshold": 0.8341,
+        "rank_threshold": 0.75,
+        "cluster_chosen": 0
+      }
+    },
+    "motiv": {
+      "fold": 7,
+      "validation_word": "skär",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 2,
+        "silhouette": 0.46696666259764485,
+        "silhouettes": {
+          "2": 0.46696666259764485,
+          "3": 0.2808038259641374,
+          "4": 0.2779490118774433,
+          "5": 0.24036948002461023,
+          "6": 0.17372397552167648,
+          "7": 0.17921893287411034,
+          "8": 0.17609853248106777,
+          "9": 0.1773193986889116,
+          "10": 0.15105015244572154
+        },
+        "n_clusters": 2
+      },
+      "subtask2": {
+        "absolute_threshold": 0.7177,
+        "rank_threshold": 0.75,
+        "cluster_chosen": 0
+      }
+    },
+    "skär": {
+      "fold": 8,
+      "validation_word": "suga",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 4,
+        "silhouette": 0.277831437162734,
+        "silhouettes": {
+          "2": 0.2702621625661762,
+          "3": 0.27668313530589445,
+          "4": 0.277831437162734,
+          "5": 0.26673784582001997,
+          "6": 0.25474673542287385,
+          "7": 0.2763983216011247,
+          "8": 0.2702503658302068,
+          "9": 0.22567227923413974,
+          "10": 0.2390948173844548
+        },
+        "n_clusters": 4
+      },
+      "subtask2": {
+        "absolute_threshold": 0.801,
+        "rank_threshold": 0.75,
+        "cluster_chosen": 1
+      }
+    },
+    "suga": {
+      "fold": 9,
+      "validation_word": "dumpa",
+      "clustering": {
+        "mode": "kmeans_silhouette",
+        "threshold": null,
+        "min_size": null,
+        "k": 2,
+        "silhouette": 0.5931805808115637,
+        "silhouettes": {
+          "2": 0.5931805808115637,
+          "3": 0.3286829641122452,
+          "4": 0.3077527728987648,
+          "5": 0.24016408756759353,
+          "6": 0.23727220790935308,
+          "7": 0.2339851362375954,
+          "8": 0.22504797904293847,
+          "9": 0.2034864020366415,
+          "10": 0.21086107154494171
+        },
+        "n_clusters": 2
+      },
+      "subtask2": {
+        "absolute_threshold": 0.6625,
+        "rank_threshold": 0.8,
+        "cluster_chosen": 0
+      }
+    }
+  },
+  "vectors_from": "results\\runs\\20261124-080304_proposed_ft_syn_sv_seed1234"
+}
