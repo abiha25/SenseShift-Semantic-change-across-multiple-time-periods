@@ -157,3 +157,18 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   APD differences for seed 87 (about 0.002) come from this rounding, not from the clustering;
   Section 8.1 reports no APD result for E4. The vectors are not stored in the repository
   (`.gitignore`); they stay on Kaggle and the Assignment 2 Drive.
+
+### D13. Error categories: one usage rule amended before inspecting examples (Person 3, 30 Nov 2026)
+- **What:** the error categories of Section 8.2 were written down in `ERROR_CATEGORIES.md`
+  before any example was read, as the work plan requires. The usage-level rule of
+  `over_split_dominant` was then changed once: the first version tagged "misplaced usages of the
+  dominant sense"; it now tags the dominant-sense usages outside the cluster that holds most of
+  them. The word-level rule and every threshold are unchanged.
+- **Why:** a unit test on a synthetic word (`tests/test_error_analysis.py::test_over_split_dominant`)
+  showed that the first version cannot detect the case it was written for: when the dominant
+  sense is split into two clusters, both clusters have it as their majority sense, so none of
+  its usages counts as misplaced. The change was made before any real example was inspected.
+- **Effect:** only the `over_split_dominant` usage counts in `results/error_analysis/` and
+  `results/tables/` (proposed system 149.0 usages per run on average, K-means 402.6). All other
+  categories are as first written. A manual check of the automatic `ocr_damaged` tag (seed-42
+  run, 11 usages, 2 real OCR errors) is reported in Section 8.2; that rule was not changed.
