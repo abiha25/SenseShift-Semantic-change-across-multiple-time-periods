@@ -1,0 +1,22 @@
+subtask,category,label,Proposed,K-means,Frozen XLM-R,One cluster / all-0
+1a,1a:misplaced_usages,Misplaced usages (of 1983),514.8,492.6,566.0,572.0
+1a,1a:over_split_dominant,Over-split dominant sense (usages),149.0,402.6,41.0,0.0
+1a,1a:over_split_words,\quad words over-split,2.6,6.2,2.0,0.0
+1a,1a:era_driven_cluster,Era-driven cluster (usages),46.4,130.4,24.0,0.0
+1a,1a:merged_rare_sense,"Merged rare sense (usages, of 175)",160.8,159.6,172.0,175.0
+1a,1a:merged_rare_senses,\quad rare senses merged (of 29),27.4,27.2,29.0,29.0
+1a,1a:multi_sense_usage,Multi-sense usage (annotation),101.0,58.2,128.0,127.0
+1a,1a:ocr_damaged,OCR-damaged (automatic tag),14.4,13.2,19.0,19.0
+1a,1a:other_misplaced,Other misplaced,234.2,240.2,264.0,269.0
+1a,1a:single_cluster_words,Words with one predicted cluster,5.4,0.0,6.0,10.0
+1b,1b:tied_zero_single_cluster,"Tied zero, single cluster (pairs of 60)",30.4,0.0,33.0,58.0
+1b,1b:tied_zero_other,"Tied zero, other",1.0,2.6,1.0,0.0
+1b,1b:cross_era_over,"Cross-era step, over-ranked",0.4,0.0,0.0,0.0
+1b,1b:cross_era_under,"Cross-era step, under-ranked",2.0,0.8,3.0,3.0
+1b,1b:within_era_over,"Within era, over-ranked",12.6,15.8,10.0,14.0
+1b,1b:within_era_under,"Within era, under-ranked",12.8,14.0,10.0,12.0
+2,2:false_positive,False positives (usages),488.8,488.8,435.0,0.0
+2,2:false_negative,False negatives (usages),288.6,288.6,487.0,705.0
+2,2:positive_rate_over_words,Words with positive rate $>$ gold + 0.2,4.6,4.6,2.0,0.0
+2,2:positive_rate_under_words,Words with positive rate $<$ gold $-$ 0.2,1.8,1.8,2.0,6.0
+2,2:single_class_word_words,Words predicted as one class,0.0,0.0,0.0,10.0

@@ -1,0 +1,764 @@
+word,sentence_id,period,era,gold_senses,pred_cluster,cluster_majority_sense,misplaced,categories,snippet
+dumpa,15ce94_86_92,2006-2007,modern,8,1,5,True,merged_rare_sense,"r att den nördiga skolflickan Filippa Bark , spelad av Sissela Benn , [[dumpas]] – trots succén ."
+dumpa,593c450_27_33,2006-2007,modern,5,1,5,False,over_split_dominant,"Många bryter mot lagen och [[dumpar]] sina husdjur när de tröttnat på dem , och i Västmanland har Länsstyre"
+dumpa,912c594_27_32,2006-2007,modern,5,2,10,True,over_split_dominant,"Metoden kallas ” pumpa och [[dumpa]] ” och går ut på att köpa aktier , manipulera upp kursen och sälja dem"
+dumpa,914f669_226_233,2006-2007,modern,5 7,1,5,False,over_split_dominant,"akna , bortsett från eventuella smycken , och att två av dem dessutom [[dumpats]] i vatten , vilket gör det svårare att säkra DNA-spår ."
+dumpa,91ed8fa_119_126,2006-2007,modern,2 10,2,10,True,merged_rare_sense;multi_sense_usage,tullar på norsk lax sedan skotska konkurrenter hävat att norr- männen [[dumpade]] priserna .
+dumpa,9a24be9_62_68,2006-2007,modern,5 7,1,5,False,over_split_dominant,Den 31-årige man som erkänt att han styckmördat sin sambo och [[dumpat]] kvinnans kroppsdelar i sjön Yngern utanför Södertälje häktades i dag 
+dumpa,9a5b5de_113_121,2006-2007,modern,5,1,5,False,over_split_dominant,sedan runt i flera timmar i ba- gageutrymmet i sin egen bil innan han [[dumpades]] vid en bensinmack nära IKEA .
+dumpa,9a63ee8_11_18,2006-2007,modern,5,1,5,False,over_split_dominant,Mannen som [[dumpade]] kroppen försvann i en vit bil innan polisen hann komma till platsen o
+dumpa,9a771f9_125_131,2006-2007,modern,5,1,5,False,over_split_dominant, först ha misshandlat en 26-årig man med batong i en bil och därefter [[dumpat]] honom i Sätra centrum i södra Stockholm .
+dumpa,9aee844_90_97,2006-2007,modern,5 7,1,5,False,over_split_dominant,"n kroppen och lät den ligga kvar i lägenheten till i tisdags , då han [[dumpade]] den i sjön Yngern i Nykvarn ."
+dumpa,d67b774_101_109,2006-2007,modern,5,1,5,False,over_split_dominant,"bil , förnedrades , misshandlades och press- ades på pengar innan han [[dumpades]] vid en bensinstataion i Malmö ."
+dumpa,d6942fb_121_129,2006-2007,modern,5,1,5,False,over_split_dominant,"om mannen i september 2005 förde bort och mördade kvinnan , innan hon [[dumpades]] vid en skogsväg nordost om Uppsala ."
+dumpa,0b57d41_116_124,2010-2011,modern,5,1,5,False,over_split_dominant,till hans lägenhet i Norrhult där hon miste livet genom strypning och [[dumpades]] sen i skogen norr om Växjö .
+dumpa,272a5b0b_88_96,2010-2011,modern,5,1,5,False,over_split_dominant,s en av Valles företrädare för några år sedan och hans avhuggna huvud [[dumpades]] på polisstationens trappa i augusti 2009 .
+dumpa,32f9ef7c_104_111,2010-2011,modern,5,1,5,False,over_split_dominant,"nnen då han utgav sig för att vara fotograf , men han ströp henne och [[dumpade]] henne i skogen norr om Växjö ."
+dumpa,91a2dcde_107_114,2010-2011,modern,5,1,5,False,over_split_dominant,gripits och erkänt att hans underordnade utfört dådet och att kroppen [[dumpats]] utanför staden .
+dumpa,91aaa3c3_149_155,2010-2011,modern,7,0,5,True,merged_rare_sense,"att människor , som lever på att sälja hajsightseeing till turister , [[dumpar]] kött i havet för att locka till sig djuren ."
+dumpa,d19db378_109_115,2010-2011,modern,5,1,5,False,over_split_dominant, hösten 2000 efter att ha skjutit en person till döds i Filipstad och [[dumpat]] kroppen i ett gruvhål i Bergslagen .
+dumpa,f05f1984_48_55,2010-2011,modern,5 7,1,5,False,over_split_dominant,Det efter ett tips om att Olles kropp skulle ha [[dumpats]] i Segersjön efter det att han spårlöst försvunnit i september 1983 .
+dumpa,f34e7254_163_169,2010-2011,modern,5,2,10,True,over_split_dominant," att bli en arbetsmarknadspolitisk fälla , där den långtidsarbetslöse [[dumpas]] och stängs ute från utbildning och andra åtgärder ."
+dumpa,91aba274_47_55,2014-2015,modern,5,1,5,False,over_split_dominant,Nio sudaneser dog när sammanlagt 319 migranter [[dumpades]] av flyktingsmugglare i den stekheta öknen på väg från Sudan till Liby
+dumpa,d6985897_157_164,2014-2015,modern,5 7,1,5,False,over_split_dominant, stressad och irriterad av att ha småttingarna klängande i pälsen och [[dumpade]] dem helt sonika på golvet .
+dumpa,dc4540bc_134_140,2014-2015,modern,5,2,10,True,over_split_dominant,ta från Greenpeace som kräver att den danska leksakstillverkaren Lego [[dumpar]] sitt samarbete med oljebolaget Shell .
+dumpa,e0bee01e_90_95,2014-2015,modern,5,2,10,True,over_split_dominant,flesta fallen rör det sig om oseriösa företag som inte vet var de ska [[dumpa]] sina saker .
+dumpa,e28d17af_43_50,2014-2015,modern,5,1,5,False,over_split_dominant,"De senaste två dygnen har 105 flyktingbarn [[dumpats]] på olika platser i centrala Göteborg bland annat vid Järntorget , Cen"
+dumpa,f053f712_78_85,2014-2015,modern,5,1,5,False,over_split_dominant,opp har dock påträffats och det är möjligt att endast moped och jacka [[dumpats]] vid platsen av den flyende .
+dumpa,fc30764e_128_136,2014-2015,modern,5,1,5,False,over_split_dominant,"dlades , rånades och fördes bort i bagageutrymmet på en bil innan han [[dumpades]] i en park en mil bort i centrala Honolulu , skriver AP och Reuters ."
+dumpa,27260bb7_154_160,2018-2019,modern,2,2,10,True,merged_rare_sense,et innebär en risk för att produkter som inte längre kan säljas i USA [[dumpas]] på den europeiska marknaden .
+dumpa,793f2314_3_9,2018-2019,modern,13,1,5,True,other_misplaced,"Vi [[dumpar]] in pucken och får inte ned den i hörnet , då förlorar det mycket av s"
+dumpa,852b762_96_104,2018-2019,modern,8,2,10,True,merged_rare_sense,"uppfyllelse till Socialdemokraternas stora förtret när de efter valet [[dumpades]] av parhästen Miljöpartiet , som trots brakförlust lyckades hålla sig "
+dumpa,93a6f5ec_94_102,2018-2019,modern,5,1,5,False,over_split_dominant," först , möttes då av en pistol och en kniv , han hotades , bands och [[dumpades]] i fastighetens källare ."
+dumpa,e0b7f309_13_20,2018-2019,modern,5,2,10,True,over_split_dominant,"– Frågan har [[dumpats]] på ungdomarna , nu har de tryckt ut mig på gatan , säger Kristina Mat"
+dumpa,f0515105_88_95,2018-2019,modern,5,1,5,False,over_split_dominant,"så kallade Träskmorden i Stockholms city där tre personer mördats och [[dumpats]] i Nybroviken , en händelse som för övrigt gav upphov till uttrycket ”"
+dumpa,f34f4102_74_80,2018-2019,modern,5,1,5,False,over_split_dominant,"en av väskorna har bilnyckeln legat och sedan har man tagit bilen och [[dumpat]] väskorna i ett trapphus , säger Liv Fahlén , kommunikatör på polisen "
+dumpa,15278429_222_228,2022-2023,modern,8,1,5,True,merged_rare_sense, och Vi i villa ” göra tv-serie av ” Halva Malmö består av killar som [[dumpat]] mig ” .
+dumpa,152d38f6_35_41,2022-2023,modern,8,1,5,True,merged_rare_sense,” Halva Malmö består av killar som [[dumpat]] mig ” – om att ständigt bli dumpad innan tredje dejten blev en smärre
+dumpa,27278252_82_89,2022-2023,modern,7,0,5,True,merged_rare_sense,uppgifter från USA:s militär tyder på att de ryska stridsplanen också [[dumpade]] bränsle på den amerikanska drönaren och flög precis framför farkosten
+dumpa,272e6734_99_104,2022-2023,modern,7,0,5,True,merged_rare_sense,"dsflyget ha manövrerat för att avsiktligen skada drönaren , genom att [[dumpa]] bränsle över den och flyga in i dess propeller ."
+dumpa,32f1e79b_44_51,2022-2023,modern,8,2,10,True,merged_rare_sense,"– Jag älskar alliansen , men det var ni som [[dumpade]] oss , säger Anton Olsson , distriktsordförande i MUF Kronoberg ."
+dumpa,6741cd4_102_109,2022-2023,modern,5,1,5,False,over_split_dominant,h pistolliknande föremål att dessutom ta ut pengar innan de körde och [[dumpade]] honom på en åker i Västra Karaby .
+dumpa,91a035ba_75_80,2022-2023,modern,7,0,5,True,merged_rare_sense,släckningsflygplan och tre helikoptrar gav sig ut i gryningen för att [[dumpa]] vatten på elden som sprider sig i nationalparken .
+dumpa,9a01e71b_7_14,2022-2023,modern,5,2,10,True,over_split_dominant,Alecta [[dumpade]] häromåret sitt innehav i svenska storbanker och köpte i stället på si
+dumpa,a4e3b6a7_98_104,2022-2023,modern,5,1,5,False,over_split_dominant,"som är född 1966 , ha uppgett hur bilen kört iväg med honom och sedan [[dumpat]] honom en bit utanför stan ."
+exportera,15193b_45_54,2006-2007,modern,3,0,1,True,merged_rare_sense,"Sverige försökte under ordförandeskapet 2001 [[exportera]] det svenska förbudet mot barnreklam till hela EU , men det blev blank"
+exportera,27205e_110_120,2006-2007,modern,3,0,1,True,merged_rare_sense,mer sofistikerade teknik ökar oron för att censur och övervakning kan [[exporteras]] till resten av världen .
+exportera,e095361_114_124,2006-2007,modern,3,0,1,True,merged_rare_sense," Södersjukhuset hittat en framgångsrik metod , så pass bra att den nu [[exporteras]] till Sveriges övriga landsting ."
+exportera,1528d517_10_20,2014-2015,modern,3,0,1,True,merged_rare_sense,Nu har vi [[exporterat]] den tolkningen tillbaka till USA med hjälp av ett amerikanskt team .
+exportera,28adab43_41_50,2014-2015,modern,3,0,1,True,merged_rare_sense,"– Faller det här projektet väl ut kan vi [[exportera]] våra idéer till kommunen som har tillsyn på andra anläggningar , säge"
+exportera,9a013e04_38_47,2022-2023,modern,4,0,1,True,other_misplaced,"Det finns även möjlighet att återigen [[exportera]] fullt söderut i landet , säger Per Larsson , produktionsplaneringsche"
+exportera,9a0d4b01_136_146,2022-2023,modern,3,0,1,True,merged_rare_sense," 1 000 skriver personen att Sverige ” sponsrar extremism , rasism och [[exporterar]] hat ” ."
+exportera,e28325c6_18_27,2022-2023,modern,3,0,1,True,merged_rare_sense,"– Vi hoppas kunna [[exportera]] vårt kunnade till hela världen , säger vd Magnus Kårestedt ."
+fru,2d11331c_38_41,1880-1883,historical,5,1,1,True,over_split_dominant,"Vidare upplysningar gifvas benäget af [[Fru]] Kinell , född Rudbeck , Karduansmakaregatan Jfå 8 A ,"
+fru,2e504781_97_100,1880-1883,historical,5,1,1,True,over_split_dominant," , bestående af 2 rum och kök , som numsra aflidna möbelhandlerskan , [[fru]] Annette Pettersson , innehaft uti mitt hus N:o 53 Litt ."
+fru,2e670ee3_95_98,1880-1883,historical,5,2,1,True,over_split_dominant,", hon hade så godt samvete , och det förekom henne så otänkbart , att [[fru]] Raynaud trots sin sjukdom icke skulle skynda att befria henne , att l"
+fru,458ac08a_83_86,1880-1883,historical,5,1,1,True,over_split_dominant,"rligtvis ytterligt förargad , och hänsköt ärendet till stadsfiskalens [[fru]] , hvilken var ott literärt bildadt fruntimmer , enär hon i tre år för"
+fru,61faf2a2_16_20,1880-1883,historical,2,2,1,True,merged_rare_sense;ocr_damaged,"i afton » Hvita [[Frun]] » , om söndag » Marco Späda » , nied hr Lundqvist i munkens roll , sa"
+fru,6a225e62_11_15,1880-1883,historical,2,0,5,True,merged_rare_sense,"Den vackra [[frun]] blef så ond , att en darrning flög igenom hela hennes gestalt ."
+fru,6decc156_418_421,1880-1883,historical,4,2,1,True,merged_rare_sense,"målet ; ty så länge Ia Ramse Påstod sig wara en ValoiS , frikände han [[fru]] de Montpensier , och gjorde sig sjelf intressant ända till schavotten"
+fru,86139cd7_274_278,1880-1883,historical,1 2,0,5,True,other_misplaced," kom då allraförst ! » — Och han tilläde , vänd till do andra : » Låt [[frun]] komma fram , hon är så god som två karlar ! » — Man har för öfrigt en"
+fru,86ab32bf_107_110,1880-1883,historical,5,1,1,True,over_split_dominant,", Dam- och Baraskodon Allt försäljes till de bi ilig ' ste priser oti [[Fru]] Jonssons Gkohandet ."
+fru,956cee67_158_161,1880-1883,historical,5,2,1,True,over_split_dominant,"at har m begått mot min heder , och jag anklagar derför hr Baruch och [[fru]] Rosa Feigelstock ."
+fru,a1f9722f_99_103,1880-1883,historical,2 3 5,0,5,True,merged_rare_sense;multi_sense_usage,"et såsom det påträffades , i skorstenspipau , sedan tog bon den gamla [[frun]] och slungade henne omedelbart hufvudstupa genom fönstret ."
+fru,a9c28934_39_43,1880-1883,historical,3 5,1,1,True,merged_rare_sense,"sköta ett mindre barn och äfven kan gå [[frun]] tillhanda med de göromål som kunna förokomma i ett mindre hushåll , k"
+fru,f519c846_60_63,1880-1883,historical,4,2,1,True,merged_rare_sense,rollerna och doras innehafvare äro Drottningen af Spanien — [[fru]] Cysch ; prinsen af Ånagonien — hr Arlberg ; Ginez- —
+fru,10cbeeea_6_10,1888-1891,historical,5,1,1,True,over_split_dominant,"säger [[frun]] fundersamt. Hon vill aldrig gåpå några baler , bryr sig icke om sin t"
+fru,2c1d78b3_0_3,1888-1891,historical,1 5,0,5,True,multi_sense_usage,"[[Fru]] Vester , den veka själen , kände nämligen sina ögon tåras , och herr "
+fru,4289d5a3_0_3,1888-1891,historical,3 5,1,1,True,merged_rare_sense,"[[fru]] , som är kunnig i alla husliga göromäl och en längre tid innehast pla"
+fru,637adf74_0_4,1888-1891,historical,3,0,5,True,merged_rare_sense,[[Frun]] blir missnöjd ; tjenstflickan likaledes och så flyttar denna från her
+fru,9391feac_34_37,1888-1891,historical,5,2,1,True,over_split_dominant,"Malmö ; rektor C . Sprinckorn med [[fru]] , frkn A . Arcadius , grefve Claes Lewenhaupt och hr A . Wennerberg f"
+fru,7e173a3a_111_114,1896-1899,historical,5,1,1,True,over_split_dominant,"ig köksa , kunnig i matlagning och bak samt med föresats att vara sin [[fru]] till nytta , får bra plats den 24 april , om snart svar gifves till »"
+fru,814e5e93_9_13,1896-1899,historical,2,0,5,True,merged_rare_sense,"Den unga [[frun]] båstads en hastig blick på nunnan , der bo » satt mod det bleka ansik"
+fru,c213c2ae_113_116,1896-1899,historical,1 5,0,5,True,multi_sense_usage,"esa i affärer till Petersburg , hade beflutit att tillsammans med sin [[fru]] , född Cleve , besöka Jmatra , dä de nu drabbades af olyckan ."
+fru,e1991c9b_51_54,1896-1899,historical,1 5,0,5,True,multi_sense_usage,"Bertulus svarade endast , att han ej kunde motsäga [[fru]] Henry , som hade sin man och sitt barn att försvara ."
+fru,e8a54eb_38_41,1896-1899,historical,1,0,5,True,other_misplaced,"Hon sörjes närmast af en styfdotter , [[fru]] Elise Cullberg , född Engström , svägerska , brorsbarn samt sin först"
+fru,f806cf7d_179_183,1896-1899,historical,2 5,1,1,True,merged_rare_sense,"attning och dermed punkt , i trots af en liten nervös och misstänksam [[frus]] nycker ."
+fru,feb87b30_277_281,1896-1899,historical,2 5,0,5,True,merged_rare_sense;multi_sense_usage,"m ljuset inom sex veckor är allt slut . » » Det är omöjligt ! » skrek [[frun]] , under det hennes händer krampaktigt knöto sig ."
+fru,0b843247_3_6,1904-1907,historical,2 5,0,5,True,merged_rare_sense;multi_sense_usage,En [[fru]] upptäckte att ett litet barn endast tio månader gammalt ännu fanns kv
+fru,16be9a09_124_129,1904-1907,historical,2 3,1,1,True,merged_rare_sense,"ll ; folket är så förtvifladt fint , att det låter smutsen sitta kvar [[Fruar]] och jungfrur ha så vant sig vid den , att de se den ej ."
+fru,a5ada583_73_77,1904-1907,historical,5,1,1,True,over_split_dominant,"ma sommar var jag med öfverallt , där turnej hölls , och för min höga [[frus]] skull bröt jag mången god lans ."
+fru,e028fac2_59_63,1904-1907,historical,2,1,1,True,merged_rare_sense,"Styckets fabel — värnen lägger ut sina krokar för den unga [[frun]] , men blir grundligt stukad — är ju inte ny , men författaren har , s"
+fru,faf5e8da_246_253,1904-1907,historical,2,0,5,True,merged_rare_sense,"f uttryckte sig , » de narrarne inte kunde eller ville se att det var [[fruarna]] som sprungo efter mig , och icke jag efter dem » ."
+fru,046c79c1_115_118,1912-1915,historical,5,1,1,True,over_split_dominant," , till sekreterare fröken Lindahl , Norra Möckleby , oeh till kassör [[fru]] Erlandsson , Oskarshamn"
+fru,2345e853_57_60,1912-1915,historical,5,1,1,True,over_split_dominant,"Dörren rar öppen på vid gafvel , och vid köksbordet stod [[fru]] Stretton ooh strök ."
+fru,535b3f43_35_38,1912-1915,historical,5,2,1,True,over_split_dominant,"Ho-smo syförening sammanträder hos [[fru]] Maria Jonsnon , Hossmo station , mandagen den 23 sept ."
+fru,578e9a74_0_3,1912-1915,historical,1,0,5,True,other_misplaced,"[[Fru]] amtsrådinnan var den enda , som märkt de för.^ulna blickar , sonen ka"
+fru,7325b7e1_0_3,1912-1915,historical,5,2,1,True,over_split_dominant,[[Fru]] Loofts uppfattning af motiven til ' handlingen var att fröken Norrboh
+fru,7446ba66_191_195,1912-1915,historical,2,0,5,True,merged_rare_sense,"e rödblommiga brokadgardinerna , öfver denna tröskel skulle den hvita [[frun]] hafva smugit sig , och där hade man också trott sig se den furielika "
+fru,8a0097f5_15_18,1912-1915,historical,1 5,0,5,True,multi_sense_usage,"Och nu , medan [[fru]] Lenz med en ljum svamp tvättade de nedsmutsade små fötterna , var det"
+fru,8ce23474_122_125,1912-1915,historical,5,2,1,True,over_split_dominant,"med fru och dotb r , inspektör Isakson med fru , direktör Edström med [[fru]] med ii re ."
+fru,978910eb_48_51,1912-1915,historical,5,2,1,True,over_split_dominant,"— Aj , aj , aj 1 börjar nv åter Fritz , som vid [[fru]] Wehmaiers spöklika uppenbarelse hade varit tyst en ■ tund ."
+fru,978f2ac1_107_110,1912-1915,historical,5,1,1,True,over_split_dominant,"a i verksamhet , nämligen de fyra som innehafves af bryggerierna samt [[fru]] Lina Olssons ( f. d. Lindblads ) vid Kaggensgatan i C . W. Kjellbergs"
+fru,b25ef184_9_12,1912-1915,historical,2,0,5,True,merged_rare_sense,"— En ung [[fru]] , Stina Beiin i Söderköping som för kort tid sedan insjuknade i barnf"
+fru,15690b_58_61,2006-2007,modern,5,1,1,True,over_split_dominant,Lisa Ohlin har bland annat regisserat filmerna Tillfällig [[fru]] sökes ( 2003 ) och Sex hopp och kärlek ( 2005 ) samt tv-serien Kvalst
+fru,9148e09_61_66,2006-2007,modern,5,2,1,True,over_split_dominant,Sirener tjöt och kyrkklockan i Beaconsfield ringde när deras [[fruar]] rusade fram och omfamnade dem .
+fru,0db5df9_77_80,2010-2011,modern,5,1,1,True,over_split_dominant," SVT:s utrikeskorrespondent Bert Sundström från Borlänge är hemma hos [[fru]] igen , efter att ha vårdats på sett sjukhus i Sverige ."
+fru,1521de99_160_163,2010-2011,modern,5,1,1,True,over_split_dominant, gifta paret Harmon – den känslige terapeuten Ben och hans färgstarka [[fru]] Vivien .
+fru,152b92f7_100_103,2010-2011,modern,5,1,1,True,over_split_dominant,"ng Xiaoshuai , och handlar om en man som av okänd anledning övergivit [[fru]] och barn ( ja , samma tema som ovanstående ) och dragit ut på havet ."
+fru,9a0fea33_116_121,2010-2011,modern,5,1,1,True,over_split_dominant," att betala 120.000 kronor i skadestånd till en av Kabulbokhandlarens [[fruar]] , Suraia Rais ."
+fru,dc44842_4_7,2010-2011,modern,5,1,1,True,over_split_dominant,Min [[fru]] jobbar som sjuksköterska men både läkare och flera andra sjukskötersk
+fru,1525765e_151_154,2014-2015,modern,5,1,1,True,over_split_dominant,"ssell Crowe lajva fram sagan om Gubben Noak , och Jennifer Connelly ( [[fru]] Noah ) är bitvis så teatral att man kan höra hur det knarrar i teater"
+fru,93ad834f_52_55,2014-2015,modern,5,2,1,True,over_split_dominant,Carl Philip är hertig av Värmland och hans blivande [[fru]] Sofia kommer att bli hertiginna av Värmland efter vigseln i sommar .
+fru,0db31520_80_83,2018-2019,modern,5,1,1,True,over_split_dominant,"l mina föräldrar som har gett mig en väldigt musikalisk uppväxt , min [[fru]] , mina söner , alla skådespelare som ger själ till musiken och tack j"
+fru,152194b8_45_49,2018-2019,modern,2,1,1,True,merged_rare_sense,"Hilde Wangel är ett äppelkindat litet barn i [[Frun]] från havet , styvdotter till huvudrollen och inte mycket äldre när ho"
+fru,32f5ffaa_75_78,2018-2019,modern,5,1,1,True,over_split_dominant," på lördagseftermiddagen när Kent Johansson , som tillsammans med sin [[fru]] har hand om bokningarna , körde förbi bygdegården förstod han att det"
+fru,8f3f3724_88_91,2018-2019,modern,5,1,1,True,over_split_dominant,", däribland en av landets mest berömda konstnärer – John Bauer , hans [[fru]] Ester och deras treårige son Bengt ” Putte ” ."
+fru,ae4bce70_95_98,2018-2019,modern,5,1,1,True,over_split_dominant,"å för alkoholen på inte mindre än tre 50-årsfester , att han och hans [[fru]] skulle fira deras tioåriga förlovingsdag ."
+fru,e0b0f535_124_127,2018-2019,modern,5,2,1,True,over_split_dominant,Skansen – och vad har de med Fidel Castro och en rysk kosmonauts arga [[fru]] att göra ?
+fru,0b559a0d_95_98,2022-2023,modern,5,1,1,True,over_split_dominant,teringskollegan och den gamla världsmästaren Yuri Omelchenko och hans [[fru]] Inga Oliynyk för .
+fru,0b5e695d_85_88,2022-2023,modern,5,1,1,True,over_split_dominant, själv var invald suppleant i styrelsen under en period arbetade hans [[fru]] som projektledare för litteraturfestivalen och avlönades .
+fru,0b5ed3d9_75_78,2022-2023,modern,5,1,1,True,over_split_dominant," att ha bott i Sverige i åtta månader öppnade jag min butik , och min [[fru]] jobbar i skolan ."
+fru,15203b74_82_86,2022-2023,modern,4,1,1,True,merged_rare_sense,"e Sun har gjort hela framsidan svart och skrivit : ” Vi älskade dig , [[frun]] ” bredvid en svartvit bild av drottning Elizabeth II ."
+fru,15274872_87_90,2022-2023,modern,5,1,1,True,over_split_dominant,Lasse Hallström är aktuell med den nya filmen ” Hilma ” där både hans [[fru]] Lena Olin och dotter Tora Hallström gestaltar konstnären .
+fru,272d5e0a_117_120,2022-2023,modern,5,2,1,True,over_split_dominant,"inför ceremonin , bland annat var Jill Biden och Volodymyr Zelenskyjs [[fru]] , Olena Zelenska , på plats i kyrkan och representerade sina länder ."
+fru,32f8691a_119_122,2022-2023,modern,5,1,1,True,over_split_dominant,"odla i större skala , och till en början höll han det hemligt för sin [[fru]] ."
+fru,6dc2fdd9_66_70,2022-2023,modern,5,2,1,True,over_split_dominant,Och 32-åringen är extra motiverad – vid seger går han nämligen om [[frun]] Johanna Almgren i antal titlar .
+fru,7932cfb0_90_94,2022-2023,modern,5,1,1,True,over_split_dominant,", senor och annat som de ska kolla på med magnetröntgen i dag , säger [[frun]] Lisen Bratt Fredricson och fortsätter :"
+fru,a4e51cbd_26_29,2022-2023,modern,5,1,1,True,over_split_dominant,"– Men sedan upptäckte min [[fru]] att det även fanns skadedjur i skåpen i köket också , säger Ahmad Kan"
+fröken,15fa8939_203_209,1880-1883,historical,4,1,4,False,over_split_dominant,ten löjtnant Leo från Belgien och den utmärkta chanconnettssångerskan [[fröken]] Anna Suhr .
+fröken,2f73eb9b_143_149,1880-1883,historical,4,1,4,False,over_split_dominant,"h Hofer ( bas ) från Helsingfors , hvarjemte underhandlingar pågå med [[fröken]] do Berg , sopran ."
+fröken,337b46c8_135_144,1880-1883,historical,4,1,4,False,over_split_dominant," litmedikus H . V. Hulphers , fru Torinna Hulphers , hr N . E. Holm , [[fröknarna]] Thekla Holm , Mimmi Holm , M . Åkerblom , Bertha Bardolff och Hilma B"
+fröken,829e078e_38_44,1880-1883,historical,4,1,4,False,over_split_dominant,"Ten fympatifka helsning , som egnades [[fröken]] Arnoldson war dock ej blott en hyllning för ett wärderadt namn eller "
+fröken,927eac68_125_131,1880-1883,historical,4,1,4,False,over_split_dominant,"orgs syster , fröknarna Ek och Strandberg ; Prascovia , hans fästmö , [[fröken]] Niehoff ; Danilowitz , pastejbagare , hrr Ödmann och Sellman ; Gritze"
+fröken,a45c1503_68_77,1880-1883,historical,4,1,4,False,over_split_dominant,A . F. Montelin 206 Provisor C . Ahlberg 12 Provisor C . Florell 10 [[Fröknarna]] Zelma & Ida Jörgensen 50 Fröken Johanna Bergengren 14 Handlanden A . 
+fröken,c1f75505_101_110,1880-1883,historical,4,1,4,False,over_split_dominant,"rna , håda tillhörande den högre flickskolan i Debreczin ( Ungern ) , [[fröknarna]] A ."
+fröken,c7dd084a_208_214,1880-1883,historical,4,1,4,False,over_split_dominant,"essan af Wales en konsert , hwarwid — som det heter pä programmet — "" [[fröken]] Bundsen för första gängen stall uppträda efter sin längwariga och swä"
+fröken,cdce06_77_83,1880-1883,historical,4,1,4,False,over_split_dominant,"gs gafs den förut härstädes kända operetten “ Donna Juanita "" , hvari [[fröken]] Grönberg hade en af sina glansroller ."
+fröken,d511d56c_0_6,1880-1883,historical,4,1,4,False,over_split_dominant,[[Fröken]] E. Björnbergs slutbal sistlidne söndag hade lockat skaror af danslyst
+fröken,e41f3fbd_150_156,1880-1883,historical,4,1,4,False,over_split_dominant,"e sitt återinträde vid Nya teatern , och som prinsessan Cecilia rönte [[fröken]] Arnoldson ett synnerligen välvilligt mottagande på den scen hon dervi"
+fröken,1d162b57_56_62,1888-1891,historical,4,1,4,False,over_split_dominant,"Biljettprisen till de föreställningar , vid hvilka både [[Fröken]] Oselio ooh Herr Bottero uppträda , äro förhöjda med 60 öre å Parkett "
+fröken,67f8878a_153_159,1888-1891,historical,4,1,4,False,over_split_dominant,"otter » , sora icke på ett par månader stått på repertoaren och hvari [[fröken]] Klemming samt hrr Strandberg och Sellergren uppbära hufvudrollerna ."
+fröken,68fd5c2d_310_316,1888-1891,historical,4,1,4,False,over_split_dominant,"operasångerskan fru Fiseher Farina , den snillrika hofskådespelerskan [[fröken]] Siegel , för hvilken den ridderlige juristen svärmade , bankdirektöre"
+fröken,6a645e7_76_82,1888-1891,historical,3,0,4,True,merged_rare_sense,"na billiga i förhållande till varans godhet , Säljas i kommission hos [[fröken]] ANDIN , Erik Dahlbergsgatan 14 , midt för Betlehemskyrkan ."
+fröken,b34e2fb8_39_45,1888-1891,historical,4,1,4,False,over_split_dominant,Instrumentationen af orkesterpartiet i [[fröken]] Munktells operett med ofvannämnda titel lär ej vara verkstäld af tons
+fröken,b740f88d_104_110,1888-1891,historical,4,1,4,False,over_split_dominant," ; 3:e vals med fru Christian Lindman , född Löfqvist ; 2:a polka med [[fröken]] Stina Djurklou ."
+fröken,b9293f6_189_195,1888-1891,historical,4,1,4,False,over_split_dominant,återinträder i tjenstgöring i Géralds parti Lakmés roll återgifves af [[fröken]] Parsberg som då utför sin tredje debutroll
+fröken,c3982783_101_107,1888-1891,historical,4,1,4,False,over_split_dominant," sig af de varma applåder , som tillföllo den unga tyska sångerskan , [[fröken]] Geissler ."
+fröken,0a3cdca2_161_167,1896-1899,historical,4,1,4,False,over_split_dominant,"ädde ; Fröken A . Beckström 2 taflor , 2 ramar , 3 papeteri m . m . ; [[Fröken]] L . Zickerman 6 löskragar , 2 förkläden ; 2 par strumpor , 10 näsduka"
+fröken,318c7e8f_56_62,1896-1899,historical,5,0,4,True,other_misplaced,Äfven eleverna hade velat på ett mera reelt sätt bevisa [[fröken]] E. sin tacksamhet genom att vid detta tillfälle öfverlemna till henne
+fröken,3b1a63f3_137_143,1896-1899,historical,4,1,4,False,over_split_dominant," , Fru Fanny Ihrman — 2 par strumpor , Fröken Kjellin — 1 stortröja , [[Fröken]] Wetterdal — 2 stortröjor , 1 par yllekalsonger ,"
+fröken,3ecaa30d_13_19,1896-1899,historical,4,1,4,False,over_split_dominant,"Anstälda äro [[fröken]] Gerda Grönberg samt fru Andrée , f. Blumenthal , som debuterat på ope"
+fröken,7ec89a4c_135_141,1896-1899,historical,4,1,4,False,over_split_dominant,"laren Ola Larsson , V. Vemmenhög : fröken Johan na Nelander , Malmö ; [[fröken]] Amanda Nelander , d:o ; fru Mathilda Olsson , Wallby ; kassör Fredrik"
+fröken,8e360dc_166_172,1896-1899,historical,4,1,4,False,over_split_dominant,a och man måste gå än längre tillbaka för att leta fram en pianist af [[fröken]] Lysells genialiska beskaffenhet .
+fröken,99531f04_154_160,1896-1899,historical,3 5,0,4,True,merged_rare_sense,e vid folkskolan i Laxsjön valdes å kyrkstämma den 6 dennes enhälligt [[fröken]] Hanna Forsgren .
+fröken,9d7b1d63_28_34,1896-1899,historical,4,1,4,False,over_split_dominant,I går afton uppfördes under [[fröken]] Hilda Borgströms direktion å härvarande teater inför en till hälften 
+fröken,d524a346_141_150,1896-1899,historical,4,1,4,False,over_split_dominant,ria uvertyr och balett- musik ur Wilhelm Tell Medverkande Fru E Johnn [[Fröknarna]] E Skärlén och M Ohls«on Herrar O Sandberg och S Hagman Inträdesafgift
+fröken,d8c3c86e_257_263,1896-1899,historical,3 4,0,4,True,merged_rare_sense;multi_sense_usage,"lkskolläraren J . Franzén i Lund med 2,171 röster , slöjdinspektrisen [[fröken]] Hulda Lundin i Stockholm med 1,993 och folkskollärarinnan fröken Augu"
+fröken,e37dff55_163_169,1896-1899,historical,4,1,4,False,over_split_dominant,"sson , Spånghult ; Anna Koman , Olofström ; fru Jeanna Oléen , Lund ; [[fröken]] Laura Scharffenberg , d:o ; doktor Fr. 0:n Gadde , ( Lo ; doktorinnan"
+fröken,e8a77e7d_94_100,1896-1899,historical,4,1,4,False,over_split_dominant,"n flygande hollandaren » med hrr Forsell , Elmblad och Bråt bost samt [[fröken]] Nordin i liufvudpartieruo De båda sistnämda äro nya i sina resp."
+fröken,2f5da21f_190_196,1904-1907,historical,4,1,4,False,over_split_dominant,"ktören Gustaf Hägg , fiolinisten Axel Ronnqvist och konsertsångerskan [[fröken]] Ebba Björkbom ."
+fröken,38a17b17_125_131,1904-1907,historical,5,0,4,True,other_misplaced,"ielsson att meddela en del intryck från en studieresa i Amerika , som [[fröken]] D. år 1902 företog ."
+fröken,4ad9531_103_109,1904-1907,historical,5,0,4,True,other_misplaced,"rinna vid Huskvarna bruks folkskolor har bland många sökande antagits [[fröken]] Hilma Alice Mattisson från Åhus , förut anställd som folkskollärarinn"
+fröken,610d37b0_0_6,1904-1907,historical,4,1,4,False,over_split_dominant,"[[Fröken]] Dagny Sternvall som Gwendolen Fairfax , den unga storstadsdamen , och"
+fröken,7da3424e_232_238,1904-1907,historical,5,0,4,True,other_misplaced,"innorna fröken Eva Liedbeck , Kalmar , fröken Thekla Thunberg , d:o , [[fröken]] Elisabeth Berggren , Ekebyholm , och fröken Stawa Gertzell , London ."
+fröken,a6ca4be0_164_170,1904-1907,historical,4,1,4,False,over_split_dominant," ; fru Gerd Giesecke , Stockholm ; fröken E. Lindqvist , Norrköping ; [[fröken]] L . Anders son , d:o ; fröken E. Lindstrand , d:o ; fröken Gertrud La"
+fröken,c4d81a90_27_33,1904-1907,historical,4,1,4,False,over_split_dominant,Solist : Konsertsångerskan [[fröken]] i Ebba Björkbom från Stockholm j Biljetter med pri gram å 1 : 50 och 
+fröken,dd8ec1c_0_6,1904-1907,historical,4,1,4,False,over_split_dominant,[[Fröken]] Berna var inne i salongen på nedin botten en vacker middagsstund i se
+fröken,f6b6484f_97_103,1904-1907,historical,3 5,0,4,True,merged_rare_sense,"skolans iör flickor nya sko ’ hus sökes hos skolans föreståndarinna , [[fröken]] Danielsson , som träffas i skolans nuvarande lokal hvardagar kl. half"
+fröken,0380547e_147_153,1912-1915,historical,3,0,4,True,merged_rare_sense,"å 9 månader efter fr. Svenssons tillträdande af platsen — att uppsåga [[fröken]] Svenson från hennes befattning vid skolan , men genom beslut den 10 a"
+fröken,4a7c2bf9_234_240,1912-1915,historical,3 5,0,4,True,merged_rare_sense,"aby fröken Elna Olsson i Kalmar och till småskollärarinna i Thorstorp [[fröken]] Ruth Juhiin i Bergkvara , i år utex ."
+fröken,4a7ff47b_118_124,1912-1915,historical,3 5,0,4,True,merged_rare_sense,ån såväl lärarinnors som elevers sida och länder den sin anordnarinna [[fröken]] Gllmark till all heder .
+fröken,535ad23c_51_57,1912-1915,historical,3 5,0,4,True,merged_rare_sense,Kursen har le ' dts af skolans husförestånda rinna [[fröken]] Signe Höglund och hafva i densamma deltagit 14 unga damer från Torslu
+fröken,86b9891e_166_172,1912-1915,historical,3 4,0,4,True,merged_rare_sense;multi_sense_usage," , torsdagar af barnmorskan fru Landquist och frelagar af barnmorskan [[fröken]] Foinander ."
+fröken,8a07d446_80_86,1912-1915,historical,4,1,4,False,over_split_dominant,"et serverats ljöds på musik från såväl piano som violin af doktor och [[fröken]] Fag.-rström , Kom så deklamation af fröken Jeansson , aom deklamerade"
+fröken,8a0b5b37_45_51,1912-1915,historical,3,0,4,True,merged_rare_sense,"förra veckan gj- , rde de en nattlig visit i [[fröken]] Hilma Peterssons i 1 ' lygsfors handelsbutik och stal da ."
+fröken,e1a87c56_33_39,1912-1915,historical,4,1,4,False,over_split_dominant,Med minnet af den rika konst som [[fröken]] Liljequist i våras lät sina beundrande åhörare bär få njuta af och me
+fröken,ee67f5ae_23_29,1912-1915,historical,5,0,4,True,other_misplaced,Den ena gick ut på att [[fröken]] Molin skulle ha vägrat åtlyda rektorns befallning att mot betalning o
+fröken,15692a_30_36,2006-2007,modern,4,1,4,False,over_split_dominant,Han slog igenom med romanen ” [[Fröken]] Smillas känsla för snö ” nu kommer han med en ny roman efter tio års 
+fröken,1572a5_56_62,2006-2007,modern,4,1,4,False,over_split_dominant,"- Han har betytt oerhört mycket i och med att han skrev [[Fröken]] Fräken och Min gitarr , våra två största hittar , säger han ."
+fröken,934ff2_126_132,2006-2007,modern,5,0,4,True,other_misplaced, 22 elever haft smörgåsar med färgglada ägg-pålägg i olika former och [[fröken]] tyckte inte att påläggen verkade så hälsosamma – men det var inget fe
+fröken,e04a06d_36_42,2006-2007,modern,5,0,4,True,other_misplaced,Adam har berättat för sin mamma att [[fröken]] har sagt att det finns barn som har varit elaka mot andra på skolan .
+fröken,15b707a_122_128,2010-2011,modern,5,0,4,True,other_misplaced, inte höra fröken ordentligt och kanske skulle man lättare glömma vad [[fröken]] sa .
+fröken,9a02d47e_59_65,2010-2011,modern,5,1,4,True,other_misplaced,- En 50-lapp att samla in till en fotbollstränare eller en [[fröken]] leder till att jag får jag dra in på något annat .
+fröken,e0b8ea98_61_67,2010-2011,modern,4,1,4,False,over_split_dominant,"När teatergruppen kommer hem ska de den 26:e september spela [[Fröken]] Julie under invigningshelgen för Ältas nya kulturhus , Kulturknuten ."
+fröken,e0befd36_90_96,2010-2011,modern,4,1,4,False,over_split_dominant,"rna i Ältas inom kort invigda nya kulturhus över , och ögonblicket då [[Fröken]] Julie och betjänten Jean ska möta en kurdisk publik kryper allt närmr"
+fröken,f05a6741_102_108,2010-2011,modern,5,0,4,True,other_misplaced,"on för klassen och alla tyckte att den var jättebra , då föreslog vår [[fröken]] att vi skulle göra en musikvideo , säger Linus Nyberg ."
+fröken,f340f45e_61_67,2010-2011,modern,2,0,4,True,other_misplaced,Jag vet en lärare som sa till barnen att ; inte säger ni väl [[fröken]] till Sune och Ola men då svarade vi att det spelar väl ingen roll .
+fröken,f3497a2b_65_72,2010-2011,modern,5,0,4,True,other_misplaced,Trots att många skolor i inlandet redan har tagit farväl av sina [[fröknar]] och skolkamrater är idag den stor dagen för de allra flesta eleverna 
+fröken,fc30f1ba_39_45,2010-2011,modern,5,0,4,True,other_misplaced,Minns när man gick i skolan så rullade [[fröken]] in en tv i klassrummet då Plex skulle kommentera när Ingemar stenmark
+fröken,1523689e_128_134,2014-2015,modern,5,1,4,True,ocr_damaged,"” Hedebyborna ” , eller från filmer som ” Raskenstam ” , ” Swing it , [[fröken]] ” eller Lasse Åbergs ” Den ofrivillige golfaren ” ."
+fröken,152775f0_96_102,2014-2015,modern,4,1,4,False,over_split_dominant,"n , som tidigare jobbat med en uppmärksammad version av Strindbergs ” [[Fröken]] Julie ” på Strindbergs Intima Teater 2012 ."
+fröken,152ae190_97_103,2014-2015,modern,4,1,4,False,over_split_dominant, storstilade hyllningar för sin uppsättning av Strindbergklassikern ” [[Fröken]] Julie ” på Intima Teatern .
+fröken,32f03c86_44_50,2014-2015,modern,5,0,4,True,other_misplaced,– Det var många som blev väldigt ledsna när [[fröken]] berättade att Khaled och Mohammed inte skulle få vara kvar här .
+fröken,32f21e32_44_50,2014-2015,modern,5,0,4,True,other_misplaced,– Det var många som blev väldigt ledsna när [[fröken]] berättade att Khaled och Mohammed inte skulle få vara kvar här .
+fröken,32f7ded9_111_117,2014-2015,modern,4,1,4,False,over_split_dominant,"Hamilton som fick ta emot ett rött tyghjärta , som tack för TV-serien [[Fröken]] Frimans krig som sändes under mellandagarna i SVT ."
+fröken,a4e130cd_139_145,2014-2015,modern,5,1,4,True,other_misplaced,"en ropar ” fröken kolla ” och där det viktigaste innan hemgång är att [[fröken]] ska säga vem som är längst , medan eleverna står på tå och hoppar hög"
+fröken,dc42c447_157_163,2014-2015,modern,4,1,4,False,over_split_dominant,"n traditionellt till torget med häst och vagn , och invigdes av årets [[Fröken]] Stollen , Luise Fischer ."
+fröken,e0b7b69f_36_42,2014-2015,modern,5,0,4,True,other_misplaced,"– Vi pratade om sitautionen och vår [[fröken]] sa att vi kan skänka en tanke , säga hej eller ge en klapp på axeln ."
+fröken,e28322cb_2_8,2014-2015,modern,5,1,4,True,other_misplaced,"– [[Fröken]] är sträng , soppan är god , nu är det kallt , dikterar fröken från sv"
+fröken,f05618b8_30_36,2014-2015,modern,4,1,4,False,over_split_dominant,Som svepskäl påpekade han att [[fröken]] Julie inte fanns utgiven på engelska än och hoppades få ett svar med 
+fröken,f541a7ed_99_105,2014-2015,modern,5,0,4,True,other_misplaced,"är jag kom in här och såg dockklassen sittandes i sina skolbänkar och [[fröken]] i katedern , säger Håkan Toresson ."
+fröken,1528c991_45_51,2018-2019,modern,4,1,4,False,over_split_dominant,"Hamlet har tolkats ur Ofelias perspektiv och [[Fröken]] Julie ur Kristins synvinkel , ja hela Mobergsviten berättades ju ur K"
+fröken,152a2097_20_26,2018-2019,modern,5,0,4,True,other_misplaced,I boken har läraren [[fröken]] Oliviero en viktig plats i det att hon ser den begåvning dessa två fa
+fröken,32f6306e_88_97,2018-2019,modern,4,1,4,False,over_split_dominant,"ill en av Sveriges internationellt mest kända kvinnor Ellen Key , och [[Fröknarna]] Wirén är exempel på två av porträtten ."
+fröken,ae484614_71_80,2018-2019,modern,5,0,4,True,other_misplaced,"en lekte vi lite till och när vi skulle gå tillbaka så stannade en av [[fröknarna]] kvar och väntade på polisen , säger en elev som var med på skolutflyk"
+fröken,c765eb5_44_50,2018-2019,modern,4,1,4,False,over_split_dominant,"Vi träffade en ståtlig dam från Stockholm , [[fröken]] Sofie , som spelas av Yelda Hadodo och följde med henne på besök i de"
+fröken,e2832039_152_158,2018-2019,modern,5,0,4,True,other_misplaced," lågstadieåldern , men med följden att jag fick en reprimand från min [[fröken]] som sa att det var fult att ljuga . ”"
+fröken,1524f4ee_98_104,2022-2023,modern,4,1,4,False,over_split_dominant,rt från läslistan vid Sussex universitet är August Strindbergs pjäs ” [[Fröken]] Julie ” .
+fröken,152930c5_96_103,2022-2023,modern,5,1,4,True,other_misplaced," i höjd med barnens blick och utsikt : vi ser hennes pappas mage , en [[frökens]] rumpa när Nora med blanka ögon motvilligt kliver ut på skolgården ."
+fröken,152ad3b7_151_157,2022-2023,modern,4,1,4,False,over_split_dominant,"espelare på Göteborgs stadsteater , där hon bland annat medverkat i ” [[Fröken]] Julie ” och ” Romeo och Julia ” ."
+fröken,152c093b_31_37,2022-2023,modern,4,1,4,False,over_split_dominant,"Bland hennes roller märks även [[fröken]] Eternell i tv-serien ” Pip-Larssons ” från 1998 , och Kamrer Gunnarss"
+förort,15ada3_145_153,2006-2007,modern,3,0,2,True,other_misplaced,ägger att hon som frilans jobbat en hel del med integrationsprojekt i [[förorten]] och därmed också skapat sig en god inblick i situationen där .
+förort,15af55_41_49,2006-2007,modern,3,0,2,True,other_misplaced,26-åriga Shamim brinner för film och för [[förorten]] och vet att det är svårt att lyckas inom film- och mediebranschen i S
+förort,910ca90_90_98,2006-2007,modern,1 2,0,2,True,multi_sense_usage,"t Beiruts flygplats inledde israeliskt flyg beskjutning av de sydliga [[förorter]] i Beirut där Hizbollah har sitt högkvarter , säger ögonvittnen enligt"
+förort,911467a_102_108,2006-2007,modern,1 2,0,2,True,multi_sense_usage, som driver tesen att en grav som upptäcktes av byggnadsarbetare i en [[förort]] till Jerusalem 1980 verkligen är Jesu grav .
+förort,9135dd0_121_127,2006-2007,modern,1 2,0,2,True,multi_sense_usage,"adade två andra på ett utbildningscenter för kristna missionärer i en [[förort]] till Denver , rapporterar nyhetsbyrån AP ."
+förort,915457d_69_79,2006-2007,modern,3,0,2,True,other_misplaced,"Förhållandet mellan ordningsmakten och ungdomarna i de invandrartäta [[förorterna]] är spänt , i synnerhet efter kravallerna för två år sedan , då ungdom"
+förort,918a05c_127_135,2006-2007,modern,1 2,0,2,True,multi_sense_usage,gladdning exploderade på Tjerizovskij-marknaden i en av Moskvas östra [[förorter]] i morse .
+förort,91a4d7c_14_20,2006-2007,modern,1 2,0,2,True,multi_sense_usage,Brandmän i en [[förort]] till Vancouver i Kanada gjorde en makaber upptäckt när de larmats til
+förort,91b326d_72_80,2006-2007,modern,1 2,0,2,True,multi_sense_usage," två ungdomars död som ledde till fjolårets våldsamma upplopp i Paris [[förorter]] och andra franska städer kunde ha förhindrats , enligt den franska po"
+förort,91cbdff_83_89,2006-2007,modern,1 2,0,2,True,multi_sense_usage,kor dödades i dag när en självladdning exploderade i ett varuhus i en [[förort]] till Sri Lankas huvudstad Colombo .
+förort,91da6ae_29_37,2006-2007,modern,1 2,0,2,True,multi_sense_usage,"Enligt vittnen har den södra [[förorten]] Haret Hreik , där Hizbollah har sitt högkvarter , varit målet för fle"
+förort,91f6e8e_71_79,2006-2007,modern,1 2,0,2,True,multi_sense_usage,"nligt uppgifter till nyhetsbyrån AFP hade ministern kommit i bil till [[förorten]] , Akouedo , en av de värst drabbade av giftavfallet ."
+förort,9ab8829_78_84,2006-2007,modern,1 2,0,2,True,multi_sense_usage,umentärfilm driver Cameron tesen att en grav som 1980 upptäcktes i en [[förort]] till Jerusalem är Jesu grav .
+förort,d6f796f_145_153,2006-2007,modern,3,0,2,True,other_misplaced, Fittja söder om Stockholm utlovade hon en miljardsatsning på utsatta [[förorter]] .
+förort,e0258e4_72_82,2006-2007,modern,3,0,2,True,other_misplaced, börjar boende i allmännyttans hus i de så kallade miljonprogrammen i [[förorterna]] också ansöka om att få bilda bostadsrätter .
+förort,e07e70a_163_171,2006-2007,modern,1 2 3,0,2,True,multi_sense_usage,g av staden där kvarter för kvarter har kartlagts från innerstan till [[förorten]] .
+förort,152f8192_98_104,2010-2011,modern,1 2,0,2,True,multi_sense_usage,m två främlingar som möts på tåget mellan Stockholm och den idylliska [[förort]] där de båda bor .
+förort,27220a9d_37_45,2010-2011,modern,1 2,0,2,True,multi_sense_usage,"Svenskan Marie Bengtsson , som bor i [[förorten]] Mount Ommaney , cirka 1,5 mil från centrum , följer utvecklingen noga"
+förort,2723f010_128_134,2010-2011,modern,1 2,0,2,True,multi_sense_usage, ett uppskjutet firande av internationella kvinnodagen som hölls i en [[förort]] till huvudstaden Harare i torsdags .
+förort,272c0cdb_152_160,2010-2011,modern,1 2,0,2,True,multi_sense_usage," ryska agenter under falska namn , bidande sin tid i villakvarter och [[förorter]] ."
+förort,272e222d_15_21,2010-2011,modern,1 2,0,2,True,multi_sense_usage,"En bit  , i en [[förort]] , befinner sig svensken Ulf Hjertquist , 78 , som bott i Australien i"
+förort,327d377_25_33,2010-2011,modern,3,0,2,True,other_misplaced,Ett barn i invandrartäta [[förorten]] Rinkeby utanför Stockholm har dubbelt så många hål i tänderna som ett
+förort,91a00e10_103_111,2010-2011,modern,1 2,0,2,True,multi_sense_usage,mist livet när säkerhetsstyrkor öppnade eld mot demonstranter i flera [[förorter]] till Damaskus .
+förort,91a03325_37_45,2010-2011,modern,1 2,0,2,True,multi_sense_usage,"Fyllnadsvalet hölls i Bangkoks norra [[förorter]] och stod mellan en fängslad , terroranklagad ledare för de så kallade"
+förort,91a074a0_74_80,2010-2011,modern,1 2,0,2,True,multi_sense_usage,ing 50 miljövänner och företrädare för oppositionen hade samlats i en [[förort]] till Moskva för att protestera mot att en del av Chimki-skogen offras
+förort,91a2395b_5_11,2010-2011,modern,1 2,0,2,True,multi_sense_usage,I en [[förort]] till huvudstaden ska ” dussintals ” soldater ha flytt i lördags när d
+förort,91a4f80b_61_69,2010-2011,modern,1 2,0,2,True,multi_sense_usage,"Under natten tog sig syriska soldater i stort antal in i två [[förorter]] till Damaskus där man avlossade skott och genomförde arresteringar , "
+förort,91a6730e_125_133,2010-2011,modern,1 2,0,2,True,multi_sense_usage, följde med den mexikanska militären ut på knarkrazzia i Mexico Citys [[förorter]] .
+förort,91ad1133_45_55,2010-2011,modern,1 2,0,2,True,multi_sense_usage,Om försöket att leda ut vattnet via de östra [[förorterna]] mot Siambukten inte lyckas riskerar bankområdet Sathorn och området k
+förort,9a00d9cc_41_47,2010-2011,modern,3,0,2,True,other_misplaced,"Den sätter fingret på något viktigt , en [[förort]] med lite dåligt rykte som man vänder till något positivt , att man ka"
+förort,ae466f9_177_185,2010-2011,modern,3,0,2,True,other_misplaced,"lir negativt , det vill säga invandrare blir den kriminella som bor i [[förorten]] ."
+förort,d194e1a0_55_61,2010-2011,modern,1 2,0,2,True,multi_sense_usage,"– Ja , vi är nu hos mina svärföräldrar i St Lucia , en [[förort]] till Brisbane , säger Victoria Cain , örebroare som bor i en förort t"
+förort,e0bc6797_44_52,2010-2011,modern,3,0,2,True,other_misplaced,"Och upprustningen blev det inte mycket av i [[förorten]] , i Rinkeby galleria till exempel var säkerheten så dålig förra året "
+förort,e283a71f_53_61,2010-2011,modern,3,0,2,True,other_misplaced,"En bättre förståelse för den problematik som finns i [[förorten]] och en närmare kommunikation med invånarna , det är målet med att läg"
+förort,152f3b45_118_126,2014-2015,modern,3,0,2,True,other_misplaced,"dlar ämnet rasism , och den tar bland annat upp hur olika storstäders [[förorter]] åsidosätts ."
+förort,15b59667_23_29,2014-2015,modern,1 2,0,2,True,multi_sense_usage,"Människor som bor i en [[förort]] , i utkanten av Europa eller Ersboda i Umeå t ex , känner sig ofta i "
+förort,272318f3_85_91,2014-2015,modern,1 2,0,2,True,multi_sense_usage,"mes Holmes , som 2012 sköt ihjäl tolv biobesökare och skadade 70 i en [[förort]] till Denver , Colorado , döms till livstids fängelse utan möjlighet t"
+förort,272c3e5c_12_18,2014-2015,modern,1 2,0,2,True,multi_sense_usage,Boende i en [[förort]] söder om staden berättar att de vaknade av ljuden av granater och vit
+förort,2ac79a9_68_74,2014-2015,modern,1 2,0,2,True,multi_sense_usage,Och ett exempel på det är den nya forskningsstad som byggs där i en [[förort]] och som kommer att få 100.000 innevånare om några år .
+förort,8524baa_162_172,2014-2015,modern,3,0,2,True,other_misplaced,na i framtiden vågar chansa mer och framförallt lita på ungdomar från [[förorterna]] .
+förort,852721c_110_118,2014-2015,modern,3,0,2,True,other_misplaced,l som bor i Tensta har skrivit en bok om den ökade radikaliseringen i [[förorten]] och hon menar att den bland annat beror på att extrema organisationer
+förort,8f399853_111_121,2014-2015,modern,3,0,2,True,other_misplaced,mission och tydliga mål för att minska skillnaderna mellan de utsatta [[förorterna]] och resten av Sverige .
+förort,91a08a7e_105_111,2014-2015,modern,1 2,0,2,True,multi_sense_usage," , sa han på torsdagen till reportrar utanför sitt blygsamma hus i en [[förort]] till Los Angeles , enligt AFP ."
+förort,91a63702_40_46,2014-2015,modern,1 2,0,2,True,multi_sense_usage,"Efter attacken med nervgasen sarin i en [[förort]] till Damaskus i augusti 2013 , som många i väst anklagade regimen för"
+förort,91ae896f_167_177,2014-2015,modern,1 2,0,2,True,multi_sense_usage,egimens förklaringar kring sarin-gasattacken i de rebellkontrollerade [[förorterna]] i Damaskus i augusti som dödade hundratals civila .
+förort,9a0b327b_176_184,2014-2015,modern,3,0,2,True,other_misplaced, framställer man det som att det enda kvinnoförtryck som finns sker i [[förorten]] .
+förort,9a0cc80b_111_121,2014-2015,modern,3,0,2,True,other_misplaced,mission och tydliga mål för att minska skillnaderna mellan de utsatta [[förorterna]] och resten av Sverige .
+förort,d6941a31_131_139,2014-2015,modern,1 2,0,2,True,multi_sense_usage,"erige bor villa , radhus eller mindre hyresfastighet i små städer och [[förorter]] där effektiv kollektivtrafik är en utopi ?"
+förort,e0bc7de2_51_57,2014-2015,modern,1 2,0,2,True,multi_sense_usage,"Man kan tycka att detta är en liten gräsplätt i en [[förort]] och kanske inte så intressant , men för Yimby handlar det om vilken s"
+förort,e0bef5fa_135_143,2014-2015,modern,3,0,2,True,other_misplaced,andet till kriminalitet aldrig normaliseras bara för att det händer i [[förorten]] .
+förort,e281ca93_106_114,2014-2015,modern,3,0,2,True,other_misplaced,e fungera som en motvikt mot mediebilden av Bergsjön och de som bor i [[förorten]] .
+förort,e286b1c8_129_135,2014-2015,modern,1 2,0,2,True,multi_sense_usage,"dan 70-talet , men under tisdagen fick backaborna ett smakprov på hur [[förort]] ska bli stad ."
+förort,152a152e_60_70,2018-2019,modern,3,0,2,True,other_misplaced,"Det används av politiker och syftar på utanförskap , våld i [[förorterna]] och en integration som är svår att hinna med ."
+förort,51689e1c_102_108,2018-2019,modern,1 2,0,2,True,multi_sense_usage,fick de veta att deras bil hade tagits i förvar och bogserats till en [[förort]] .
+förort,85209ce_200_208,2018-2019,modern,1 2 3,0,2,True,multi_sense_usage,"nnerstad , en garageplats i centrala Vasastan , eller en liten etta i [[förorten]]  ."
+förort,91a5430a_87_95,2018-2019,modern,1 2,0,2,True,multi_sense_usage,"ommer att respektera vapenvilan , med undantag för områden i Damaskus [[förorter]] som hålls av just ” terrorister ” , säger stabschefen för Irans milit"
+förort,91aebb09_117_123,2018-2019,modern,1 2,0,2,True,multi_sense_usage,"ingar och raketbeskjutningar av rebellkontrollerade östra Ghouta , en [[förort]] till Syriens huvudstad Damaskus ."
+förort,9a08ecc8_193_199,2018-2019,modern,3,0,2,True,other_misplaced,"bo här i Göteborg , bara för att du rör dig i den miljön och bor i en [[förort]] så innebär det per automatik att du är kriminell ."
+förort,9a0f1839_257_267,2018-2019,modern,3,0,2,True,other_misplaced,"örbud mot slöja i förskolan , fler poliser och svenska kulturcenter i [[förorterna]] ."
+förort,a4e65a4c_174_184,2018-2019,modern,3,0,2,True,other_misplaced,tt starta en bokmässa som lyfter fram författare som bor och verkar i [[förorterna]] .
+förort,d695dc39_156_166,2018-2019,modern,3,0,2,True,other_misplaced,inister Stefan Löfven har gjort ett utspel om att ” skicka in armén i [[förorterna]] ” .
+förort,d69b1d46_113_123,2018-2019,modern,3,0,2,True,other_misplaced,"mer försiktigt – man pratar om utanförskapsområden och brottslighet i [[förorterna]] mer allmänt , medan SD går längre i sin retorik ."
+förort,d69def56_57_65,2018-2019,modern,3,0,2,True,other_misplaced,Men det skapar ju en bild att det är en slags krigszon i [[förorten]] och det är en förödande bild .
+förort,e0b2790e_68_76,2018-2019,modern,3,0,2,True,other_misplaced,"I en föreställning som beskrivs som ett samtal om livet , musik och [[förorten]] berättar musikproducenten Salla Salazar om sin uppväxt i Norsborg ."
+förort,e0b6724d_37_47,2018-2019,modern,3,0,2,True,other_misplaced,"– Den allra vanligaste satsningen på [[förorterna]] är hårdare tag , men vi har sett att det behövs fler mötesplatser ."
+förort,e0b7ace7_103_113,2018-2019,modern,3,0,2,True,other_misplaced,"r högre i bostadsområden med hög andel hyresrätter , och att det är i [[förorterna]] och i de hyrda bostäderna som integrationen sker ."
+förort,e0b96f2c_55_63,2018-2019,modern,3,0,2,True,other_misplaced,"Det handlar ju snarare om situationen som vi som bor i [[förorten]] befinner oss i och den är komplex , säger Emma Ström som bor i Tensta"
+förort,e0bf061f_72_82,2018-2019,modern,3,0,2,True,other_misplaced,"samtliga innerstadsstadsdelar är droganvändandet större än de utsatta [[förorterna]] där få läser vidare på universitet och arbetslösheten är hög , som ti"
+förort,e0bfcbf9_49_57,2018-2019,modern,3,0,2,True,other_misplaced,– Det finns så många faktorer av utsatthet här i [[förorten]] men det enda man pratar om när man pratar om otrygghet är de kriminel
+förort,e28354a7_35_45,2018-2019,modern,3,0,2,True,other_misplaced,– Jag tror att det är beror på hur [[förorterna]] utmålas och vilken bild som finns av ungdomar i förorterna .
+förort,f340b10e_65_75,2018-2019,modern,1 2,0,2,True,multi_sense_usage,"– Körkort är ofta nyckeln in i samhället och ska landsbygden och [[förorterna]] leva då behövs verkligen körkortet , säger Paavo Ruokojärvi ."
+förort,152744b6_30_36,2022-2023,modern,1 2,0,2,True,multi_sense_usage,– Vi har ju vuxit upp i någon [[förort]] och att då hitta en plats i det här landet som man känner anknytning 
+förort,8525bcb_119_127,2022-2023,modern,3,0,2,True,other_misplaced,arbror på arabiska ) som driver en kiosk som alla kan relatera till i [[förorten]] .
+förort,852cb48_160_168,2022-2023,modern,3,0,2,True,other_misplaced,ska på ett bättre sätt kan kopplas samman med betongen och asfalten i [[förorten]] .
+förort,852e60e_87_95,2022-2023,modern,3,0,2,True,other_misplaced,ia sina böcker visa prov på hur vardagen ser ut i till exempel Järvas [[förorter]] i norra Stockholm .
+förort,8f39d1d_99_105,2022-2023,modern,3,0,2,True,other_misplaced,"a den man var , utan man kan ta sig i kragen , lyfta sig ur en utsatt [[förort]] och faktiskt stå där och vara en partiledarkandidat ."
+förort,8f3eb700_237_245,2022-2023,modern,3,0,2,True,other_misplaced,me politikern Rasmus Paludan planerade bränna koranen i flera svenska [[förorter]] .
+förort,91a21f54_38_46,2022-2023,modern,1 2,0,2,True,multi_sense_usage,"Striderna trappades också upp i Kievs [[förorter]] , framför allt i staden Bucha i nordväst och vid en motorväg som lede"
+förort,91a3cab4_25_31,2022-2023,modern,1 2,0,2,True,multi_sense_usage,"Det är en liten idyllisk [[förort]] som är förvandlad till en kyrkogård , berättar SVT:s utrikesreporter "
+förort,91a44507_129_135,2022-2023,modern,1 2,0,2,True,multi_sense_usage,"ar i brand på den ryskkontrollerade flygbasen Antonov i Hostomel , en [[förort]] i nordvästra Kiev ."
+förort,91ac22ec_186_196,2022-2023,modern,1 2,0,2,True,multi_sense_usage,"dra branden nordöst om Aten från att sprida sig till de intilliggande [[förorterna]] Pentéli , Pallíni , Anthoúsa och Gérakas , med sammanlagt närmare 30 "
+förort,91ad7630_90_96,2022-2023,modern,1 2,0,2,True,multi_sense_usage,"ut den 7 juli i Cité Soleil , som är en mycket fattig och tätbefolkad [[förort]] till Port-au-Prince ."
+förort,93a27618_52_60,2022-2023,modern,3,0,2,True,ocr_damaged,Enligt Mohamed har ” alla hört många historier från [[förorten]] ” om att socialtjänsten ” tar barn för väldigt små anledningar ” .
+förort,ac22601_51_59,2022-2023,modern,1 2,0,2,True,multi_sense_usage,- Jag var i Ukraina i höstas och besökte två av de [[förorter]] till Kiev som togs av Ryssland och fick se de massgravar som finns dä
+förort,d6900fc4_99_107,2022-2023,modern,3,0,2,True,other_misplaced,r kameraövervakning och hårdare straff för att öka tryggheten i vissa [[förorter]] som han menar håller på att förvandlas till getton .
+förort,d690923f_149_155,2022-2023,modern,1 2,0,2,True,multi_sense_usage,"fortfarande attackerar Kiev , trots att de drivits ut från Irpin , en [[förort]] nordväst om huvudstaden som har varit utsatt för hårda strider , rapp"
+förort,e0bb25c1_85_95,2022-2023,modern,1 2,0,2,True,multi_sense_usage,arna är att det spelas in fler filmer över lag i länet – men även att [[förorterna]] har flera fördelar .
+förort,e0be59b6_113_121,2022-2023,modern,3,0,2,True,other_misplaced,"lappar utdelade i år av Ortens tomtenissar , som själva är uppvuxna i [[förorten]] , med stöd av volontärer och sponsorer ."
+förort,e2868970_18_26,2022-2023,modern,3,0,2,True,other_misplaced,"– Jag kommer från [[förorten]] , det ger mig helt andra förutsättningar , min bakgrund försvårar för"
+herre,070ad1b2_225_230,1880-1883,historical,5,0,1,True,merged_rare_sense,"hail först befall : "" Stig Ipp , » V » bör endast knäfalla inför tvär [[Herre]] ! """
+herre,08909d2e_240_246,1880-1883,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,rar sig upplyst af tusentals ljus och fyld af högtidsklädda damer och [[herrar]] .
+herre,0acbfddf_163_169,1880-1883,historical,8,0,1,True,merged_rare_sense,"la den fordrade krigskontribnlionen , wisa endast , att kilenerna äro [[herrar]] till sjös ."
+herre,16a15f9a_31_37,1880-1883,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,"Vestra Göinge Härads Sparbanks [[Herrar]] Stiftare , Principaler och Direktions Ledamöter kalias härmed till år"
+herre,1a64b734_20_26,1880-1883,historical,3 4,0,1,True,merged_rare_sense,"lig stat — men mina [[herrar]] godsegare från östern , utöfven sjelfva en smula kristendom och krist"
+herre,243fb28_87_93,1880-1883,historical,1,1,1,False,era_driven_cluster,"0 för herrar och 1 : 25 för damer , samt till den senare ä 1 : 25 för [[herrar]] , 1 kr ."
+herre,2c5232ef_37_42,1880-1883,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"sör mötet waldes m:r Letailleur , en [[herre]] , som häktades strax före den & gt ; 8 Mars och nytz siuppit ut ur fä"
+herre,349b575d_101_107,1880-1883,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"egen ingång samt med eldning och städning , passande för en eller två [[herrar]] , finnes den 1 April att hyra i Ax 18 Parisgatan ."
+herre,3dcdcb9d_0_6,1880-1883,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,[[Herrar]] Ledamöter behagade sammanträda i Stockholms stads Brandförsäkringskon
+herre,409678bf_3_9,1880-1883,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"De [[herrar]] studerande , sorn anmält sig önska deltaga i undertecknade kollegium "
+herre,450b1e06_0_6,1880-1883,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,[[Herrar]] Ledamöter af Stora Kopparbergs läns Landtmäteriförening anmodas härig
+herre,6f023dd0_14_19,1880-1883,historical,1 3 8,0,1,False,over_split_dominant;era_driven_cluster,"Napoleon , en [[herre]] som var republikan under kejsardömet och nu blifvit kejserlig under r"
+herre,7b8bfe9e_54_60,1880-1883,historical,1 7,0,1,False,over_split_dominant;era_driven_cluster,på nämdemannen Per Larssons i Danshyttan skogsmark af [[herrar]] Per Ersson oell Per Karlsson från Hammarn .
+herre,860ea331_29_35,1880-1883,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,Nu genast kunna 6 å 8 bättre [[herrar]] erhålla god spisning för 40 kronor i månaden ; middagar serveras äfve
+herre,9f24ae33_0_6,1880-1883,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,[[Herrar]] delegare uti Ang fartygs-Aktiebolaget Skandinavien behagade sammanträ
+herre,a1ec6aff_313_319,1880-1883,historical,1 3,0,1,False,over_split_dominant;era_driven_cluster,s utlåtande i anledning af berörda framställning att vid sammanträdet [[herrar]] hufvudmiin delgifvas .
+herre,a824c10_157_163,1880-1883,historical,1,0,1,False,over_split_dominant;era_driven_cluster,a Utmärker sig för fullkomlig renhet och hvithet Finnes hos de flesta [[herrar]] handlande och försäljes till fabrikens pris i parti af Jlb
+herre,aa2ea754_88_94,1880-1883,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,", klosetfc samt eldning och städning , finnas för en eller två bättre [[herrar]] att hyra i huset JS 24 Kungstensgatan , bredvid Tekniska Högskolan ."
+herre,b1ca6879_76_81,1880-1883,historical,5,0,1,True,merged_rare_sense, landtbon nu i likhet nied bonden Paavo endast väntar växten af » vår [[herre]] » .
+herre,b4a34e3b_170_176,1880-1883,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,"a åsigter “ , andra goda egenskaper att förtiga , af partiets talföre [[herrar]] framhållas i den vackraste belysning ."
+herre,c1f7cea7_106_112,1880-1883,historical,1,0,1,False,over_split_dominant;era_driven_cluster," åren , hvilken han på följande sätt afslufado ) : Så blefvo då samme [[herrar]] , som hade författat och derpå 2:no •gånger granskat det af dem förfa"
+herre,d6592b33_4_10,1880-1883,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"för [[herrar]] , damer och barn , med flera artiklar , som säljas till lie mest bill"
+herre,e1163920_48_54,1880-1883,historical,1,0,1,False,over_split_dominant;era_driven_cluster,De som vilja deltaga uti en enkel kollation för [[herrar]] studentsångare å hotell StorkäUaren om fredag afton efter konsertens 
+herre,e5c9afd2_48_54,1880-1883,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,Anteckningslista för deltagande uti den Hal som [[Herrar]] Stadsfullmäktige låta anordna i Frimuraresamliällets lokal den 10 näs
+herre,e76723e0_167_173,1880-1883,historical,7,0,1,True,merged_rare_sense,"ier , får jag på fleres begäran kalla intresserade att sammanträda på [[herrar]] Ekendahl & komp:is kontor lördagen den 17 dennes kl. 5 e. m . för att"
+herre,ea0ab0a8_86_92,1880-1883,historical,1,0,1,False,over_split_dominant;era_driven_cluster,ch Domsjö Aktiebolag kallas till ordinarie bolagsstämma i Hernösand ä [[Herrar]] Joh .
+herre,f46abcda_16_22,1880-1883,historical,1 6 7,0,1,False,over_split_dominant;era_driven_cluster,"oktober , hafva [[herrar]] kaptenerne Bosreus oell Zettersten , flottchefen Edlund , handlanden "
+herre,f53d25fd_21_27,1880-1883,historical,1,1,1,False,era_driven_cluster,Göteborgs Roddklubbs [[herrar]] ledamöter kallas till gemensamt klubbsammanträdo med Göteborgs Segels
+herre,0f336d47_175_180,1888-1891,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"t och fyldt med parfym eller Bmå bitar guldpapper , i hufvudet på den [[herre]] , mod hvilken hon önskar dansa ."
+herre,270085fd_46_53,1888-1891,historical,5,0,1,True,merged_rare_sense,"Jag tänkte strifwa nägot om werksaniheten och [[Herrens]] trofasta ledning med oh , men brefwet torde redan wara för längt ."
+herre,28dd0823_14_20,1888-1891,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,"Aktningsvärda [[Herrar]] och Damer , som hafva anställning på kontor , i affär eller idka stud"
+herre,2ae5bde4_7_13,1888-1891,historical,7,0,1,True,merged_rare_sense,""" Mina [[herrar]] "" , började han med en fast och långsam röst , "" jag tror hädanefter "
+herre,38fc5258_3_9,1888-1891,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"Om [[Herrar]] Hyresgäster åstunda en ordentlig Vedsågare , så kan anmälan göras uti"
+herre,3b5ef78a_56_62,1888-1891,historical,7,0,1,True,merged_rare_sense,"Essbouquet , Fina sorterade Näsduksparfymer , minut hos [[Herrar]] J . H . Salomon och G . H , Hasselblad , i parti hos"
+herre,4701d8df_0_6,1888-1891,historical,1,0,1,False,over_split_dominant;era_driven_cluster,[[Herrar]] Handlande torde ej försumma till fallet att vid reqvisition af Borsta
+herre,4701e420_159_164,1888-1891,historical,4 8,0,1,True,merged_rare_sense,"erres aptit är i ständigt aftagande . » » Du hyser stor omsorg om din [[herre]] , det gläder mig ; men du behöfver icko oroa dig deröfver — tvärtom ,"
+herre,488c4d84_214_220,1888-1891,historical,6 7,0,1,True,merged_rare_sense,ärnskupor att anbringa på spislar m . m . försäljas lios de förnämsta [[herrar]] Järnhandlare i riket .
+herre,5089775b_67_73,1888-1891,historical,7,0,1,True,merged_rare_sense,Från sin spetsbergsexpedition å- terkommo i lördags till Stockholm [[herrar]] Nordenskiöld den yngre och Klinckowström efter ett kortare besök hos 
+herre,5a33b430_6_12,1888-1891,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,"dessa [[herrar]] , att om de blefvo återvalda till direktörer för bankafdelningen i No"
+herre,6a07cc37_91_97,1888-1891,historical,7,0,1,True,merged_rare_sense,"iebolaget Perioden intill nästa års ordinarie bolagsstämma utgöres af [[Herrar]] Gustaf Janzon , E ."
+herre,85a9dbe4_69_75,1888-1891,historical,3 6 7,0,1,True,merged_rare_sense,"På grund af hvad sålunda blifvit anfördt få komiterade föreslå , att [[herrar]] stadsfullmägtige ville besluta : att , för vinnande af en enkel och l"
+herre,8c23354d_206_212,1888-1891,historical,1,0,1,False,over_split_dominant;era_driven_cluster,llhandahållas goda och billiga Linné- och Jmgcr^ & lt ; — i varor för [[herrar]] och damer samt beställningar af skjortor och all slags linnesiömnad m
+herre,95f75b6c_12_18,1888-1891,historical,7,0,1,True,merged_rare_sense,Att vi till [[Herrar]] Karl Larsson & Co. öfverlemnat vår minutaffär i f. d. Möllerska gårde
+herre,9895e8ed_0_6,1888-1891,historical,7,0,1,True,merged_rare_sense,"[[Herrar]] lastemottagare med ångaren Göthe , Kapten John Ternström , frän Stett"
+herre,a03388d0_56_62,1888-1891,historical,6,0,1,True,merged_rare_sense,"Utom det förut nämda hederspriset för djur i flock , ba [[herrar]] prisdomare tillerkänt herr Cassel ett andra pris ( mindre silfver med"
+herre,a2006c73_4_10,1888-1891,historical,1,1,1,False,era_driven_cluster,"för [[herrar]] kl. 7 — 9 f. m . och kl.  1 , 2 — 4 e. m . för damer kl. 10 — 12 f. m"
+herre,be03a26a_33_38,1888-1891,historical,8,0,1,True,merged_rare_sense,"I hopp att dock till slut blifwa [[herre]] Öfwer det flrämda djuret , försummade ryttaren att i rätta ögonblicke"
+herre,dc3a4255_172_177,1888-1891,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster," nu så svag , dels kunde hon ju näppeligen i denne elegante och säkre [[herre]] igenkänna deli bruiistekte och orakade grufarbetare , som för tolf år"
+herre,e6ee4368_17_23,1888-1891,historical,3 6,0,1,True,merged_rare_sense,"Hr talman , mine [[herrar]] , jag har ovanligt länge besvärat kammaren med mitt anförande , men j"
+herre,ea8b3e61_77_83,1888-1891,historical,7,0,1,True,merged_rare_sense,"ingen är undertecknad af fem af länens mera framstående jordbrukare , [[herrar]] Stenbeck , Gudhem , friherre Klingspor , Råbeck , Heyman , Vårgårda ,"
+herre,eb14185f_115_121,1888-1891,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"rade » Kunde någon af » Intermédiaires » läsare och icke uniformerade [[herrar]] , medan sidoskeppen måhända benäget lämna några upplysningar lik"
+herre,fb4beef6_9_14,1888-1891,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,"En äldre [[herre]] med respektabelt utseende , snöhvitt hår och gult svampigt ansigte , "
+herre,0384a535_3_8,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,En [[herre]] här i vagnen har bytt kläder med mig ; han gick sin väg efter att ha 
+herre,166bce05_259_265,1896-1899,historical,7,0,1,True,merged_rare_sense,"ige efter följande till afgång vid innevarande års slut berättigade : [[Herrar]] Robert Ternström , S ."
+herre,22b36225_177_183,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster," , .lagtgevär , Lod- och Fjederregulatorer , Guldur och Silfverur för [[Herrar]] och Damer , Herrkostymer , Kostym- tyger , Vinter- och Somniarkapnfyg"
+herre,47f5da6b_11_16,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"* "" Gammal [[herre]] skall också fycka om Noddy * , sade han i en mera befallande än ödmju"
+herre,4ec5ee3_77_83,1896-1899,historical,1 7,0,1,False,over_split_dominant;era_driven_cluster,", mine herrar , ljöd på en gång en hes röst genom salen , tyst , mine [[herrar]] , tyst !"
+herre,7460b3b_71_76,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"astigt ryktes dörren upp , och mödsamt klättrar in en korpulent äldre [[herre]] , med en läderväska i handen , och ijunkcr helt och hållet utmattad n"
+herre,79fb6937_170_176,1896-1899,historical,7,0,1,True,merged_rare_sense,"gen ner till Vargöns fabriker , och är det på entreprenad uppfördt af [[Herrar]] Ullgren och Friman i Göteborg uti en tilltalande och vacker stil ."
+herre,8166bb23_150_156,1896-1899,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,ch å inbjudningskorten till densamma stå orden : » Samtliga damer och [[herrar]] infinna sig i hofkostym från 1797 . » Kejsar Wilhelm ämnar kläda sig 
+herre,81a307a2_132_138,1896-1899,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,"t bär få , men vi ha många konsuler , till och med så grant betitlade [[herrar]] som generalkonsuler , hvilka icke ha ett dyft mer att göra , än att g"
+herre,835fe4a3_3_8,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"En [[herre]] , som just höll på att påtaga ytterrocken , lade märke till , att ett"
+herre,905cef3a_74_80,1896-1899,historical,1 6,1,1,False,era_driven_cluster," mellan åskådarnes leder rullade det ena ekipaget efter det andra med [[herrar]] i högtidsdrägt och damer i ljusa , eleganta toaletter ."
+herre,a030f891_61_67,1896-1899,historical,8,0,1,True,merged_rare_sense,"Men så snart slagen upphört , upphör han att lida , och dess [[herres]] slag äro för hunden det värsta lidande , för hvilket han kan blifva u"
+herre,a2940b4d_125_130,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster," kommer neddunkande midt i damafdelningen en ursinnigt gestikulerande [[herre]] , fruns man ."
+herre,a45a484f_137_143,1896-1899,historical,8,0,1,True,merged_rare_sense,"och med att inom loppet af några månader spaniorerna åter skulle vara [[herrar]] på Cuba , har icke uträttat något mot insurgenterna ."
+herre,a61830e9_105_111,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"llevaror , väfoader samt korta varor , är nu utkommen och sändes till [[Herrar]] återförsäljare på begäran gratis och franco ."
+herre,a767e67e_79_85,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"äden i ylle o. bomull , hvita broderade Förkläden , Jägerartiklar för [[Herrar]] oeh Damer , Hemstickade Yllevaror : Koftor , Västar , Underkjolar , B"
+herre,a87ae805_4_10,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"för [[Herrar]] och Damer , i alla qvalitéer och storlekar , billigast i Ma I ma v Aj"
+herre,a99fce1_99_105,1896-1899,historical,3 6,0,1,True,merged_rare_sense,"tå , hvad nöje han gamle fattige man kunde bereda så höga och förnäma [[herrar]] , hvilket gaf Koskull anledning svara , att gubbens vackra sondotter "
+herre,aecb234a_151_157,1896-1899,historical,6,0,1,True,merged_rare_sense,"isbelönade vid flera utställningar och på det lifligaste förordade af [[Herrar]] fackmän och jordegare , öfver 700 räfsor äro i bruk , hvilket bevisar"
+herre,b905ad1d_6_12,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,Några [[herrar]] läte för nöjes skull binda för ögonen på sig och valde sedan på måfå 
+herre,c3a37cc8_174_180,1896-1899,historical,7,0,1,True,merged_rare_sense,"la Filialen Ceies tillverkningar , äfvensom Öfverums samt de artiklar [[Herrar]] Carl Jakobson och Joh:s Danielsen Stockholm föra på lager ."
+herre,d19d6ad_242_247,1896-1899,historical,2,0,1,True,other_misplaced,"ch hustru ; gifter man sig på grund af bekvämlighetshänsyn , blir man [[herre]] och fru , och gifter man sig af politiska eller finansiella orsaker ,"
+herre,d4985d03_42_48,1896-1899,historical,7,0,1,True,merged_rare_sense,"Deltagare i Soiréen erhålla biljetter hos [[Herrar]] Brand & Anderson , hvaremot icke sådana säljas eller tillhandahållas "
+herre,e052755a_25_30,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"— Det år en vigsel , min [[herre]] , svarade den gamle mannen , men jag  att det ej har mycket af gifter"
+herre,e4a5cde3_180_186,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"mma ; och särskildt frambäres dess stora tacksamhet till de damer och [[herrar]] , hvilka personligen medverkat vid festen på Kullen den 30 sistl."
+herre,ed0e3f48_159_165,1896-1899,historical,4,0,1,True,merged_rare_sense,"rättelse , när konungen komme in på borggården . — gården . — » Är ni [[herren]] i huset ? » frågade den yngre af officerarne på tyska språket och i m"
+herre,f7128524_112_118,1896-1899,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"uptänkta öfverläggning blef , attalia enades örn att skrifva till den [[herren]] , som gjort «Farfadern » , den der bysten i Stockholm , och anhålla ,"
+herre,067cafef_0_6,1904-1907,historical,6 7,0,1,True,merged_rare_sense,"[[Herrar]] socialdemokrater , som nnmera icke genera elg för att läjga i öppen d"
+herre,23e46d87_221_226,1904-1907,historical,8,0,1,True,merged_rare_sense," igen , han föll på knä , nära att svimma , men åter lyckades han bli [[herre]] öfver sig själf och stirrade ut i mörkret , i den lugna , stilla döds"
+herre,295a8705_100_106,1904-1907,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,"ögtidligheten de särskildt inbjudna , en lysande samling af damer och [[herrar]] , tagit plats , damerna i hvit hofdräkt utan släp och herrarne i stor"
+herre,307f82b9_91_97,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"aren inkommet ett stort och extra fint lager af alla slags skodon för [[herrar]] , damer och barn ; siiljes till mycket bil liga , men bestämda priser"
+herre,371c58d_42_48,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"Förutom tjänstemännen här hade ett dussin [[herrar]] anländt från Féllins själfförsvarsförbund , så att vi voro cirka 18 å"
+herre,40d6ee3_30_36,1904-1907,historical,8,0,1,True,merged_rare_sense,"Brun hastade att fullgöra sin [[herres]] befallning , och något senare minskades briggons segel och dess ankar"
+herre,5177a043_32_37,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"Men sekreteraren , en allvarlig [[herre]] med slugt blinkande ögon , skakade tviflande på hufvudet , då han fic"
+herre,56fdd92c_231_237,1904-1907,historical,3 6 7,0,1,True,merged_rare_sense,"i Kolstad , Nils Persson därstädes och Fr. Petersson i Kärr Hvarjämte [[herrar]] Hjalmar Hultenberg , Kungsgården och P . Pehrson , Mörby , omvaldes t"
+herre,5a993562_124_131,1904-1907,historical,5,0,1,True,merged_rare_sense," ba människor att tacka , dock ajäifva hufvudsaken i hennes lif varit [[Herrens]] hjälp ."
+herre,66d3642e_92_97,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"ånad vid , en artig hälsning af en till synes främmande , elegant ung [[herre]] i blankskinande cylinder ."
+herre,6d3e4b0e_77_82,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"er till Kemisk Tvättning eller Färgning alla slags Kläder tillhörande [[Herr-]] , Dam- & Barngarderoben äfvensom Draperier , Gardiner , Dukar , Hands"
+herre,72e7b874_24_32,1904-1907,historical,6 7,0,1,True,merged_rare_sense,"Men nu ville jag  fråga [[herrarna]] , om de där socialisterna ka rätt att genom tina tidningar försöka at"
+herre,7bba9e1e_58_64,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"Men under jaktens gång dröjde det ej länge , förrän dista [[herrar]] friskyttar voro inua ä en annan byruta , där de ej hade minsta rätt ,"
+herre,7d20a313_82_88,1904-1907,historical,6 7,0,1,True,merged_rare_sense,"sningar kunna erhållas hos bolagets ombudsman 1 Falun äfvensom hos de [[herrar]] veterinärer I länet , som tillika äro bolagets agenter och tillhandah"
+herre,8ea57fe8_52_58,1904-1907,historical,7,0,1,True,merged_rare_sense,"efter Gudstjänstens slut för val af nämndemän efter [[Herrar]] Knut Källström och Hjeltens Karl Gustafsson , som på begäran entledig"
+herre,902e0d9f_96_102,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"sresande ooh hade hört många historier örn det muntra lif , som dessa [[herrar]] esomoftast föra på Bina resor ."
+herre,97503e0c_183_191,1904-1907,historical,3 6,0,1,True,merged_rare_sense,"na att dra dem uppför dessa stupande steniga backar , och inte gjorde [[herrarna]] arbetet lättare genom att stiga ur och hjälpa till ."
+herre,9f580042_23_28,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"befallde en svartklädd [[herre]] , som satt i vagnen framför en beslöjad dam oell en gosse på omkring "
+herre,a3b4a01_21_26,1904-1907,historical,4 8,0,1,True,merged_rare_sense,För att själf få bli [[herre]] öfver gården har hon till slut bestämt sig för att ta lifvet af sin s
+herre,b756918_153_158,1904-1907,historical,3,0,1,True,merged_rare_sense,"erliga gåfva af honom för 460,000 rubel , ty fursten var en slösaktig [[herre]] och .hade alltid användning för mynt ."
+herre,b756ebe3_3_9,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,De [[herrar]] skyttar från Kalmar och Öland sorn vilja lie ’ taga i samma kunna bek
+herre,b7dfabcc_13_18,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,Bn och annan [[herre]] fick en röd grann toffel Ull tecken af att han var ämnad till » toffe
+herre,bc9f0a12_145_151,1904-1907,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"äsdukar , Strumpor , Rosetter och Halsdukar , Jägerylle för Damer och [[Herrar]] ."
+herre,bd33bed5_243_248,1904-1907,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,"a landtmannapartiets mera fördunklade män och enkannerligen hos » den [[herre]] , hvilken k. m:t » — för att begagna hr Hedins dräpande ord från 1896"
+herre,c8f077ae_109_114,1904-1907,historical,8,0,1,True,merged_rare_sense,"g till den tron , att han efter en dylik katastrof skulle bli än mera [[herre]] på täppan , än han redan är ."
+herre,f0af75e1_44_49,1904-1907,historical,7,0,1,True,merged_rare_sense,"— Skrif ändå , om ni vill vara så god , min [[herre]] , sir John har måhända icke tänkt därpå ."
+herre,fd34433_161_167,1904-1907,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster,"gång skall få öfverlägga i lugn , men vi få väl se , hur mycket denne [[herres]] ord ha att betyda ; hittills har han aldrig visat sig vara annat än e"
+herre,03806159_121_129,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster, j gjorde med pansarbåtsbeslutet o. c . v. Det är tydligt att de båda [[herrarna]] icke tala om alldeles samma sak .
+herre,03822b88_125_130,1912-1915,historical,1 3 6,0,1,False,over_split_dominant;era_driven_cluster, fattige sjömanne » — Bertrandes fader — återvändt hem so n en förnäm [[herre]] och begått tvegifte genoa : a { t åkta fröken Servan-Tanis — Michelin
+herre,040f60e0_63_69,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"troligt förresten , ty mollskinn brukar vara vanligt at dylika [[herrar]] ; men hvad tror ni han frågade efter det - åh pyrtsan , det komme nog"
+herre,046369a2_17_23,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"1 kl. karbad för [[herrar]] servera * tis.l o. fred 10 f.m. — 9 e.m. , 2 tr. upp ."
+herre,04664be6_108_113,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster," det smakfulla \ itsordet att vara » en öfvorlofvad uf sjukdom bruten [[herre]] , som saknar all don ärligt uttalade och konsekvent fasthållna mening"
+herre,12bca8ea_121_127,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"beten förklarar jag detta riksmöte öppnadt och förblifver eder , gode [[herrar]] och svenske män , med all kunglig nåd och ynnest städse välbevågen ."
+herre,15650022_42_50,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"Det väckte ingen uppmärksamhet att de två [[herrarna]] ibland gingo fram till fönstret , som om de väntade någon ."
+herre,1df4818f_78_83,1912-1915,historical,8,0,1,True,merged_rare_sense,"ätta er m i en mans lidanden , då han märker , att en hut har blifvit [[herre]] öfver ho » nom "" '"
+herre,2146a7db_33_39,1912-1915,historical,8,0,1,True,merged_rare_sense,"Redan i lördags voro fransmännen [[herrar]] öfver den mycket omstridda orten Ablain , liksom de förut eröfrat byn"
+herre,2652dd15_154_160,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster, besvär öfver k. bfhdes resolution den 18 april 1913 med anledning af [[herrar]] K .
+herre,28d4b11a_3_8,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"Ki [[herre]] kom helt lugnt gatan fram , ilörd hudfärgad trikå , med bar hals , ba"
+herre,2a62f231_35_43,1912-1915,historical,1 7,0,1,False,over_split_dominant;era_driven_cluster,"Pettersson öfverföll ute på ägorna [[herrarna]] Johansson med en yxa och en lie , hvaivid sonen Johansson till sitt I"
+herre,2a679e6c_10_16,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"Damer och [[herrar]] som satta vlrde pi bibehållandet af ungdomens vackra yttre , nppnå de"
+herre,2d4a8f91_85_92,1912-1915,historical,5,0,1,True,merged_rare_sense,k : ; r hö pastor Backman ett med andakt åhördt !al öfver ämnet » Hör [[Herrens]] ord- .
+herre,44b6575a_26_32,1912-1915,historical,8,0,1,True,merged_rare_sense,"I Belgien äro fransmännen [[herrar]] öfver Lizerne och Het Sas , medan tyskarna tagit gården Van Heule sam"
+herre,4a79f1f2_97_103,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"er af alla sorters l / ndarklådvr , ylle , halfyllé och bomull , till [[herrar]] , damer och barn , Strandkoftor , Sticktröjor , Strumpor , Vantar m ."
+herre,4be52afa_80_86,1912-1915,historical,8,0,1,True,merged_rare_sense,"a häftiga motanfall hvilka vi alla tillbakaslogo , aro vi fortfarande [[herrar]] öfver de i går af oss eröfrade ställuingarna ."
+herre,67ac72a9_19_25,1912-1915,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,"Ett sällskap tyska [[herrar]] och damer , de flesta välkän da affärsmän i Malmö , hade rest till Fa"
+herre,86bbff5f_51_56,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"— Gott , sade patriarken , stig fram och hör denne [[herre]] ( med ett sarkastiskt eftertryck på det sista ordet ) läsa upp för Er"
+herre,8a08e1c2_33_39,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"10 f.m. — 1 e.m. 1 kl karhad for [[herrar]] serveras tisd o. fred 10 f.m. — 9 e.m. , 2 tr. upp"
+herre,9c01e4a0_19_25,1912-1915,historical,1 7,0,1,False,over_split_dominant;era_driven_cluster,K:s yttrande öfver [[Herrar]] E. Svänssons och K. Danielssons motion om anslag för anordnande af ba
+herre,e1a070c3_101_106,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster, till billigare pris hfvets be- än andra- Ej sällan lockas folk med e [[herre]] vill löfte om rabatt eller en present vid rada ungkarlarna att sfstå 
+herre,e1a517a8_46_51,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,En morgon hörde jag ett fönster öppnas och en [[herre]] gjorde ett tecken till mig .
+herre,ebe76e91_96_102,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"de dukats frukostbord , ooh i frukosten deltogo inemot 500 personer , [[herrar]] och damer ."
+herre,ef45d653_101_107,1912-1915,historical,1 3,0,1,False,over_split_dominant;era_driven_cluster,", hur på hertig Karls ( sedermera Karl IX ) riksföreståndaretid några [[herrar]] hade tagit sig orådet före att resa omkring och söka förmå bönderna ,"
+herre,f05478a2_89_95,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster," utslig si någon lärobokspatriotism , utan har gifvits af samtliga de [[herrar]] , som deltagit i manövrer som hans stabschefer ."
+herre,f0e6c65d_262_268,1912-1915,historical,1 6,0,1,False,over_split_dominant;era_driven_cluster,", sveda i bröstet , sömnlöshet m . m . Bekommenderas på d< * bästa af [[herrar]] läkare ."
+herre,f0e78ef9_120_126,1912-1915,historical,1,0,1,False,over_split_dominant;era_driven_cluster,"jag den 18 april i itr kommer att öppna en förstklasr-ig skoaffär för [[herrar]] & damer , under firma"
+herre,0d9946_87_95,2006-2007,modern,1,0,1,False,over_split_dominant;era_driven_cluster,"e till att tio medlemmar uteslöts ur partiet , bland annat de här tre [[herrarna]] , eftersom de ställt upp i kyrkovalet för ett annat parti , de stod p"
+herre,0daa8ce_36_45,2006-2007,modern,1,1,1,False,era_driven_cluster,"Det gick inget vidare för Sverige i [[herrarnas]] slalompremiär i Reiteralm , Österrike , på söndagen ."
+herre,0dd5a4_72_81,2006-2007,modern,1,1,1,False,era_driven_cluster,t blev ännu ett sprintguld till hudiksvallsåkaren Björn Lind idag när [[herrarnas]] sprintlopp avgjordes i OS i Turin .
+herre,32d212_30_36,2006-2007,modern,1,1,1,False,era_driven_cluster,I innebandyns SM-slutspel för [[herrar]] möttes på måndagkvällen Pixbo och Jönköping i den tredje semifinalmat
+herre,6524247_53_59,2006-2007,modern,1,1,1,False,era_driven_cluster,I den fjärde omgången av Svenska cupen i fotboll för [[herrar]] vann på tisdagkvällen Öster från Växjö över Brommapojkarna med 6-5 ef
+herre,d656653_20_28,2006-2007,modern,1,0,1,False,over_split_dominant;era_driven_cluster,"Samtidigt är de här [[herrarna]] ju inga rookies , de har funnits med i forskarvärlden länge ."
+herre,f31fc39_53_62,2006-2007,modern,1,1,1,False,era_driven_cluster,Det var första gången som störtloppstjejerna körde i [[herrarnas]] störtlopp i S:t Anton och första gången de tävlade där sedan VM 2001 
+herre,f31fdc7_103_109,2006-2007,modern,1,1,1,False,era_driven_cluster,sfinalen mellan IBK Dalen och Jönköping i innebandyns SM-slutspel för [[herrar]] .
+herre,f33fa58_59_65,2006-2007,modern,1,1,1,False,era_driven_cluster,I Gällivare körs 10 km fritt för damer och 15 km fritt för [[herrar]] på lördagen och stafetter på söndagen .
+herre,fc03805_42_51,2006-2007,modern,1,1,1,False,era_driven_cluster,Med världscuppoäng på spel utvecklade sig [[herrarnas]] lopp till en sällskapsresa som varade i 17 av banans 20 kilometer .
+herre,fc03c71_6_14,2006-2007,modern,1,1,1,False,era_driven_cluster,Bland [[herrarna]] var Tobias Noborn bäst med en fjärdeplats i heat C medan Niclas Jonas
+herre,fc0e41d_15_24,2006-2007,modern,1,1,1,False,era_driven_cluster,"Gueorgiou vann [[herrarnas]] 3,5 km långa bana , proppfull med kontroller , med fem sekunders marg"
+herre,fc158a7_28_34,2006-2007,modern,1,1,1,False,era_driven_cluster,"Enligt ett nytt förslag ska [[herrar]] division 2 och damer division 1 spela ihop , precis som herrar divisi"
+herre,fc15f12_76_82,2006-2007,modern,1,1,1,False,era_driven_cluster,"är med och ansöker om att få vara med och arrangera VM i handboll för [[herrar]] 2009 , eller alternativt 2011 ."
+herre,fc1bfe1_93_99,2006-2007,modern,1,1,1,False,era_driven_cluster,"k , Dala- regementet vann med åtta sekunders marginal SM-sprinten för [[herrar]] med tiden 58.27 ."
+herre,fc27f8a_108_114,2006-2007,modern,1,1,1,False,era_driven_cluster,kaptenen Thomas Jansson sin trupp till kortbane-EM . 14 damer och sju [[herrar]] togs ut därbland mästerskapsdebutanterna Magdalena Kuras och Stina Ga
+herre,fc38585_54_63,2006-2007,modern,1,1,1,False,era_driven_cluster,Fransmannen Gilles Rondy segrade med knapp marginal i [[herrarnas]] öppet vatten över 25 km i sim _ EM i Budapest .
+herre,fc40371_11_19,2006-2007,modern,1,1,1,False,era_driven_cluster,De svenska [[herrarna]] spelar särspelsmatch senare på torsdagen efter en snöplig 4-5-förlust
+herre,fc44ae1_62_70,2006-2007,modern,1,1,1,False,era_driven_cluster,"På damsidan gjorde Patty Schnyder , Schweiz , sorti och bland [[herrarna]] fick Richard Gasquet , Frankrike , Tommy Robredo , Spanien , och Rade"
+herre,fc57de5_77_86,2006-2007,modern,1,1,1,False,era_driven_cluster," tas beslut av Svensk elitinnebandy att det ska spelas fler matcher i [[herrarnas]] elitserie , skriver Västerbottens-Kuriren ."
+herre,fc647c5_62_70,2006-2007,modern,1,1,1,False,era_driven_cluster,Det blev dessutom VM _ guld i damernas 520 _ kilosklass medan [[herrarna]] tog ett brons i 600 _ kilosklassen .
+herre,fc65c39_84_92,2006-2007,modern,1,1,1,False,era_driven_cluster,sprang in på en blygsam 15:e-plats och var med det bäst av de svenska [[herrarna]] .
+herre,fc7319a_91_99,2006-2007,modern,1,1,1,False,era_driven_cluster,"ärminister Tony Blair backar upp damernas krav om lika prispengar med [[herrarna]] i Wimbledon , den enda Grand Slam som ännu inte har samma segerpremie"
+herre,fc74824_101_106,2006-2007,modern,1,1,1,False,era_driven_cluster,"kapen bestämde i förra månaden att segerchecken för vinnarna av såväl [[herr-]] som damsingeln skulle ligga på 940 000 euro – 8,7 miljoner kronor – m"
+herre,fca65db_14_22,2006-2007,modern,1,1,1,False,era_driven_cluster,"- Om de bästa [[herrarna]] ställs mot de bästa damerna , då ska herrarna vinna , så pass stor sk"
+herre,fcd5386_11_17,2006-2007,modern,1,1,1,False,era_driven_cluster,50 m bröst [[herrar]] 1 Per Nylin 27.44 2 Martin Gustavsson 27.57 3 Jakob Dorch 27.94
+herre,fcdb16c_75_84,2006-2007,modern,1,1,1,False,era_driven_cluster,OLL SVT har skrivit kontrakt för rättigheterna till både damernas och [[herrarnas]] elitserie i ytterligare två år .
+herre,fce825b_34_40,2006-2007,modern,1,1,1,False,era_driven_cluster,"SM-finalerna , för både damer och [[herrar]] , har de två senaste åren avgjorts i en enda match ."
+herre,fce8347_116_122,2006-2007,modern,1,1,1,False,era_driven_cluster,and Slam-turneringarna som har inte har lika stor total prissumma för [[herrar]] och damer .
+herre,0db02919_131_136,2010-2011,modern,1,1,1,False,era_driven_cluster,"amsson ( herrar ) , samt herrsprinttränaren Arild Monsen har tagit ut [[herr-]] och damlagen som ska köra den svenska minitouren med fyra tävlingar p"
+herre,0db34df_108_117,2010-2011,modern,1,1,1,False,era_driven_cluster,"h ta nya tag inför VC-tävlingarna som kommer senare i januari , säger [[herrarnas]] förbundskapten Joakim Abrahamsson i ett pressmeddelande på onsdagen ."
+herre,0db4632_7_13,2010-2011,modern,1,1,1,False,era_driven_cluster,"Sprint [[herrar]] : Emil Jönsson , Årsunda IF , Jesper Modin , Piteå Elit , Robin Brynt"
+herre,0db84e7_70_79,2010-2011,modern,1,1,1,False,era_driven_cluster,"Förstaårssenioren Jonas Leandersson , Södertälje-Nykvarn , vann i dag [[herrarnas]] sprint i För-EM i orientering efter att ha fått till ett riktigt kano"
+herre,0db9845_13_21,2010-2011,modern,1,1,1,False,era_driven_cluster,De tio bästa [[herrarna]] belönas även med ett tävlingsstipendium i form av pengar MEN även här
+herre,0dba870_55_64,2010-2011,modern,1,1,1,False,era_driven_cluster,HAMBUG / LEKSAND Roddaren Lassi Karonen slutade tvåa i [[herrarnas]] singelsculler när säsongens andra världscuptävling genomfördes i Hamb
+herre,0dbf4ac_0_6,2010-2011,modern,1,1,1,False,era_driven_cluster,"[[Herrar]] , 3 500 meter : 1 ) Jonas Leandersson , Södertälje-Nykvarn , 14.21 , "
+herre,272daf8e_78_84,2010-2011,modern,1,0,1,False,over_split_dominant;era_driven_cluster,n har också släppt en youtube-video som visar hur en rad kostymklädda [[herrar]] samt ett par kardinaler tålmodigt hjälper Benedictus XVI att navigera
+herre,32711b1_26_34,2010-2011,modern,1,1,1,False,era_driven_cluster,I Aten rullade de svenska [[herrarna]] hem både guld och silver när herrarnas tremanna avgjordes vid EM i bo
+herre,327726f_17_23,2010-2011,modern,1,1,1,False,era_driven_cluster,Dagens match för [[herrar]] i Futsal VM började inget vidare för Sverige som länge låg under mred
+herre,5165bc7_32_38,2010-2011,modern,1,1,1,False,era_driven_cluster,"Till sin hjälp har de tagit tre [[herrar]] med elitidrottsbakgrund – fotbollens Ola Andersson , bandyns Magnus B"
+herre,7dbdaf8_44_53,2010-2011,modern,1,1,1,False,era_driven_cluster,På söndagen vann Falkenberg första machen i [[herrarnas]] kvartsfinalderby mot Hylte och till helgen är det dags för Hylte / Ha
+herre,8284164_81_87,2010-2011,modern,1,1,1,False,era_driven_cluster,"ar som enda förening lyckats ta sig till slutspel både när det gäller [[herrar]] , damer , J20 , J18 och U16 ."
+herre,82898bf_156_165,2010-2011,modern,1,1,1,False,era_driven_cluster,med Gävledala-ögon sett : längdåkaren Emil Jönsson och hans tävling i [[herrarnas]] sprint .
+herre,8f376f95_84_90,2010-2011,modern,1,1,1,False,era_driven_cluster,"0 m frisim för både det yngre och det äldre herrlaget , 4 x 50 medley [[herrar]] , Grim Sjöberg på 200 ryggsim och 100 frisim , Madelene Andersson på "
+herre,8f3ac461_112_118,2010-2011,modern,1,1,1,False,era_driven_cluster,imdahl tävlade klassen herrar över 55 och Håkan Gauffin var i klassen [[herrar]] över 50 .
+herre,9a0e57ff_14_19,2010-2011,modern,5,0,1,True,merged_rare_sense,"- Nu ber vi , [[Herre]] , att du ska sända ditt ljus över det här och att du ska befria honom"
+herre,d6915086_67_73,2010-2011,modern,7,0,1,True,merged_rare_sense,Men det var inte bara socialdemokrater som ville ha en ändring – ” [[herrar]] Romanus ( fp ) och Molin ( fp ) ” ville också ha en översyn av de akt
+herre,da31ab9_41_50,2010-2011,modern,1,1,1,False,era_driven_cluster,"Det är stor skillnad mellan damernas och [[herrarnas]] villkor i VIK Hockey i Västerås , faktiskt bland de största i hela la"
+herre,da3bf96_0_8,2010-2011,modern,1,1,1,False,era_driven_cluster,"[[Herrarna]] spelar i VIK Elit som får in pengar från sponsorer , elitdamerna är d"
+herre,e2829e5c_9_17,2010-2011,modern,1,0,1,False,over_split_dominant;era_driven_cluster,– De tre [[herrarna]] till höger om mig har fortfarande tillgång till information och utred
+herre,e286befe_28_36,2010-2011,modern,1,0,1,False,over_split_dominant;era_driven_cluster,"– Det var inte ovanligt att [[herrarna]] blev kvar i foajén medan fruarna såg andra akten , säger Eva Berntsso"
+herre,f34bace6_113_122,2010-2011,modern,1,1,1,False,era_driven_cluster,rrarna och super-G för damerna söndag den 31 januari och avslutas med [[herrarnas]] störtlopp lördag den 6 februari .
+herre,fc31400e_112_121,2010-2011,modern,1,1,1,False,era_driven_cluster,"uld , i jaktstart 10 km och individuellt 15 km , Emil Jönsson tar hem [[herrarnas]] sprint och Anja Pärson vinner damernas superkombination ."
+herre,fc32965f_92_101,2010-2011,modern,1,1,1,False,era_driven_cluster,"ska till Umeå och Carlstad som har bortamatch på söndagen mot Boden i [[herrarnas]] division 1 Norra , samt Piteå som har bortamatch i Uppsala mot Danmar"
+herre,fc36d798_93_98,2010-2011,modern,1,1,1,False,era_driven_cluster,"g kommer så finns ingen amerikansk spelare med topp tio , vare sig på [[herr-]] eller på damsidan ."
+herre,fc378765_10_19,2010-2011,modern,1,1,1,False,era_driven_cluster,"I dag har [[herrarnas]] elitserie dragit igång , 16 lag är på plats i Karlstad där 10 matcher"
+herre,fc39860d_118_124,2010-2011,modern,1,1,1,False,era_driven_cluster," på avslutningsdistansen , 5 000 meter för damer och 10 000 meter för [[herrar]] ."
+herre,fc3b60bb_2_11,2010-2011,modern,1,1,1,False,era_driven_cluster,I [[herrarnas]] 470 är Anton Dahlberg / Sebastian Östling bara på 15:e plats efter tv
+herre,fc3bff88_125_131,2010-2011,modern,1,1,1,False,era_driven_cluster,istorisk dubbel när klubbens lag vann SM-finalerna för både damer och [[herrar]] i maj .
+herre,15b7bdea_28_37,2014-2015,modern,1,1,1,False,era_driven_cluster,"Martin Johnsrud Sundby vann [[herrarnas]] 10 kilometerslopp , och gick i mål 1 minut och 39 sekunder före Umeås"
+herre,15bd4947_77_82,2014-2015,modern,1,0,1,False,over_split_dominant;era_driven_cluster,"n granskning Västerbottensnytt genomförde tidigare av Stöcksjö skolas [[herr-]] och damtoaletter , uppdagades att skolan inte uppdaterat sin likabeha"
+herre,28a0d946_5_10,2014-2015,modern,1,1,1,False,era_driven_cluster,"Både [[herr-]] och damlaget från Fair Play TK i Malmö blev i går , onsdag , svenska "
+herre,32710ae_33_42,2014-2015,modern,1,1,1,False,era_driven_cluster,Det ostadiga vädret gör att även [[herrarnas]] snowboardcross skjuts upp till tisdagen klockan 7.30 och man kör dire
+herre,327a646_11_19,2014-2015,modern,1,1,1,False,era_driven_cluster,De svenska [[herrarna]] tog silver på stafetten på VM i Falun efter en rafflande duell mellan
+herre,5165d6de_38_44,2014-2015,modern,1,1,1,False,era_driven_cluster,"På söndag klockan 17:45 spelar Sirius [[herrar]] sin sista hemmamatch i seriespelet för säsongen , då serieledande Jön"
+herre,516a1d41_92_100,2014-2015,modern,1,1,1,False,era_driven_cluster,"själv , är att han uttalat sig kritiskt i media efter att Sirius gett [[herrarna]] tillgång till den inhängnade gräsplanen på Löten medan damerna lämnat"
+herre,516c2ac6_111_118,2014-2015,modern,5,0,1,True,merged_rare_sense,én upphöjer trovärdigheten av SvD:s påståenden och att hon missbrukat [[herrens]] ord och dömt en person som hon inte har skaffat sig kännedom om .
+herre,6dc756c_96_105,2014-2015,modern,1,1,1,False,era_driven_cluster,"gen har klubben konstaterat att erbjudandet inte räcker för att driva [[herrarnas]] lag kvar i elitserien vare sig på kort eller lång sikt ” , skriver kl"
+herre,6dceff7_60_69,2014-2015,modern,1,1,1,False,era_driven_cluster,"Internationella simförbundet har låtit startfälten svälla , [[herrarnas]] 400 meter fritt bestod exempelvis av nio heat och tog 51 minuter ."
+herre,91a30bdf_35_41,2014-2015,modern,1,0,1,False,over_split_dominant;era_driven_cluster,På frågan om hur han ser på de tre [[herrar]] som utsetts till hedersambassadörer för Sveriges säkerhetsrådskandida
+herre,91a662bc_102_108,2014-2015,modern,8,0,1,True,merged_rare_sense,"gt mäktigare narkotikasyndikat som Sinaloa-kartellen och Los Zetas är [[herrar]] , existerar ännu inget folkligt uppror ."
+herre,93a7ff3e_6_14,2014-2015,modern,1,1,1,False,era_driven_cluster,"– När [[herrarna]] 21 startade hade dagsmejan kommit , så då blev det ju ett tungt lopp "
+herre,ae4741bd_7_13,2014-2015,modern,1,1,1,False,era_driven_cluster,Med 80 [[herrar]] och 30 damer så står herrarna för större delen av anmälningsavgiften 
+herre,ae4a38f2_89_98,2014-2015,modern,1,1,1,False,era_driven_cluster,"er hem till Gällivare med ett OS-silver i skiathlon och ett OS-guld i [[herrarnas]] stafett , vilket kommer att firas på torget med start 18.30 ."
+herre,ae4c625c_39_45,2014-2015,modern,1,1,1,False,era_driven_cluster,Svenska Skidförbundet har tagit ut sex [[herrar]] och sex damer som ska representera Sverige i världscuppen i Drammen i
+herre,cdcedbfa_87_96,2014-2015,modern,1,1,1,False,era_driven_cluster," det så blött att Husqvarna FF får ställa in sin match mot Oddevold i [[herrarnas]] division 1 , uppger klubben på sin hemsida ."
+herre,d190b568_56_65,2014-2015,modern,1,1,1,False,era_driven_cluster,"Det gick väldigt bra för Sverige som även knep guldet i [[herrarnas]] final genom Mattias Kroon Eriksson på tiden 1,01 minuter ."
+herre,da3d10da_67_76,2014-2015,modern,1,1,1,False,era_driven_cluster,"De nya tränarna får sällskap av Ted Andersson som blir manager för [[herrarnas]] A-lag och länken mellan tränare , ledare och övrig verksamhet i klubb"
+herre,e0bc7543_67_75,2014-2015,modern,1,1,1,False,era_driven_cluster,– Det är jätteviktigt att damerna har lika bra förutsättningar som [[herrarna]] att spela fotboll på allsvensk nivå i Stockholm .
+herre,e28ccaf7_19_24,2014-2015,modern,1,0,1,False,over_split_dominant;era_driven_cluster,"– Det var en äldre [[herre]] som gick med rullator och gick ut i vägen , säger Erling Eriksson , r"
+herre,f343c5d6_92_100,2014-2015,modern,1,1,1,False,era_driven_cluster,"land damerna Alexandra Sjöström från UHSK Umeå på plats 5 , och bland [[herrarna]] blev Vidar Widing – Tärna IK Fjällvinden länsbäst med en 13:e plats ."
+herre,f3474584_216_222,2014-2015,modern,1,1,1,False,era_driven_cluster,"nde SM-lopp i skiathlon , 15 kilometer för damer och 30 kilometer för [[herrar]] ."
+herre,f54e9441_2_11,2014-2015,modern,1,1,1,False,era_driven_cluster,"I [[herrarnas]] skeet har Stefan Nilsson , så sent som i går , och Marcus Svensson , "
+herre,fc331bf5_16_22,2014-2015,modern,1,1,1,False,era_driven_cluster,Fotbolls-VM för [[herrar]] spelades för första gången 1930 och har spelats vart fjärde år sedan 
+herre,fc35104d_115_124,2014-2015,modern,1,1,1,False,era_driven_cluster,"bli tufft att möta seniorerna , säger Sandör , som alltså finns med i [[herrarnas]] startfält på söndag , till SVT Sport ."
+herre,fc38e879_51_60,2014-2015,modern,1,1,1,False,era_driven_cluster,I avtalet ingår även fem matcher från damernas och [[herrarnas]] elitserie den här säsongen och slutspel med tyngdpunkt på semifinaler
+herre,fc3d4a6d_11_20,2014-2015,modern,1,1,1,False,era_driven_cluster,"Så här ser [[herrarnas]] trupp ut : Mathias Günther ( 66 ) , Zakarias Tallroth ( 71 ) , Robert"
+herre,fc3f319a_34_42,2014-2015,modern,1,1,1,False,era_driven_cluster,"Damerna tävlade på samma bana som [[herrarna]] vilket innebär 750 meter simning , 20 km cykel och 5 km löpning ."
+herre,fc3f96eb_51_56,2014-2015,modern,1,1,1,False,era_driven_cluster,"Challenge Cup , cupen som svenska lag vann både på [[herr-]] och damsidan , blir därmed utan svensk representation nästa säsong – "
+herre,0b55b9d4_6_14,2018-2019,modern,1,1,1,False,era_driven_cluster,Bland [[herrarna]] var det Lars och Jonas Ekman som förra året gick i mål på 02:54:23 oc
+herre,3dc45e02_53_62,2018-2019,modern,1,1,1,False,era_driven_cluster,Orlando Ortega från Spanien låg på en tredjeplats på [[herrarnas]] 110 meter häck när den regerande världsmästaren Omar McLeod snubblade
+herre,3dc50b9f_72_80,2018-2019,modern,1,1,1,False,era_driven_cluster,"Jag kan inte hylla Simone Biles nog , att hon inte får högre poäng än [[herrarna]] i till exempel fristående beror bara på reglerna där herrarna får räk"
+herre,3dc5f2b8_33_38,2018-2019,modern,1,1,1,False,era_driven_cluster,Minst en toppmatch från antingen [[herr-]] eller damligan under grundserien och slutspelet samt hela SM-finalser
+herre,3dca4d06_150_156,2018-2019,modern,1,1,1,False,era_driven_cluster,annat U17-EM för damer som spelas i Sverige i maj 2020 och U21-EM för [[herrar]] som avgörs i Ungern och Slovenien i juni 2021 .
+herre,596aa4e1_104_110,2018-2019,modern,1,1,1,False,era_driven_cluster,"klockan 8.30 och tävlingarna avslutas på söndagen med 25 meter frisim [[herrar]] , som är den stora finalen ."
+herre,6dc0fd80_77_85,2018-2019,modern,1,1,1,False,era_driven_cluster," i fredags som beskedet kom att Bosnic , som varit förbundskapten för [[herrarna]] sedan våren 2014 , får lämna sitt uppdrag"
+herre,6dc30bc1_95_103,2018-2019,modern,1,1,1,False,era_driven_cluster,"lf på tv i dag , men det är fortfarande ett stort hav mellan de bästa [[herrarna]] och damerna när det kommer till prispengar , säger Solheim Cup-kapten"
+herre,6dc58356_102_111,2018-2019,modern,1,1,1,False,era_driven_cluster,"pelare vardera från damernas Europatour , herrarnas challengetour och [[herrarnas]] veterantour bildar det 123 spelare starka startfältet i den historisk"
+herre,6dca0393_196_205,2018-2019,modern,1,1,1,False,era_driven_cluster," sedan fick gå ut i 15 kilometer , individuell jaktstart , baserat på [[herrarnas]] resultat ."
+herre,6dccb407_70_78,2018-2019,modern,1,1,1,False,era_driven_cluster,"Minitouren fortsätter på lördag med tremil för damerna och femmil för [[herrarna]] , och sedan avslutas touren med masstart på söndag ."
+herre,6dcfaa25_123_129,2018-2019,modern,1,1,1,False,era_driven_cluster,nd annat i Japan och i Tyskland men han ledde också Hylte / Halmstads [[herrar]] till SM-guld i våras .
+herre,7933d4d_77_85,2018-2019,modern,1,1,1,False,era_driven_cluster," utreds nu av FIS och enligt Sophie Clivas , som är pressansvarig för [[herrarna]] i världscupen , kan det ta tid ."
+herre,793a1471_42_50,2018-2019,modern,1,1,1,False,era_driven_cluster,Det blev en smakstart även för de svenska [[herrarna]] när de klev in i lag-EM med en match mot Ungern .
+herre,793be4b_100_106,2018-2019,modern,1,1,1,False,era_driven_cluster,de matchen på poäng efter en av tidernas häftigaste bataljer där båda [[herrar]] gav sitt allt i en match som blev historisk .
+herre,793c3599_45_54,2018-2019,modern,1,1,1,False,era_driven_cluster,Exempelvis kommer de 20 bästa i damernas och [[herrarnas]] mångkamp och de tre främsta i de individuella grenarna att få en OS-b
+herre,793d8757_39_48,2018-2019,modern,1,1,1,False,era_driven_cluster,"Osakas uttåg gör att både damernas och [[herrarnas]] världsettor är utslagna , då Novak Djokovic tvingades bryta sin match"
+herre,7db9bf7a_116_122,2018-2019,modern,1,1,1,False,era_driven_cluster,nd annat i Japan och i Tyskland men han ledde också Hylte / Halmstads [[herrar]] till SM-guld i våras .
+herre,8f372173_68_74,2018-2019,modern,1,0,1,False,over_split_dominant;era_driven_cluster,” Jag jobbar på ett nybyggt boende med öppet kök där våra damer och [[herrar]] är mer än välkomna . ”
+herre,d19f6b54_123_131,2018-2019,modern,1,1,1,False,era_driven_cluster,"t möta Carlstad Cursaders på Vivalla idrottsplats klockan 15.00 , och [[herrarna]] inleder sin säsong på söndag genom att även de möta Carlstad Crusader"
+herre,e0b7b3ee_57_65,2018-2019,modern,1,1,1,False,era_driven_cluster,"Det har varit väldigt svårt att sätta poängen och bedöma [[herrarna]] , sade prins Carl Philip en kort stund innan han överräckte priset ti"
+herre,f05d13d3_73_79,2018-2019,modern,1,1,1,False,era_driven_cluster,tidigt som Johan Olsson presenterades som tränare för skidlandslagets [[herrar]] dök ett till Sundsvallsnamn upp som damtränare : Annika Zell .
+herre,f3402480_113_119,2018-2019,modern,1,1,1,False,era_driven_cluster,"innebandyturneringen i Asien , SG Floorball Open , som både damer och [[herrar]] från IBK Dalen får möjligheten att åka till Singapore ."
+herre,fc33350c_3_12,2018-2019,modern,1,1,1,False,era_driven_cluster,På [[herrarnas]] 5000 meter tog 17-årige norrmannen Jakob Ingebrigtsen EM-guldet på ti
+herre,fc355884_181_187,2018-2019,modern,1,1,1,False,era_driven_cluster,"som Stina Nilsson , Ida Ingemarsdotter och 107 åkare till ( damer och [[herrar]] ) valde att hoppa av under tourens gång ."
+herre,fc35bb31_32_38,2018-2019,modern,1,1,1,False,era_driven_cluster,"” Kvartsfinalen i Svenska Cupen [[herrar]] Öster-AIK kommer inte , som tidigare meddelats , att spelas måndag 11"
+herre,fc35ca1e_97_106,2018-2019,modern,1,1,1,False,era_driven_cluster," Sverige växlade som femma efter den första sträckans 10 kilometer på [[herrarnas]] stafett , sex sekunder från täten ."
+herre,fc3c5a75_89_98,2018-2019,modern,1,1,1,False,era_driven_cluster,"ancesco De Fabiani , Sergej Ustiugov och Sjur Röthe vann Emil Iversen [[herrarnas]] 15 km klassiska masstart i Oberstdorf ."
+herre,fc3c88bd_51_56,2018-2019,modern,1,1,1,False,era_driven_cluster,Temperaturer ner under 25 minusgrader gör att både [[herr-]] och damsprinten i kanadensiska Canmore skjuts fram från lördag kväll 
+herre,fc3e02b0_89_98,2018-2019,modern,1,1,1,False,era_driven_cluster,"tart från Antholz med start klockan 13.20 på SVT1 och SVT Play , samt [[herrarnas]] jaktstart med start 15.30 ."
+herre,32f69f4f_110_116,2022-2023,modern,1,1,1,False,era_driven_cluster,"hanser att gå upp i Handbollsligan , den högsta serien i handboll för [[herrar]] i Sverige ."
+herre,3dc1791b_29_37,2022-2023,modern,1,1,1,False,era_driven_cluster,Duplantis särställning bland [[herrarna]] avspeglar sig i att han är 68 poäng före tvåan medan de fem främsta d
+herre,3dcb64e2_94_100,2022-2023,modern,1,1,1,False,era_driven_cluster,ch Norrköping står samma klubb för lag i högsta basketserien för både [[herrar]] och damer .
+herre,59827c4_52_61,2022-2023,modern,1,1,1,False,era_driven_cluster,KLIPP : Stephanie Frappart första kvinna att döma i [[herrarnas]] CL ( 2 december 2020 )
+herre,6dc2650f_21_30,2022-2023,modern,1,1,1,False,era_driven_cluster,Det blev en skräll i [[herrarnas]] bowlingfinal när division 1-laget Gotlandspärlan besegrade BK Kaskad 
+herre,6dc3ab84_27_36,2022-2023,modern,1,1,1,False,era_driven_cluster,Det blev en mäktig final i [[herrarnas]] skicross i världscupen där David Mobärg ställdes mot Reece Howden i s
+herre,6dc3c6bf_98_106,2022-2023,modern,1,1,1,False,era_driven_cluster,ylor och Amanda Serrano visade att damerna kan ha samma dragkraft som [[herrarna]] – om de får samma förutsättningar .
+herre,6dc78d10_35_43,2022-2023,modern,1,1,1,False,era_driven_cluster,– Efter samlingen i april har inte [[herrarna]] samling förrän i höst så vårt mål är att hitta en ersättare under vår
+herre,6dc7fd9e_30_38,2022-2023,modern,1,1,1,False,era_driven_cluster,"Det är lika mycket pengar som [[herrarna]] , däribland Henrik Stenson och alla andra LIV-golfstjärnor , spelade "
+herre,6dccba3d_0_9,2022-2023,modern,1,1,1,False,era_driven_cluster,[[Herrarnas]] VM skulle ha arrangerats på tio platser i Ryssland mellan den 26 augu
+herre,6dcd1207_35_43,2022-2023,modern,1,1,1,False,era_driven_cluster,"I världstoppen dominerar de norska [[herrarna]] , men allt färre norska barn blir själva lockade av att börja med spo"
+herre,6dcdc735_0_8,2022-2023,modern,1,1,1,False,era_driven_cluster,[[Herrarna]] ska köra säsongens sista sprinttävling när världscupen nu har tagit s
+herre,6dce6be8_78_87,2022-2023,modern,1,1,1,False,era_driven_cluster,s gjorde sig redo att hoppa men fick i stället sätta sig och vänta på [[herrarnas]] stafettfinal på 4x400 meter .
+herre,79328718_122_128,2022-2023,modern,1,1,1,False,era_driven_cluster,accepterat den här skillnaden som finns i Svenska cupen för damer och [[herrar]] .
+herre,7933e3c3_35_41,2022-2023,modern,1,1,1,False,era_driven_cluster,Den gångna säsongen åkte damer och [[herrar]] samma distanser i världscupen och i maj beslutades att de ska göra de
+herre,79393522_190_199,2022-2023,modern,1,1,1,False,era_driven_cluster,"A , efter att ha fått otillåten access till uppvärmningsområdet inför [[herrarnas]] final på 100 meter på friidrotts-VM ."
+herre,793d4c02_64_73,2022-2023,modern,1,1,1,False,era_driven_cluster,Liverpool-supportrar anklagades för att ha orsakat kaoset kring [[herrarnas]] Champions League-final i fotboll i maj .
+herre,793f4395_72_81,2022-2023,modern,1,1,1,False,era_driven_cluster,Viktigare är att VAR-kamerastödet på damernas EM 2022 är högre än för [[herrarnas]] Champions League och herrarnas EM tack vare tillgången av ytterligare
+herre,793fb759_78_87,2022-2023,modern,1,1,1,False,era_driven_cluster,"duktionen för damernas EM 2022 är i nivå med standardproduktionen för [[herrarnas]] Champions League ” , skriver Uefa i ett mejl till TT och fortsätter :"
+herre,ae4f5255_94_102,2022-2023,modern,1,1,1,False,era_driven_cluster, har geofoner riggats och på vägen en dryg halv kilometer från de tre [[herrarna]] på driving rangen skickar en vibrotruck vibrationer ned i backen .
+herre,ae4f6791_27_33,2022-2023,modern,1,1,1,False,era_driven_cluster,"På driving rangen står tre [[herrar]] och slår bollar , två äldre damer är precis på väg tillbaka till klub"
+herre,fc303337_46_52,2022-2023,modern,1,1,1,False,era_driven_cluster,Ryssland fråntas Champions League-finalen för [[herrar]] som skulle ha spelats den 28 maj i S:t Petersburg .
+herre,fc3063a6_149_157,2022-2023,modern,1,1,1,False,era_driven_cluster,"n , till skillnad från andra allsvenska lag , fanns på plats med både [[herrarna]] och damerna ."
+herre,fc3116f5_73_82,2022-2023,modern,1,1,1,False,era_driven_cluster,an jul blev det klart att det bara blir ishockeyspelare från Europa i [[herrarnas]] OS-turnering .
+herre,fc35c6f0_79_85,2022-2023,modern,1,1,1,False,era_driven_cluster,"höjdpunkterna i SVT 2022 är fotbolls-EM för damer och fotbolls-VM för [[herrar]] , friidrotts-VM och EM , VM i ridsport , EM-veckan , EM och VM i gymn"
+herre,fc36bbbf_50_59,2022-2023,modern,1,1,1,False,era_driven_cluster,"Som spelare var han en del av Lag Edin ( som vann [[herrarnas]] turnering , och tog med dem både EM- och VM 2014 och 2015 ."
+herre,fc36be37_149_157,2022-2023,modern,1,1,1,False,era_driven_cluster,", som ansvarar för damerna , och Stefan Pettersson , som ansvarar för [[herrarna]] ."
+herre,fc3728e0_110_118,2022-2023,modern,1,1,1,False,era_driven_cluster, från Internationella fotbollsförbundet Fifa är betydligt större till [[herrarna]] än till damerna .
+herre,fc38e17d_50_56,2022-2023,modern,1,1,1,False,era_driven_cluster,"Nu är det dags för 20 km masstart klassiskt , för [[herrar]] från Whistler i Kanada ."
+herre,fc3dd519_89_98,2022-2023,modern,1,1,1,False,era_driven_cluster,nne för sitt andra och sista besök på skjutvallen på förstasträckan i [[herrarnas]] stafett .
+kvinna,0f254e82_117_124,1880-1883,historical,4,0,3,True,other_misplaced,pä bänkarne framför orgeln och i de innebygda stolarne » nä endast af [[kvinnor]] lösas .
+kvinna,0f3d5c04_97_106,1880-1883,historical,4,0,3,True,other_misplaced," som gifte sig för fjerde gången , och 1 för femte gången , men bland [[kvinnorna]] fans ingen sorn gifte sig mer än för tredje gången ."
+kvinna,27dcef522_118_126,1880-1883,historical,4 5,0,3,True,other_misplaced,"sonlig kärlek , tecknar sin moders verksamhet såsom skollärarinna Och [[kvinnans]] uppfostrande betydelse ; ett ämne som närmare utvecklas i den tredje "
+kvinna,4d4b1c62_125_132,1880-1883,historical,1,0,3,True,merged_rare_sense," om ; ynglingen och jungfrun hoppas att få ega hvarandra ; mannen och [[kvinnan]] hoppas på ett kärleksfullt och lyckligt lif ; åldringen , som närmar "
+kvinna,5747d2f9_43_50,1880-1883,historical,4,0,3,True,other_misplaced,"mellan könen är en smula onaturlig : 6,569 [[kvinnor]] mot 5,212 mankön — 25 procenl mera kvinnor än karlar — hwart skall de"
+kvinna,6b340cc9_57_66,1880-1883,historical,4,0,3,True,other_misplaced,"bland infödingarne är mycket stort , emedan de hinduiska [[kvinnorna]] på grnod af sin religion icke få mottaga manlig läkarehjelp-"
+kvinna,bb9a38d6_79_89,1880-1883,historical,4,0,3,True,other_misplaced, på höflighet mot eller hänsyn till fruntimren var både å männens och [[kvinnornas]] sida bannlyst .
+kvinna,ce9e075e5_145_152,1880-1883,historical,4,0,3,True,other_misplaced,"en , och nmgar ; beredningars betänkanden , Ktor utstråckning , bland [[kvinnor]] ."
+kvinna,021d835c_75_81,1888-1891,historical,4,0,3,True,ocr_damaged,"nder rict » offentlig man » är ett hedersnamn , betecknar » offentlig [[kvinna]] » skam och nesa ."
+kvinna,49ee882c_42_49,1888-1891,historical,4,0,3,True,other_misplaced,"Som sökande till det studiestipendium för [[kvinnor]] , hvilket af en styrelseledamot stälts till Fredrika-Bremer-förbundet"
+kvinna,4e8f4dd7_8_18,1888-1891,historical,4,0,3,True,other_misplaced,Svenska [[kvinnornas]] nykterhetsförening hade härom dagen ett talrikt besökt sammanträde de
+kvinna,a5fd1af9_89_95,1888-1891,historical,4,0,3,True,other_misplaced,"hade undervisning lemnats i de allmänt medborgerliga för både man och [[kvinna]] nyttiga ämnena : historia , geografi , svenska språket och välläsning"
+kvinna,dc843682_219_226,1888-1891,historical,4,0,3,True,other_misplaced,"r af sådan snitt och färgsammansättning , som endast dessa sydländska [[kvinnor]] bruka bära ."
+kvinna,ed52d269_263_270,1888-1891,historical,4,0,3,True,other_misplaced,"indre än 51 personer , bestående nästan uteslutande af allmogemäQ och [[kvinnor]] ."
+kvinna,2039c739_329_335,1896-1899,historical,1 3,0,3,True,merged_rare_sense;multi_sense_usage," insigt om , att  kvinnan regerar världen i , önskar gifta sig med en [[kvinna]] , som i nödfall vill och kan försörja honom ."
+kvinna,27185333_16_23,1896-1899,historical,4,0,3,True,other_misplaced,Jag dyrkar alla [[kvinnor]] och särskildt de sköna — det vet nog ni — men mina barns uppfostrarin
+kvinna,6790a696_109_116,1896-1899,historical,4 5,0,3,True,other_misplaced,"fter middagen gjorde att illusionerna uppstyltades och idealbilden af [[kvinnan]] antog varaktigare form på samma gång den , eget nog , blef mera delik"
+kvinna,75229b6c_232_240,1896-1899,historical,4,0,3,True,other_misplaced,"genom en sådan kan blifva förstörd , så kan ock den unge mannen eller [[kvinnans]] hela lif blifva förstördt eller förfeladt genom att i ungdomen träda "
+kvinna,7e12f027_197_204,1896-1899,historical,4,0,3,True,other_misplaced,med undantag af Bismarck som hatade och föraktade allt hvad politiska [[kvinnor]] hette .
+kvinna,8f299362_112_121,1896-1899,historical,4,0,3,True,other_misplaced,"uppsats om “ Familjeband och familjeplikter * , hvars författare till [[kvinnorna]] och särskildt mödrarne riktar en allvarlig maning att , genom den i v"
+kvinna,bd0bf32_311_318,1896-1899,historical,4,0,3,True,other_misplaced,"lia spårat d ; farliga inatsmältningsi ubb ingar , hvaraf medelålders [[kvinnor]] lida , tillbaka till i öfvermått ( örtärdt , kokande varmt thé eller "
+kvinna,d135512e_46_55,1896-1899,historical,4,0,3,True,other_misplaced,"Att männen i öfre Norrbotten äro talrikare än [[kvinnorna]] , förefaller för öfrigt rätt naturligt , då man täuker på den mängd o"
+kvinna,f49dcf6d_19_26,1896-1899,historical,4,0,3,True,other_misplaced,"Den minst kvinliga [[kvinnan]] är utan tvifvel den modärnaste kvinnan , det vill säga kvinnosakskvin"
+kvinna,156cdba0_166_175,1904-1907,historical,4,0,3,True,other_misplaced,al rösträtt och deltaga flitigt i det offentliga lifvet . » — Behålla [[kvinnorna]] sin nationaldräkt ?
+kvinna,1616a87_135_142,1904-1907,historical,4,0,3,True,other_misplaced,"g i hviskning : ” jag tror knappt , att jag skulle nu kunna utföra en [[kvinnas]] arbete ” ."
+kvinna,20a081f7_112_121,1904-1907,historical,4,0,3,True,other_misplaced,en kunde betecknas som försupet Men därvid fanns ett stort undantag : [[kvinnorna]] söpo ej .
+kvinna,2f41367f_42_49,1904-1907,historical,4,0,3,True,other_misplaced,"För att vara en man , som inte kunde tåla [[kvinnor]] , fattade öfversten synbarligen betydligt intresse lör denna , som ha"
+kvinna,6a0ae632_115_122,1904-1907,historical,4,0,3,True,other_misplaced,"r äga att genom omröstning efter hufvudtal af sina myndiga invånare — [[kvinnor]] som män — afgöra , huruvida något slag af rusdrycks för sälj ning må "
+kvinna,99262659_280_286,1904-1907,historical,4,0,3,True,other_misplaced, Bergström om samma politiska rösträtt till Andra kammaren för svensk [[kvinna]] som för man .
+kvinna,a077bdf0_63_70,1904-1907,historical,4,0,3,True,other_misplaced,"Våa ’ äldsta religionsurkund berättar , att mannen sof , medan [[kvinnan]] skapades , och det skulle icke förvåna tal . , om kvinnan ansåg , att"
+kvinna,a11937e_134_140,1904-1907,historical,4,0,3,True,other_misplaced,"l döden genom ostillbar blödning , och i de fall , där blödaren är en [[kvinna]] , äro hennes regelbundet återkommande blödningar i yttersta grad utma"
+kvinna,cf55f7e0_67_74,1904-1907,historical,4,0,3,True,other_misplaced,"Detta program går ut på lika valrätt till båda kamrarna för alla , [[kvinnor]] som män , hvilka fyllt 21 år ."
+kvinna,00751d0b_63_70,1912-1915,historical,4,0,3,True,other_misplaced,"Varje man , som kan göra vad som beskrives här , är värd varje [[kvinnas]] vänskap ."
+kvinna,0b0593c9_127_135,1912-1915,historical,4,0,3,True,other_misplaced,elation till de beräknade följderna af ett eventuellt genomförande af [[kvinnans]] politiska rösträtt .
+kvinna,1c033d9b_110_119,1912-1915,historical,4,0,3,True,other_misplaced,"etande ■Ur något ditåt biifvudsak i all uppfostran , >ch därför vilja [[kvinnorna]] — som naturligtvis sträfva t 11 d i . högsta ch ibligat •.-iskt mast "
+kvinna,214732a7_80_86,1912-1915,historical,4,0,3,True,other_misplaced,"olämpat Beatrice och å andra sidan iifven hedrat henne , såsom hvarje [[kvinna]] önskar blifva genom kärlek och konst ."
+kvinna,3758cbfe_85_93,1912-1915,historical,4,0,3,True,other_misplaced,rifvelse med hemställan om anslag till härvarande förening af Svenxka [[Kvinnors]] Kristliga Nykterhetsförbnnd för bekostandu af en gaslodning till vänt
+kvinna,72d126b9_12_19,1912-1915,historical,4,0,3,True,other_misplaced,"Om Amerikas [[kvinnor]] icke göra detta , skall folkens blod komma öfver deras barns hufvud ."
+kvinna,8ceacabc_155_165,1912-1915,historical,4,0,3,True,other_misplaced,er i rösträttsfrågan afsända ett lyckönskningstelegram till de norska [[kvinnornas]] nationalråd .
+kvinna,a4096d5f_100_110,1912-1915,historical,4,0,3,True,other_misplaced,"öndags på ett möte , tillstalldt for att pigga upp namninsamlingen på [[kvinnornas]] rösträttspetition ."
+kvinna,af4084b6_67_74,1912-1915,historical,4,0,3,True,other_misplaced,3å som kvinnan gripit in i det sociala arbetet på samma sätt måste [[kvinnan]] inom politiken uppfostra till bättre seder .
+kvinna,b6e63bf3_180_190,1912-1915,historical,4,0,3,True,other_misplaced,"rs gagn meningarne blefvo minst sagt undrande : han klagade bittert å [[kvinnornas]] vägnar öfver utskottets ändringar , han kom in på hvad som för första"
+kvinna,b6ee3795_23_29,1912-1915,historical,4,0,3,True,other_misplaced,"iro mig , älskade , en [[kvinna]] har i fall sädana som deita endast sitt eget hjärtas röst att lyssna "
+kvinna,c551ccb7_60_67,1912-1915,historical,2,0,3,True,other_misplaced,"Och för att man påstår , att han förhäxar , magnetiserar de [[kvinnor]] han åtrår ?"
+kvinna,e0fc0cc7_236_243,1912-1915,historical,4,0,3,True,other_misplaced,"lar , som genom sömnad eller stickning kunna tillverkas af arbetslösa [[kvinnor]] , får Länshjälpskomitén anmoda de föreningar eller enskilda personer "
+kvinna,15947c_68_75,2006-2007,modern,4,0,3,True,other_misplaced,Sammanställningen visar också att det är ungefär lika många män som [[kvinnor]] som läser deckare .
+kvinna,d677d2d_109_116,2006-2007,modern,4,0,3,True,other_misplaced,"na gäller att unga är mer missnöjda än äldre , män är mer kritiska än [[kvinnor]] och att storstadsbor är mer missnöjda än de som bor i andra delar av "
+kvinna,118220c_37_44,2010-2011,modern,4,0,3,True,other_misplaced,"– Det kan tyda på att man lär in hur [[kvinnor]] och män ser ut , utifrån hur föräldrarna ser ut , och att en heterose"
+kvinna,272c4a98_58_65,2010-2011,modern,4,0,3,True,other_misplaced,"För närvarande är pensionsåldern 65 år för män och 60 för [[kvinnor]] , men Grekland pressas av EU att minska gapet ."
+kvinna,327d97c_251_258,2010-2011,modern,4,0,3,True,other_misplaced,fsson ( C ) säger till SVT Rapport att förslaget främst är riktat mot [[kvinnor]] .
+kvinna,596b0df1_122_129,2010-2011,modern,4,0,3,True,other_misplaced,"as till på en gång , för det duger inte att påstå att man inte kan ha [[kvinnor]] i bolagsstyrelser , det ska det vara ."
+kvinna,91af738b_173_180,2010-2011,modern,4,0,3,True,other_misplaced,"ingen är mindre rigid än i många andra delar av landet , att anställa [[kvinnor]] till kassorna ."
+kvinna,0b52fe20_107_114,2014-2015,modern,4,0,3,True,other_misplaced," i Blekinge , säger till P4 Blekinge att en trolig orsak kan vara att [[kvinnor]] väljer att skaffa barn när de är lite äldre ."
+kvinna,91af03ad_61_68,2014-2015,modern,4,0,3,True,other_misplaced,Ducey och andra som stödjer lagen menar att den ser till att [[kvinnor]] får så mycket information som möjligt innan de fattar ett stort medic
+kvinna,93aecf4b_41_49,2014-2015,modern,4,0,3,True,other_misplaced,Marianne Dahlberg är ordförande för Alla [[kvinnors]] hus i Karlstad och menar att de kvinnor som kontaktar dem är i behov 
+kvinna,f34a0f51_103_110,2014-2015,modern,4,0,3,True,other_misplaced,"s egna villkor , även om vi har en överenskommelse om att vi avgör om [[kvinnan]] måste åka in på sjukhus , säger Alexandra Lindfors , barnmorska i hem"
+kvinna,f34a861e_80_87,2014-2015,modern,4,0,3,True,other_misplaced,"an av 2000-talet har siffrorna minskat med 0,7 procent varje år bland [[kvinnor]] och 0,6 procent bland män , rapporterar Ekot ."
+kvinna,1525deff_262_269,2018-2019,modern,4,0,3,True,other_misplaced, är manliga regissörer i majoritet och får dubbelt så stor budget som [[kvinnor]] de senaste sex åren .
+kvinna,27284e58_6_13,2018-2019,modern,4,0,3,True,other_misplaced,“ Som [[kvinnor]] i parlamentet med olika bakgrund står vi vid din sida när det kommer 
+kvinna,32f9b0d8_11_18,2018-2019,modern,4,0,3,True,other_misplaced,– Ofta när [[kvinnan]] kommer till oss är hon inte medveten om att man kanske är utsatt för 
+kvinna,7dbba056_70_77,2018-2019,modern,4,0,3,True,other_misplaced,"En ny rapport från Inspektionen för vård och omsorg , IVO , visar att [[kvinnor]] anmäler brister inom vården oftare än män ."
+kvinna,91aa0fa4_68_75,2018-2019,modern,4,0,3,True,other_misplaced,"Spanska medier menar att den nya regeringen slagit rekord i andelen [[kvinnor]] på ministerposter i Europa , med sina elva kvinnor och sju män , skri"
+kvinna,b0225858_119_126,2018-2019,modern,4,0,3,True,other_misplaced,e ” i Sverige där hundratals MC-förare manifesterar mot mäns våld mot [[kvinnor]] .
+kvinna,d19f2dc3_63_70,2018-2019,modern,4,0,3,True,other_misplaced,Nya tjänster ska inrättas för att göra det lättare för gravida [[kvinnor]] eller nyblivna mammor att få stöd av psykolog .
+kvinna,d69395b1_68_75,2018-2019,modern,4,0,3,True,other_misplaced,"Fredrik Skavlan har tidigare fått ta emot kritik för intervjuer med [[kvinnor]] , bland annat då han intervjuade simmaren Sarah Sjöström ."
+kvinna,6cdb9472_214_221,2022-2023,modern,4,0,3,True,other_misplaced,att skicka ut signaler om att man inte tillåter den här attityden mot [[kvinnor]] .
+kvinna,7db03cf4_46_53,2022-2023,modern,4,0,3,True,other_misplaced,Det råder en stor ojämlikhet i hur stor plats [[kvinnor]] och män tar på den svenska musikscenen .
+motiv,18f325bb_18_23,1880-1883,historical,6,0,4,True,merged_rare_sense,"Ett annat ledande [[motiv]] återfinnes i det stora , derpå följande recitativet , hvari Gurnemanz"
+motiv,1dbe9de6_97_102,1880-1883,historical,6,2,3,True,merged_rare_sense,ts af de klangfulla ackorden särskildt i kadensen uti fantasien öfver [[motiv]] från ” La Somnambula ” ?
+motiv,68399742_213_218,1880-1883,historical,3,0,4,True,other_misplaced,"ationella här var hufvudsak och det fornnordiska ämnet egentligen ett [[motiv]] , som under skaldens hand blef mera moderniseradt , än som stämmer öf"
+motiv,860e2013_36_43,1880-1883,historical,6,2,3,True,merged_rare_sense,"Häri är inflätadt ett af de ledande [[motiven]] , som redan förekommer i introduktionen ( ouverturen ) och som kan be"
+motiv,bcdb2c2c_34_39,1880-1883,historical,3,0,4,True,other_misplaced,"ett motsvarande mytiskt-religiöst [[motiv]] , och sålunda har gndarnes sirid mot giganterna , lapiternas mot kent"
+motiv,b0c25b9e_128_133,1888-1891,historical,2,1,3,True,merged_rare_sense,"de af fullständig Kaffeservis för Zh personer , utförd i fornnordiska [[motiv]] efter , Acharius “ F.jolners saga4 * ."
+motiv,bd5641ae_338_343,1888-1891,historical,6,2,3,True,merged_rare_sense,"yrklig stil hållen bönesång till den heliga Elisabet , hvars herrliga [[motiv]] åter tonar fram i väldiga ackorder till bo nen : Tu pro nobis , mäter"
+motiv,0dacab5a_45_50,1896-1899,historical,2,1,3,True,merged_rare_sense,"Kring det väldiga fönstret löper en fris med [[motiv]] af sädeskärfvar och stvfmorsblommor , hvilket återkommer öfverallt i "
+motiv,2589ba13_225_230,1896-1899,historical,2,1,3,True,merged_rare_sense,"liga kronor , hvilka i hela möbeln för öfrigt användts som dekorativt [[motiv]] ."
+motiv,4a389df0_49_54,1896-1899,historical,2,1,3,True,merged_rare_sense,"Jag hade väntat finna en rikedom af orientaliska [[motiv]] i Bndapestarkitektnren , men på få undantag när har min väntan blifvi"
+motiv,ad8d7363_26_33,1896-1899,historical,4,1,3,True,other_misplaced,Några närmare detaljer om [[motiven]] därtill och ett och annat utöfver hvad förut meddelats om själfva til
+motiv,d6b12120_183_188,1896-1899,historical,6,2,3,True,merged_rare_sense,"ifven kompositör , hvilket utmärkte sig för flärdfria och tilltalande [[motiv]] samt erhöll ett förtjenstfullt utförande ."
+motiv,72017451_106_111,1912-1915,historical,2,1,3,True,merged_rare_sense,"denna utställning dekorerade i behagligt enkel stilsmak , här med ett [[motiv]] af starkt stiliserade uddiga kronor i guld och färger ."
+motiv,1524d3f2_38_43,2010-2011,modern,3,0,4,True,other_misplaced,– Riksbanksfullmäktiges beslut om nya [[motiv]] på Sveriges sedlar är ett litet steg på vägen för införandet av repub
+motiv,28af8bdd_34_39,2010-2011,modern,4,2,3,True,other_misplaced,"Resor har gjorts utan att tydliga [[motiv]] klargjorts , och möbler har köpts utan att det tydligt redogjorts för"
+motiv,32f1ee76_100_105,2014-2015,modern,4,2,3,True,other_misplaced,nträffade skoldramat i Trollhättan när en maskerad man med rasistiska [[motiv]] målmedvetet stegade in i skolan och högg ner människor med annan hudf
+motiv,dc4cc403_165_170,2014-2015,modern,2 3,1,3,True,merged_rare_sense;multi_sense_usage,"ange , gult , vitt , grönt blått och violett , formas till färgstarka [[motiv]] på de 12 våningar höga husen ."
+motiv,25ef01c_224_231,2022-2023,modern,5,1,3,True,other_misplaced,å Södertäljes kulturhistoriska förenings Facebooksida så har de gamla [[motiven]] fått nytt liv i snabbare takt .
+skär,01624c6c_54_58,1880-1883,historical,6,0,1,True,other_misplaced,"» Lita icke på sådana qvinnor , som hafva svart hår , [[skär]] hud och blå ögon » ."
+skär,28ef393_0_5,1880-1883,historical,3,1,6,True,merged_rare_sense,"[[skära]] och angenäma rösten , det musikaliska föredraget , det nästan fransys"
+skär,2b690b6a_195_200,1880-1883,historical,8,1,6,True,merged_rare_sense,"gån för ali del ej in i densamma , örn Ider icke viljen vara rena och [[skära]] vonstermän !"
+skär,749e8cda_426_430,1880-1883,historical,3,1,6,True,merged_rare_sense,"n , idérik harmoni genom hvilken den » jungfruliga Irösten » klingade [[skär]] oeh ren som i skapelsens morgon ."
+skär,75b7dd4a_105_110,1880-1883,historical,1,1,6,True,other_misplaced,"ricka vin , och för hvarje glas gladde det hans öga att se , huru den [[skära]] rodnaden , åter kom på hennes kinder ."
+skär,9ee3da2_135_140,1880-1883,historical,7,1,6,True,merged_rare_sense,"ertan , dessa unga ; att genom Jesu Kristi lära för barnen visa denna [[skära]] och strålande konstellation , sorn heter kärleken och tron ; att invi"
+skär,a502d61_253_257,1880-1883,historical,8,1,6,True,merged_rare_sense," sig under en ; man märker genast , att luften här är än mera frist , [[skär]] och ren , än i staden — en werklig balsam för s » vaga lungor ."
+skär,a5de7ef8_50_54,1880-1883,historical,6,0,1,True,other_misplaced,"som står först i samlingen , är en liten ren ocli [[skär]] perla af sagodikt , lika väl som den mer utförliga "" Från grufva och "
+skär,c1f79e93_77_81,1880-1883,historical,7,1,6,True,merged_rare_sense," , — Om det än är dödens — när man såsom denne yngling går , Blid och [[skär]] igenom lifvet , utan mycken samlad skuld , Brydd för döden nied sitt "
+skär,ce17d04a_183_187,1880-1883,historical,3,1,6,True,merged_rare_sense," sant , ” svarade lady Egerton skrattande , men hennes skratt hade en [[skär]] , hemsk klang ."
+skär,e9d719a4_70_74,1880-1883,historical,6,0,1,True,other_misplaced,"hvitklädd , blomstersmyckad och uppvaktad af sina tjenarinnor , är en [[skär]] , eterisk , formskön bild ."
+skär,faf4b77_37_41,1880-1883,historical,3,1,6,True,merged_rare_sense,"är icke stor , men klangrik , rund , [[skär]] och sympatetisk ; föredraget rätt känsligt oell varmt , men ännu besv"
+skär,1c30ae2b_47_51,1888-1891,historical,7,1,6,True,merged_rare_sense,"Som marmordufvan öfver kulle grön , Så ren och [[skär]] som hiertats ljufsta bön , Tycks höja vingarne till flygt från gruset"
+skär,7d02111d_103_108,1888-1891,historical,3,1,6,True,merged_rare_sense,"gheternas » ( Kristi bergspredikan ) sång , med melodier så sköna och [[skära]] , att de aldrig skola kunna glömmas ."
+skär,bcc7dcaa_14_18,1888-1891,historical,6,0,1,True,other_misplaced,"Hennes hy var [[skär]] och hvit , ansigtet blekt men icke magert med stora vattenblå ögon ; "
+skär,e8f43687_185_189,1888-1891,historical,3,1,6,True,merged_rare_sense,"träffligt , ty ett mera älskligt och tilltalande skådespel , fullt af [[skär]] och fin poesi , omvexlande mea realistiska och rama verkligheter ( l "
+skär,0bf586eb_58_62,1896-1899,historical,1,1,6,True,other_misplaced,"hans ram , och efter hans : » Stigpål » kom hon in med en [[skär]] rodnad på kinderna och den återvändande hälsans blyga behag ntbredt ö"
+skär,2b7c0a0f_79_83,1896-1899,historical,6,0,1,True,other_misplaced,te och mildaste af alla toilett-tvålar åstadkommer efter kort bruk en [[skär]] hvit sammetslen hud Vid köp af mina fabrikater aktgifve man alltid på
+skär,7ec8d1c8_60_64,1896-1899,historical,1,1,6,True,ocr_damaged,"intrång , mr Vecquerary , anmärkte hon ljuft , och derpå spred sig en [[skär]] rodnad öfver hennes ansigte , som om hon halft ångrat , att hon sagt "
+skär,826ad9cf_102_106,1896-1899,historical,6,0,1,True,other_misplaced,"nu 19 år gammal och hade vuxit upp till en vacker ung Hicka med fin , [[skär]] hy , yppigt mörkt hår och strålande bruna ögon ."
+skär,ac46d668_150_154,1896-1899,historical,8,1,6,True,merged_rare_sense," hemmet hägnar Där svalan bor och bygger , har jag funnit , är luften [[skär]] och mild ."
+skär,b5e02627_63_67,1896-1899,historical,6,0,1,True,other_misplaced,É3 e mildaste af alla toiletttvHJjr mi ofter lcort ' » rtik en [[skär]] hvit sammetslen hud Vid köp f ifbiktktif
+skär,c8f4c7ed_54_58,1896-1899,historical,6,0,1,True,other_misplaced,"' vacker blondin med smärt och smidig figur , fin och [[skär]] hy , ljusbrunt hår och blå ögon ."
+skär,d549313b_81_85,1896-1899,historical,6,0,1,True,other_misplaced,te och mildaste af alla toilett-tråiar åstadkommer efter kort bruk en [[skär]] hvit sammetslen hud Vid köp af mina fabrikater aktgifve man alltid p 
+skär,e2a02401_19_24,1896-1899,historical,7,1,6,True,merged_rare_sense,"hjertan , falla af [[skära]] , rena , halft oförstådda känslor , der det goda ännu är förherskande"
+skär,3f53be08_107_112,1904-1907,historical,7,0,1,True,merged_rare_sense,nflytande antar de viimjeligaste former och huru naturens jungfruligt [[skära]] midsommardräkt nedsudlas och fläckas af rusiga händer !
+skär,77551d0e_258_262,1904-1907,historical,3,1,6,True,merged_rare_sense,na förberedelser och genom sin glädje i gifvandet bringar en fläkt af [[skär]] poesi i koja och slott .
+skär,9223d4aa_198_202,1904-1907,historical,3 6,1,6,True,merged_rare_sense;multi_sense_usage,"mtade germaniska sagoskatt , utmärkt genom både humor och tankedjup , [[skär]] poesi och oförargliga upptåg ."
+skär,a13946d2_140_145,1904-1907,historical,2,0,1,True,other_misplaced,"tioner i lilas , hvit och grått — ljusblått , hvitt och mattgrönt , — [[skärt]] , hvitt och ljusgrönt o. s. v. — något af det finaste och sötaste jag"
+skär,26539f65_70_75,1912-1915,historical,7,1,6,True,merged_rare_sense,"brud , och bäcken med sorlande silfverlju I , när lifvet är ljust och [[skärt]] och ungt , högt sjunger sin säng i natten ."
+skär,57884475_58_63,1912-1915,historical,7,1,6,True,merged_rare_sense,"Och Berta var det finaste och skönaste Per visste , något [[skärt]] , oåtkomligt , som det var omöjligt få skifta smörgås med ."
+skär,744c86d8_13_18,1912-1915,historical,6,0,1,True,other_misplaced,"Ha » har ett [[skärt]] och hvitt finmejslat , lugnt ansikte med ett lifligt , vanligt smålee"
+skär,b25c27cd_128_133,1912-1915,historical,6,0,1,True,other_misplaced,"sk och fraieh anletshy , framkallar ett lätt rosenskimmer i den hvita [[skära]] huden och gör d9nsamma elastisk , mjuk , klar ooh ungdomlig ."
+skär,c5567462_210_218,1912-1915,historical,3,1,6,True,merged_rare_sense," orkesterns alla instrumenter , som han förstått afvinna sina finaste [[skäraste]] välljud smälter samman i den högsta ädlaste patos till en jubelhymn ,"
+skär,ee6cb643_124_128,1912-1915,historical,6,0,1,True,other_misplaced,", begagnade snus i näsan och kommé och stspke ett par tag öfver liten [[skär]] och fager uppnäsa ."
+skär,f5d27c4c_157_162,1912-1915,historical,6,0,1,True,other_misplaced,"ntasipannan » , de finbågade glasÖgonen på den ratt långa näsan , den [[skära]] och hvita hyn , det mediterande uttrycket , något i ansökts läggninge"
+suga,0d60ac7_105_110,2006-2007,modern,12,0,3,True,other_misplaced," släpper den sina vingar och blir kvar , biter sig igenom skinnet och [[suger]] näring från värddjuret ."
+suga,1540f8_35_40,2006-2007,modern,7 14,0,3,True,merged_rare_sense,Gårdagens semifinal verkar inte ha [[sugit]] musten ur Helsingforsborna som flanerar och fikar i vårsolen inne i s
+suga,15a9c8_125_129,2006-2007,modern,12,1,8,True,other_misplaced," igen svarar Sarah : ” Jag vet inte , det här är så stort så jag vill [[suga]] på den här karamellen ett tag ."
+suga,8faee2d_181_185,2006-2007,modern,11,0,3,True,other_misplaced,"verket nu anlitat ett norskt företag som , så snart som möjligt , ska [[suga]] upp dom 250 ton olja som fortfarande finns ombord ."
+suga,914b8ef_34_39,2006-2007,modern,14,0,3,True,merged_rare_sense,"Korruptionen inom vattensektorn ” [[suger]] upp de knappa resurserna ” , heter det i rapporten som arbetats fram "
+suga,917c5ba_179_183,2006-2007,modern,11,0,3,True,other_misplaced,"sti , och regeringen vädjar till allmänheten om hjälp med att försöka [[suga]] upp smörjan ."
+suga,d68e00a_109_113,2006-2007,modern,11,0,3,True,other_misplaced,desutbrott när en mellanstadieelev lekte med en dammsugare avsedd att [[suga]] upp sågspån med .
+suga,d6a367e_72_76,2006-2007,modern,18,2,15,True,other_misplaced,"Jag kände så här att ... det här är nog vårt sista barn och jag ville [[suga]] på den karamellen jättelänge , säger hon ."
+suga,d6b016d_114_118,2006-2007,modern,2,3,12,True,merged_rare_sense;ocr_damaged,"pe på banvallen , och polisen tror att hon stod så nära tåget att hon [[sögs]] mot det ."
+suga,d6c3934_123_128,2006-2007,modern,12,0,3,True,other_misplaced," sig fåniga hattar , hänger upp kulörta lyktor och högljutt skrålande [[suger]] på små röda skaldjur ."
+suga,d6dc6d7_53_58,2006-2007,modern,11,0,3,True,other_misplaced,"Upp till 44 kilo fett kan enligt utskicket på så vis [[sugas]] ut ur kroppen , garanterar företaget Lipo-Slim Laboratories ."
+suga,d6ff277_30_34,2006-2007,modern,12,0,3,True,other_misplaced,"Astronauterna ska också kunna [[suga]] i sig maten genom tjocka sugrör , en eftergift för tyngdlösheten som "
+suga,e028ef6_117_120,2006-2007,modern,11,3,12,True,ocr_damaged,läraren tappade behärskningen och tryckte ned pojken mot ett bord och [[sög]] honom i ansiktet mot spånsugen .
+suga,e0bfa0_153_157,2006-2007,modern,11,0,3,True,other_misplaced,fällan blåste ut både luft och insekter – i stället för att som tänkt [[suga]] in och fånga krypen .
+suga,f31f193_104_108,2006-2007,modern,12,1,8,True,other_misplaced,"met den 14 mars ska se ut , är dock en karamell som kulturchefen vill [[suga]] lite till på innan innehållet avslöjas ."
+suga,f33f150_81_86,2006-2007,modern,12,0,3,True,other_misplaced,orskare kan vara på väg att knäcka svaret på gåtan varför alla myggor [[suger]] blod från just dig medan bordsgrannen blir lämnad i fred .
+suga,f3dd58c_77_82,2006-2007,modern,12,0,3,True,other_misplaced,ka forskare kan  på väg att knäcka svaret på gåtan varför alla myggor [[suger]] blod från just dig medan bordsgrannen blir lämnad i fred .
+suga,118eb43_126_130,2010-2011,modern,12,0,3,True,other_misplaced,"ta till vatten , det hjälper också bromsen att hitta djur som den kan [[suga]] blod från ."
+suga,152d4e6e_97_100,2010-2011,modern,7,0,3,True,merged_rare_sense;ocr_damaged,"ttagna i Sverige och hade en fantastisk vecka i Stockholm även om den [[sög]] musten ur mig , säger Vargas Llosa i ett pressmeddelande ."
+suga,2724e757_72_77,2010-2011,modern,11,0,3,True,other_misplaced,tingen att man bygger en stor tratt och sänker ner över utsläppet och [[suger]] upp oljan som samlas vid trattens topp .
+suga,2728a3e1_73_77,2010-2011,modern,11,0,3,True,other_misplaced,"tänker prova att sänka ner en mindre tratt , som visserligen inte kan [[suga]] upp lika mycket olja som den förra , men som inte får problem med isk"
+suga,272b3703_80_84,2010-2011,modern,11,0,3,True,other_misplaced,"går av den ledning som går upp från borrhålet , så att det ska gå att [[suga]] upp olja som strömmar upp ur det ."
+suga,28a17f46_21_26,2010-2011,modern,12,0,3,True,other_misplaced,"De misstänkta männen [[suger]] på halspastiller , tittar ner för att göra anteckningar och verkar fö"
+suga,5966f909_49_54,2010-2011,modern,12,0,3,True,other_misplaced,"Den tycker om mörker och kommer fram på natten , [[suger]] blod och när den är mätt gömmer den sig igen ."
+suga,91a3d126_52_56,2010-2011,modern,11,0,3,True,other_misplaced,Men på söndagen meddelade BP att man nu har lyckats [[suga]] upp läckande olja genom ett rör som man satte dit på eftermiddagen .
+suga,91a74c64_133_137,2010-2011,modern,11,0,3,True,other_misplaced,"kon som ska fånga in oljeflödet från det läckande röret på botten och [[suga]] det till ytan , där det kan tas om hand på båtar ."
+suga,d1988344_153_158,2010-2011,modern,12,0,3,True,other_misplaced," vampyrfladdemus och som lever på blod från husdjur , men inte ens de [[suger]] så mycket att de dödar bytesdjuren , enligt Leif Sandgren ."
+suga,d6989ef4_6_11,2010-2011,modern,4,0,3,True,merged_rare_sense,"- Han [[suger]] in knarket på dagarna och säljer det på nätterna , sade Bringéus som "
+suga,da3d964_79_83,2010-2011,modern,11,0,3,True,other_misplaced," händer något så är det lättåtkomligt att komma fram till brunnen och [[suga]] vatten därifrån , så inte vattnet går in i fastigheten , säger han ."
+suga,e0ba9df6_93_98,2010-2011,modern,12,0,3,True,other_misplaced,"energi , yngre hy och en mängd andra positiva effekter utlovas om man [[suger]] i sig lite av den 89-procentiga syrgasen ."
+suga,e2848984_60_64,2010-2011,modern,12,0,3,True,other_misplaced,"Det dröjer nämligen inte lång tid därefter förrän de börjar [[suga]] blod och då finns risken att de börjar sprida virus till nötkreatur ,"
+suga,e28a09aa_15_19,2010-2011,modern,11,0,3,True,other_misplaced,"En båt som kan [[suga]] upp latrin från fritidsbåtar , men framförallt segla runt som ett dål"
+suga,e28cb5de_54_58,2010-2011,modern,11,0,3,True,other_misplaced,"Främst är det väggar som drabbats , men man fick även [[suga]] upp en stor mängd vatten som runnit ut på golven uppger stabschefen M"
+suga,f3441d9e_11_16,2010-2011,modern,12,0,3,True,other_misplaced,"– Nej , vi [[suger]] på karamellen på planet hem , sedan lägger vi det åt sidan för en ny "
+suga,11830dd0_63_68,2014-2015,modern,12,0,3,True,other_misplaced,I takt med att våren kommit har också de små spindeldjuren som [[suger]] i sig vårt blod vaknat till liv i skogen .
+suga,1187653a_59_64,2014-2015,modern,12,0,3,True,other_misplaced,"Forskare har upptäckt en fladdermus som varken lapar eller [[suger]] i sig nektar , den använder förmodligen tungan som ett löpande band ."
+suga,11880acb_109_113,2014-2015,modern,12,0,3,True,other_misplaced,den nordamerikanska arten Manduca sexta som försöksdjur och låtit dem [[suga]] sockerlösning ur konstgjorda blommor som monterats på en robotarm .
+suga,15bed1d5_51_56,2014-2015,modern,12,0,3,True,other_misplaced,"Lusflugan angriper både älgar och hästar , biter , [[suger]] blod och förorsakar svår klåda som tillsammans med infektion och håra"
+suga,ae4b5c95_66_70,2014-2015,modern,3,1,8,True,other_misplaced,"För att öka möjligheterna till bra nattsömn under sommaren bör vi [[suga]] i oss så mycket dagsljus vi kan under dagen , gärna redan på morgonen"
+suga,d6952883_48_53,2014-2015,modern,12,0,3,True,other_misplaced,"– Av de 49 arterna av stickmyggor här i Sverige [[suger]] alla utom sex åtminstone ibland blod från människor , säger myggforsk"
+suga,d69d3e3f_107_111,2014-2015,modern,4,1,8,True,merged_rare_sense, Nordling tycker det är bra om tidningarna tv-satsningar skulle kunna [[suga]] upp åtminstone en del av tv-journalisterna som förlorat jobbet när Fy
+suga,d88ecdad_57_61,2014-2015,modern,11,0,3,True,other_misplaced,"På danska sidan har det varit fritt fram för företag att [[suga]] upp över en miljon kubikmeter sand , som använts till byggnadsarbeten"
+suga,f05637d3_55_60,2014-2015,modern,14,1,8,True,merged_rare_sense,Han pekar på siffror som visar att bra skolor dessutom [[suger]] åt sig statliga resurser på ett bättre sätt än skolor som kanske behö
+suga,f343b75c_128_132,2014-2015,modern,12,0,3,True,other_misplaced,m att de boende brukade som brukade gå till kylskåpet på nätterna och [[suga]] ur kaviar- och osttuber eller tar tuggor av livsmedel som de sedan la
+suga,28ae821e_126_130,2018-2019,modern,1,0,3,True,merged_rare_sense;ocr_damaged,"fel med en ventil , när han klättrade upp i tornet och stängde luckan [[sögs]] den fast av ett undertryck ."
+suga,3dc06b83_45_50,2018-2019,modern,14,2,15,True,merged_rare_sense,"Det kunde och borde gynna spelet men just nu [[suger]] det bara livet ur sporten ” , skriver Gary Lineker , som har ett förf"
+suga,596b689e_20_24,2018-2019,modern,14,1,8,True,merged_rare_sense,"– Man kan inte bara [[suga]] ut det bästa ur medborgarna , man måste också ge tillbaka i form av a"
+suga,6cd1a17_37_41,2018-2019,modern,6,3,12,True,merged_rare_sense,"Hans texter handlar om horor som ska [[suga]] hans kuk ” , skriver en användare på Facebook , och under fredagsefte"
+suga,6dcb160a_92_95,2018-2019,modern,7 14,1,8,True,merged_rare_sense;ocr_damaged, en stor kärlek till sporten men ledarskapet och förbundets hantering [[sög]] till slut all energi och jag tappade gnistan till min egen pingis .
+suga,793afabf_39_43,2018-2019,modern,3,1,8,True,other_misplaced,"Jag har varit som en svamp och försökt [[suga]] upp så mycket kunskap som möjligt av honom , säger Moreno ."
+suga,9a0248f7_97_101,2018-2019,modern,2,0,3,True,merged_rare_sense,"an hinner se fågeln , men däremot hör man antagligen en smäll när den [[sugs]] in och förstör motorns aerodynamik ."
+suga,cdcca2c4_76_80,2018-2019,modern,8,0,3,True,other_misplaced,"et även att Lalandia ska bygga en jätteanläggning i Motala som kommer [[suga]] åt sig de som är intresserade av mycket rutschkanor , säger han ."
+suga,cdcd02ac_145_149,2018-2019,modern,11,0,3,True,other_misplaced,efterhand byta ut den här länsen mot ny ren läns som kommer i sin tur [[suga]] upp oljan .
+suga,d199a8e2_75_79,2018-2019,modern,2,0,3,True,merged_rare_sense,en innebär att man ” öser in ” stora mängder luft via taket som sedan [[sugs]] ut via utsugningsdon som sitter lågt placerade på väggarna .
+suga,da3f3403_78_82,2018-2019,modern,11,0,3,True,other_misplaced,"n är under kontroll , men nu väntar vi på en sugbil som ska komma och [[suga]] ut pellets så att vi kommer åt bättre , säger Tobias Åkesson , lednin"
+suga,e0baa8d6_31_35,2018-2019,modern,11,0,3,True,other_misplaced,Man har lagt ut länsar för att [[suga]] upp oljan och under den tid detta pågår bör ingen bada i sjön .
+suga,e283e9d2_63_69,2018-2019,modern,1,0,3,True,merged_rare_sense,"Om det är i vrakets proppeller , under vraket eller om den har [[sugits]] sig fast i havsbotten under alla dessa år , säger Fredrik Lindgren ."
+suga,fc3ac755_59_63,2018-2019,modern,3,1,8,True,other_misplaced,"Jag har en stor chans att lära mig av honom och kommer att [[suga]] åt mig så mycket jag någonsin kan , säger Felix Rosenqvist i ett pres"
+suga,08ebb21_125_129,2022-2023,modern,11,0,3,True,other_misplaced,"nds län som hittills behandlats med medoden VAE , då cellförändringar [[sugs]] bort ur bröstet ."
+suga,152f95f7_108_113,2022-2023,modern,14,0,3,True,merged_rare_sense, som i skydd av den norrbottniska medieskuggan roffar åt sig mark och [[suger]] ut människor på jakt efter de riktigt stora pengarna .
+suga,32fbcfdd_36_40,2022-2023,modern,11,0,3,True,other_misplaced,Man har även haft en sugbil för att [[suga]] ut isolering och glöd runt ställverket och nu på lördagsmorgon kunde 
+suga,596aef5d_63_68,2022-2023,modern,11,0,3,True,other_misplaced,Via ljumsken eller handleden går man in med ett instrument och [[suger]] ut proppen – eller fångar upp den i ett nät .
+suga,6cd36f1d_34_38,2022-2023,modern,8,3,12,True,other_misplaced,Under ett besök på skattekontoret [[sugs]] Evelyn in i ett fantasirikt sci-fi-äventyr där allt utspelar sig i fl
+suga,7938268f_185_188,2022-2023,modern,14,1,8,True,merged_rare_sense;ocr_damaged,"ag spred bara negativ energi hela tiden , i stället för att ge energi [[sög]] jag energi och de som fick lida mest var de allra närmsta , min famil"
+suga,8eba6cd_73_77,2022-2023,modern,11,0,3,True,other_misplaced,"utom att släcka bränder , kan den också förse brandbilar med vatten , [[suga]] upp vatten vid översvämningar , klippa gräs och röja fram vägar i snö"
+suga,a3ba78b_109_114,2022-2023,modern,6,3,12,True,merged_rare_sense,i drift- och servicenämnden samma dag skrivit till chefen att ” om du [[suger]] min kuk så får du vad du vill ” .
+suga,f05a9339_5_10,2022-2023,modern,11,0,3,True,other_misplaced,– Vi [[suger]] upp färgresterna som hamnar bak i en säck som vi kör till återvinning
+suga,f1a8430_6_11,2022-2023,modern,11,0,3,True,other_misplaced,– Den [[suger]] in luft som motsvarar lika mycket luft som människan andas i varje an
+suga,f349c98b_106_110,2022-2023,modern,11,0,3,True,other_misplaced,"ta att sanera platsen , då man behöver gräva upp det man inte lyckats [[suga]] upp ."
+suga,fc39414f_109_114,2022-2023,modern,14,0,3,True,merged_rare_sense,"vattenbrist även i Sverige , ska du i sådana tider använda teknik som [[suger]] ut allt vatten i systemet för att kunna åka skidor ?"

@@ -1,0 +1,11 @@
+system,label,trained_parameters,trained_parameters_M,what_is_trained,share_of_xlmr,hardware,n_runs,gpu_minutes_mean,gpu_minutes_sd,stage_a_minutes_mean,peak_memory_mib_mean,memory_runs_logged,1a_bcubed_f1,1b_spearman,2_macro_f1,graded_spearman,n_seeds,cpu_minutes
+baseline_majority,One cluster per word / all-0,0,0.0,nothing,0.0,CPU,1,,,,,0,0.756,0.0,0.361,,1,
+baseline_random,Random,0,0.0,nothing,0.0,CPU,1,,,,,0,0.314,0.104,0.441,0.019,5,
+baseline_classical,Classical (char/word features + LR),5,0.0,"logistic regression, 4 features + bias (Subtask 2)",0.0,CPU,1,,,,,0,0.697,0.001,0.43,,1,1.67
+baseline_pretrained_frozen_xlmr,"Frozen XLM-R, layer 8",0,0.0,nothing (encode only),0.0,"GPU (Tesla T4), encode only",1,0.918,,,,0,0.735,0.496,0.442,0.614,1,
+proposed_frozen_last,"Frozen XLM-R, last layer (E2)",0,0.0,nothing (encode only),0.0,GPU (Tesla T4),1,0.4,,,1785.0,1,0.646,0.014,0.388,0.618,1,
+proposed_ft_syn_sv,"Proposed (fine-tuned, Stage A + B)",85451520,85.452,"layers 1-12, Stage A and B",0.307,GPU (Tesla T4),5,37.92,2.687,7.66,7547.667,3,0.716,0.208,0.465,0.523,5,
+proposed_abl_layer8,Ablation: loss at layer 8,57100032,57.1,layers 1-8,0.205,GPU (Tesla T4),2,27.2,0.849,5.85,7243.0,2,0.728,0.396,0.519,0.564,2,
+proposed_abl_layer4,Ablation: loss at layer 4,28748544,28.749,layers 1-4,0.103,GPU (Tesla T4),2,20.2,0.99,4.35,6901.0,2,0.69,0.224,0.527,0.471,2,
+proposed_abl_nostagea,Ablation: no Stage A,85451520,85.452,"layers 1-12, Stage B only",0.307,GPU (Tesla T4),2,34.15,0.636,0.3,5602.0,2,0.685,0.441,0.4,0.576,2,
+proposed_abl_nostageb,Ablation: no Stage B (Stage A time not incl.),85451520,85.452,"layers 1-12, Stage A only (checkpoint reused)",0.307,GPU (Tesla T4),2,0.2,0.0,0.1,1673.0,2,0.707,0.25,0.512,0.623,2,
