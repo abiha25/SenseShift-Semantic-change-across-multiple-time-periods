@@ -1,0 +1,37 @@
+# SenseShift - exact package versions behind the Assignment 3 results.
+# Taken from the "environment" block of results/runs/*/run_info.json and from the
+# laptop that ran the analysis. requirements.txt keeps the minimum versions;
+# this file pins what was actually used. See REPRODUCE.md, step 0.
+#
+# Environment K: Kaggle, Tesla T4, Python 3.13.16, CUDA 13.0
+#   seeds 87, 1234, 2027 of the main system, frozen last layer (E2),
+#   all training ablations E5-E7 (30 run folders)
+# Environment C: Google Colab, Tesla T4, Python 3.13.16, CUDA 13.0
+#   Assignment 2 runs (seeds 42 and 13, frozen layer 8, all baselines) (20 run folders)
+#   differs from K only in: numpy 2.4.6, pandas 2.2.3, torch 2.14.1, transformers 5.22.1
+# Environment L: Windows laptop, CPU only, Python 3.12.10
+#   E4 re-clustering from saved vectors (17 run folders, DEVIATIONS.md D12)
+#   differs from K only in: numpy 2.4.6, pandas 2.2.3, torch 2.15.0 (CPU), PyYAML 6.0.4
+#
+# Install for a GPU run (environment K):
+#   pip install -r requirements-lock.txt
+# For verify/report/figures/tables/tests only, torch can be the CPU build and
+# transformers is not needed (the 70 tests pass without it).
+
+numpy==2.1.3
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.6.1
+torch==2.11.0
+transformers==5.20.2
+PyYAML==6.0.3
+
+# Not recorded in run_info.json ("bcubed": "unknown"). The versions below come from
+# environment A, the Windows laptop (CPU, Python 3.14.4) on which the tests, verify,
+# report, error analysis and tables were rerun on a fresh clone on 3 Dec 2026 (no file
+# changed) with
+# numpy 2.4.2, pandas 2.3.3, scipy 1.17.0, scikit-learn 1.8.0, torch 2.15.0+cpu.
+bcubed==1.5
+matplotlib==3.10.8
+nltk==3.10.4
+pytest==9.0.3

@@ -93,6 +93,9 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   period pair, ranks taken over all 65 consecutive pairs (not only the 60 the scorer keeps).
 - **Final configuration** script (`src/final_config.py`) and compute record (`results/compute/`).
 - **Comparisons and subgroups over seeds** (`src/seed_stats.py`, Person 2): `results/summary/seed_comparisons.csv` (see D11) and `subgroups_seed_mean.csv` (mean, min and max over seeds of each run's `subgroups.csv`). **Figures** (`src/make_figures.py`, reads only `results/summary/`) in `results/figures/`.
+- **Reproducibility package** (Person 4, 3 Dec 2026): `REPRODUCE.md` (run order, expected outputs,
+  data and split, where checkpoints and vectors are) and `requirements-lock.txt` (the package
+  versions recorded in `run_info.json`). Documentation only; no code or result changes.
 
 ## Further entries
 

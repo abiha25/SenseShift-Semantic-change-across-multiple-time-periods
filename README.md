@@ -1,6 +1,13 @@
 # semeval2027-task3
 Semantic change across multiple time period
 
+**Assignment 3 (final version): to reproduce every number in the paper, follow
+[`REPRODUCE.md`](REPRODUCE.md).** It gives the run order (tests -> verify -> report -> figures ->
+error analysis -> tables), the expected outputs, the pinned package versions
+([`requirements-lock.txt`](requirements-lock.txt)), the data and split, and where the
+checkpoints and vectors are. Protocol changes: [`DEVIATIONS.md`](DEVIATIONS.md).
+The sections below document each part of the code as it was added (Assignments 1-3).
+
 FOR DATA LOADING:
 ## Data and EDA 
 
