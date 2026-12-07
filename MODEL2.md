@@ -33,10 +33,11 @@ All runs and what they show: `EXPERIMENTS.md`.
    1a BCubed F1 on the other 9 words. In all 10 folds m = 5, so small senses survive.
 3. **Change (1b).** JSD between the cluster distributions of consecutive periods
    (computed by the official scorer from the 1a labels).
-4. **Subtask 2 (current floor).** Cosine between the usage vector and the definition
-   (encoded as "word: definition"), turned into a within-word rank; the rank threshold
-   is tuned on the 9 non-test words. Better Subtask 2 methods (per-word calibration,
-   cluster-level matching, LLM judgement; LLMs are allowed) are the next step.
+4. **Subtask 2.** Zero-shot yes/no from `claude-opus-5-5` for every usage (`src/m2_llm.py`):
+   the word, the sense definition and the sentence with the target marked. The encoder-based
+   variants (cosine rank 0.545, per-word mixture 0.503, cluster smoothing 0.515) cannot handle
+   the words whose senses differ in pragmatics (cosine AUC at or below 0.5 on fru, förort,
+   kvinna, skär). Usages without an LLM answer fall back to the cosine rank (top 20% per word).
 
 Five other clustering variants were tried and rejected (per-word cuts, dominant +
 outlier clusters, APD-agreement selection); see `EXPERIMENTS.md`.
@@ -49,6 +50,20 @@ python -m src.model2 --systems m2_final       # about 1 minute
 python -m src.model2                          # all variants
 python -m src.m2_compare results/runs/20261207-150156_model2_m2_0_seed42 results/runs/20261207-151211_model2_m2_final_seed42 --target 1a
 ```
+
+## Submission (frozen: `configs/m2_final.yaml`)
+
+All settings were the same in all 10 folds: cut at the 80th percentile of the pooled
+within-word distances, min cluster size 5, Subtask 2 fallback rank 0.8.
+
+```
+python -m src.m2_llm --data <test data dir> --language EN        # Subtask 2 answers (paid API)
+python -m src.m2_predict --data <test data dir> --language EN --out submissions/EN
+```
+
+This writes `EN_subtask1.jsonl`, `EN_subtask2.jsonl` and `EN_submission.zip` for Codabench.
+On the dev data, the predictor reproduces 0.815 / 0.556 / 0.545 with no gold labels, and the
+official format check passes.
 
 ## Optional checks
 

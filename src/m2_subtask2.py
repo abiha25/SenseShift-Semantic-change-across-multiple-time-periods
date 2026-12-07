@@ -1,0 +1,139 @@
+"""
+Model 2, Subtask 2 variants. Subtask 1 labels are Model 2 final's (same in every run),
+so only Subtask 2 differs. Scored with the official scorer under the A3 nested split.
+
+  s0_rank     floor: XL-LEXEME usage-definition cosine -> within-word rank -> threshold
+              tuned on the 9 non-test words (0.545)
+  s1_gmm      per-word calibration: 2-component Gaussian mixture on the word's own
+              cosines; usages in the high component are 1 (label-free per word)
+  s2_cluster  cluster-level smoothing: score = mean of the usage's cosine rank and its
+              Model 2 cluster's mean cosine rank, then a rank threshold tuned on 9 words
+  s3_llm      LLM yes/no per usage (src/m2_llm.py cache); zero-shot, nothing tuned.
+              Unparsed answers fall back to s0_rank for that usage.
+
+    python -m src.m2_subtask2                     # all variants that can run
+    python -m src.m2_subtask2 --systems s3_llm
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+
+from data_loader import load_language  # noqa: E402
+from src.baselines import apd_scores, selection_words, tune_threshold  # noqa: E402
+from src.config import load_config  # noqa: E402
+from src.model2 import load_vectors, save_run, unit  # noqa: E402
+from src.splits import load_splits  # noqa: E402
+
+FINAL_S1 = REPO / 'results' / 'runs' / '20261207-151211_model2_m2_final_seed42'
+LLM_MODEL = 'claude-opus-5-5'
+
+
+def cosines(df, V, Dvec):
+    X = unit(V)
+    return np.array([X[i] @ unit(Dvec[w]) for i, w in enumerate(df['word'])])
+
+
+def within_word_rank(df, s):
+    return pd.Series(s, index=df.index).groupby(df['word']).rank(pct=True).values
+
+
+def rank_threshold(df, score, folds):
+    y, w = df['target_sense'].values, df['word'].values
+    pred, thr = np.zeros(len(df), dtype=int), {}
+    for fold in folds:
+        test, sel = fold['test'][0], selection_words(fold)
+        tr, te = np.isin(w, sel), w == test
+        q = tune_threshold(y[tr], score[tr], w[tr])
+        pred[te] = (score[te] >= q).astype(int)
+        thr[test] = q
+    return pred, thr
+
+
+def gmm_per_word(df, cos):
+    from sklearn.mixture import GaussianMixture
+    pred, info = np.zeros(len(df), dtype=int), {}
+    for w, g in df.groupby('word'):
+        x = cos[g.index.values].reshape(-1, 1)
+        gm = GaussianMixture(2, random_state=0, n_init=5).fit(x)
+        hi = int(np.argmax(gm.means_.ravel()))
+        p = gm.predict_proba(x)[:, hi]
+        pred[g.index.values] = (p >= 0.5).astype(int)
+        info[w] = {'means': gm.means_.ravel().round(4).tolist(), 'weights': gm.weights_.round(3).tolist(),
+                   'pred_positive_rate': float((p >= 0.5).mean())}
+    return pred, info
+
+
+def cluster_smoothed(df, cos, labels):
+    r = within_word_rank(df, cos)
+    cm = pd.Series(cos).groupby([df['word'].values, labels]).transform('mean').values
+    return 0.5 * r + 0.5 * within_word_rank(df, cm)
+
+
+def llm_predictions(df, fallback, model=LLM_MODEL, language='SV'):
+    from src.m2_llm import PROMPT_VERSION, cache_path, load_cache
+    cache = load_cache(cache_path(model))
+    pred, n_miss, n_bad = fallback.copy(), 0, 0
+    for i, r in enumerate(df.itertuples()):
+        c = cache.get(f'{language}|{r.word}|{r.sentence_id}|{PROMPT_VERSION}')
+        if c is None:
+            n_miss += 1
+        elif c['pred'] is None:
+            n_bad += 1
+        else:
+            pred[i] = int(c['pred'])
+    return pred, {'model': model, 'prompt_version': PROMPT_VERSION, 'missing': n_miss, 'unparsed': n_bad}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--systems', nargs='+', default=['s0_rank', 's1_gmm', 's2_cluster', 's3_llm'])
+    ap.add_argument('--vectors', default=str(REPO / 'vectors' / 'xllex_raw.npz'))
+    a = ap.parse_args(argv)
+    cfg = load_config(str(REPO / 'configs' / 'default.yaml'))
+    data_dir = str(REPO / cfg['data']['data_dir'])
+    df = load_language(data_dir, 'SV').reset_index(drop=True)
+    folds = load_splits(str(REPO / cfg['split']['file']), df)['folds']
+    V, Dvec = load_vectors(a.vectors, df)
+    clu = pd.read_csv(FINAL_S1 / 'clusters_per_usage.csv', encoding='utf-8')
+    if list(clu['sentence_id'].astype(str)) != list(df['sentence_id'].astype(str)):
+        raise ValueError('cluster file does not match the data order')
+    labels_arr = clu['cluster'].values
+    labels = {w: labels_arr[g.index.values] for w, g in df.groupby('word')}
+    graded = apd_scores(df, V)
+    cos = cosines(df, V, Dvec)
+    s0, thr0 = rank_threshold(df, within_word_rank(df, cos), folds)
+
+    for name in a.systems:
+        if name == 's0_rank':
+            pred, info = s0, {'rank_threshold': thr0}
+        elif name == 's1_gmm':
+            pred, info = gmm_per_word(df, cos)
+        elif name == 's2_cluster':
+            pred, info = rank_threshold(df, cluster_smoothed(df, cos, labels_arr), folds)
+            info = {'threshold': info}
+        elif name == 's3_llm':
+            pred, info = llm_predictions(df, s0)
+            if info['missing'] == len(df):
+                print('s3_llm: no cached LLM answers yet; run python -m src.m2_llm first')
+                continue
+        else:
+            raise ValueError(name)
+        sel = {'subtask1': f'labels from {FINAL_S1.name}', 'subtask2_method': name, 'subtask2_info': info}
+        run_dir, res = save_run(cfg, df, f'm2_final_{name}', f'Model 2 final, Subtask 2 = {name}',
+                                labels, pred, graded, sel)
+        sc = res['scores']
+        print(f"{name:11s} S2 {sc['2_macro_f1']:.3f}  (1a {sc['1a_bcubed_f1']:.3f}, 1b {sc['1b_spearman']:.3f})"
+              f"  -> {run_dir.name}")
+
+
+if __name__ == '__main__':
+    main()

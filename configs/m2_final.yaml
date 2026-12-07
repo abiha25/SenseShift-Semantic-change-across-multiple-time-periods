@@ -1,0 +1,37 @@
+# =====================================================================
+# Model 2 FINAL configuration (submission). Fixed 7 Dec 2026, before any test data.
+# Every value below was chosen without the test word of its fold
+# (A3 nested leave-one-word-out on the 10 Swedish dev words); the per-fold
+# choices were identical in all 10 folds, so the fixed value is that choice.
+# Used by: python -m src.m2_predict
+# =====================================================================
+
+encoder:
+  model: pierluigic/xl-lexeme      # frozen, nothing trained
+  spelling: raw                    # no spelling normalisation (works for every language)
+  lowercase: false
+  target_markers: true             # <t> ... </t> around the target
+  layer: last
+  pooling: target_mean             # mean of the target's sub-words, markers excluded
+  max_length: 256
+
+subtask1:                          # 1a labels; 1b is computed from them by the scorer
+  method: agglomerative            # average linkage, cosine distance, per word
+  threshold_percentile: 80         # cut = 80th percentile of the POOLED within-word distances
+                                   # of all target words of the language (chosen in 10/10 folds)
+  min_cluster_size: 5              # smaller clusters join the nearest large one (10/10 folds)
+  selection_objective: 1a          # how the per-fold settings were chosen on the dev words
+
+subtask2:
+  method: llm                      # llm | rank
+  llm:
+    model: claude-opus-5-5         # src/m2_llm.py, zero-shot yes/no, effort low
+    prompt_version: v1             # cached in results/llm_cache/<model>.jsonl
+  rank_fallback_threshold: 0.8     # within-word cosine rank >= 0.8 -> 1 (10/10 folds);
+                                   # used for usages with no LLM answer, or when method = rank
+
+dev_scores:                        # Swedish dev, nested LOWO, official scorer
+  1a_bcubed_f1: 0.815
+  1b_spearman: 0.556
+  2_macro_f1_rank: 0.545
+  run: results/runs/20261207-151211_model2_m2_final_seed42

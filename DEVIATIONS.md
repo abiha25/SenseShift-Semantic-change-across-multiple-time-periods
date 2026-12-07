@@ -175,3 +175,39 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   `results/tables/` (proposed system 149.0 usages per run on average, K-means 402.6). All other
   categories are as first written. A manual check of the automatic `ocr_damaged` tag (seed-42
   run, 11 usages, 2 real OCR errors) is reported in Section 8.2; that rule was not changed.
+
+### D14. Model 2: frozen XL-LEXEME replaces Model 1 as the submitted system (7 Dec 2026)
+- **What:** after the A3 evaluation, the submission moved from Model 1 (fine-tuned XLM-R base,
+  `configs/final.yaml`) to Model 2 (`configs/m2_final.yaml`): frozen XL-LEXEME, raw spelling,
+  agglomerative clustering with the setting chosen on the 9 non-test words by 1a.
+- **Why:** Model 1 did not beat one cluster per word on 1a (0.716 vs 0.756) or frozen XLM-R on
+  1b (0.208 vs 0.496). Model 2 scores 1a 0.815, 1b 0.556, Subtask 2 0.545 under the same split
+  and scorer (`MODEL2.md`, `EXPERIMENTS.md`). All Model 1 results stay as reported.
+- **Effect:** `configs/final.yaml` is kept for the record; `m2_final.yaml` is the submission.
+
+### D15. XL-LEXEME loaded without the official wrapper (7 Dec 2026)
+- **What:** the weights of `pierluigic/xl-lexeme` are loaded with plain transformers
+  (`src/m2_encode.py`): `<t> </t>` markers, last layer, mean over the target's sub-words.
+- **Why:** the `WordTransformer` package was not installed in the Model 2 environment.
+- **Effect:** the vectors differ from A1's (A1 raw-spelling 1b 0.617 was not reproduced: the A1
+  selection code on the new vectors gives 0.446 with the 'combined' objective). Model 2 numbers
+  are reported from these vectors only.
+
+### D16. Clustering setting chosen by 1a instead of the 'combined' objective (7 Dec 2026)
+- **What:** Model 2 final picks the (threshold, min size) setting per fold by mean 1a F1 on the
+  9 non-test words, instead of A1/A3's 'combined' objective (best 1b within 0.03 of one cluster).
+- **Why:** 'combined' picks the best 1b on the 9 training words' ~54 period pairs, which does not
+  carry over to the test word (Model 2.0: 1a 0.773, 1b 0.446). Choosing on 1a gives 0.815 / 0.556.
+  The objective was compared on the dev words, so this is a dev-set choice; the frozen setting
+  (80th percentile, m = 5) was the same in all 10 folds.
+
+### D17. Subtask 2 by an LLM (7 Dec 2026)
+- **What:** Subtask 2 uses zero-shot yes/no answers from `claude-opus-5-5` (`src/m2_llm.py`,
+  prompt v1, effort low), with the XL-LEXEME cosine-rank rule (threshold 0.8) for any usage
+  without an answer. Every prompt and answer is stored in `results/llm_cache/`.
+- **Why:** encoder-based variants did not beat the cosine-rank floor (0.545): per-word
+  calibration 0.503, cluster smoothing 0.515. The cosine AUC is near or below chance on fru,
+  förort, kvinna and skär, whose senses differ in pragmatics (social class, register). The task
+  and the course allow LLMs; the system then counts as "closed" in the task paper.
+- **Effect:** the LLM Subtask 2 score is filled in from `python -m src.m2_subtask2` after the
+  LLM run (see MODEL2.md).

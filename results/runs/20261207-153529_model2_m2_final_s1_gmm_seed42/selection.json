@@ -1,0 +1,116 @@
+{
+  "subtask1": "labels from 20261207-151211_model2_m2_final_seed42",
+  "subtask2_method": "s1_gmm",
+  "subtask2_info": {
+    "dumpa": {
+      "means": [
+        0.3068,
+        0.6533
+      ],
+      "weights": [
+        0.117,
+        0.883
+      ],
+      "pred_positive_rate": 0.8827586206896552
+    },
+    "exportera": {
+      "means": [
+        0.9348,
+        0.7651
+      ],
+      "weights": [
+        0.875,
+        0.125
+      ],
+      "pred_positive_rate": 0.8859060402684564
+    },
+    "fru": {
+      "means": [
+        0.8578,
+        0.6951
+      ],
+      "weights": [
+        0.948,
+        0.052
+      ],
+      "pred_positive_rate": 0.9598540145985401
+    },
+    "fröken": {
+      "means": [
+        0.5354,
+        0.7125
+      ],
+      "weights": [
+        0.638,
+        0.362
+      ],
+      "pred_positive_rate": 0.367816091954023
+    },
+    "förort": {
+      "means": [
+        0.7854,
+        0.7153
+      ],
+      "weights": [
+        0.737,
+        0.263
+      ],
+      "pred_positive_rate": 0.8533333333333334
+    },
+    "herre": {
+      "means": [
+        0.4202,
+        0.7502
+      ],
+      "weights": [
+        0.503,
+        0.497
+      ],
+      "pred_positive_rate": 0.49469964664310956
+    },
+    "kvinna": {
+      "means": [
+        0.7961,
+        0.8601
+      ],
+      "weights": [
+        0.326,
+        0.674
+      ],
+      "pred_positive_rate": 0.7310344827586207
+    },
+    "motiv": {
+      "means": [
+        0.4162,
+        0.7545
+      ],
+      "weights": [
+        0.781,
+        0.219
+      ],
+      "pred_positive_rate": 0.21993127147766323
+    },
+    "skär": {
+      "means": [
+        0.4748,
+        0.6476
+      ],
+      "weights": [
+        0.347,
+        0.653
+      ],
+      "pred_positive_rate": 0.673469387755102
+    },
+    "suga": {
+      "means": [
+        0.2579,
+        0.6933
+      ],
+      "weights": [
+        0.206,
+        0.794
+      ],
+      "pred_positive_rate": 0.7984496124031008
+    }
+  }
+}

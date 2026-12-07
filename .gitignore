@@ -14,3 +14,6 @@ Claude outputs/
 report/*.docx
 # Saved usage vectors (large; kept on Google Drive)
 results/runs/*/vectors/
+
+# Model 2 vector caches per language (re-created by src.m2_predict)
+vectors/xllex_raw_*.npz

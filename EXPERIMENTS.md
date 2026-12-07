@@ -85,3 +85,27 @@ the run folders.
 | **Model 2 final** | **0.815** | **0.556** | **0.545** |
 
 Model 2 final is above every baseline on all three metrics.
+
+## Subtask 2 variants (Subtask 1 = Model 2 final in every run)
+
+| Date | Run folder (results/runs/) | Method | S2 macro F1 |
+|---|---|---|---|
+| 2026-12-07 | 20261207-153508_model2_m2_final_s0_rank_seed42 | s0 cosine rank, threshold on 9 words (0.8 in all folds) | **0.545** |
+| 2026-12-07 | 20261207-153529_model2_m2_final_s1_gmm_seed42 | s1 per-word 2-component mixture on cosine | 0.503 |
+| 2026-12-07 | 20261207-153549_model2_m2_final_s2_cluster_seed42 | s2 usage rank + cluster mean rank | 0.515 |
+| pending | (python -m src.m2_subtask2 --systems s3_llm) | s3 LLM yes/no, claude-opus-5-5, zero-shot | to fill in |
+
+Per-word AUC of the usage-definition cosine (XL-LEXEME): exportera 0.99, motiv 0.97, suga 0.97,
+fröken 0.81, herre 0.79, dumpa 0.60, förort 0.52, skär 0.50, fru 0.48, kvinna 0.32. Gold positive
+rates range from 0.057 (fröken) to 0.946 (exportera). No threshold on this score can fix the
+words whose AUC is at or below 0.5: their senses differ in pragmatics, so Subtask 2 goes to the LLM.
+
+## Frozen predictor and checks (src/m2_predict.py, configs/m2_final.yaml)
+
+- **Dev check:** the predictor with the frozen settings and no gold labels reproduces the dev
+  scores exactly: 1a 0.815, 1b 0.556, Subtask 2 (rank fallback) 0.545.
+- **Official format check:** `src.scoring.validate_submission` on the SV zip: no problems.
+- **English smoke test:** 2 toy words (bank, mouse), 6 usages each, 4 periods. The pipeline runs
+  and writes valid EN files. With m = 5 each toy word stays one cluster (3 usages per sense);
+  with m = 2 the vectors split both words perfectly into their two senses, so the encoder works
+  for English. Real test words have about 100-300 usages, as in the dev data.
