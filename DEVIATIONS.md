@@ -201,13 +201,14 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   The objective was compared on the dev words, so this is a dev-set choice; the frozen setting
   (80th percentile, m = 5) was the same in all 10 folds.
 
-### D17. Subtask 2 by an LLM (7 Dec 2026)
-- **What:** Subtask 2 uses zero-shot yes/no answers from `claude-opus-5-5` (`src/m2_llm.py`,
-  prompt v1, effort low), with the XL-LEXEME cosine-rank rule (threshold 0.8) for any usage
-  without an answer. Every prompt and answer is stored in `results/llm_cache/`.
+### D17. Subtask 2 by an open-weight LLM (7 Dec 2026)
+- **What:** Subtask 2 scores every usage with `Qwen/Qwen2.5-7B-Instruct` run locally
+  (`src/m2_llm_local.py`, prompt v1): score = log P(YES) - log P(NO) for "is the target used
+  in this sense?". The threshold is tuned on the 9 non-test words of each fold. Every score is
+  stored in `results/llm_cache/`. Usages without a score use the XL-LEXEME cosine-rank rule (0.8).
 - **Why:** encoder-based variants did not beat the cosine-rank floor (0.545): per-word
   calibration 0.503, cluster smoothing 0.515. The cosine AUC is near or below chance on fru,
-  förort, kvinna and skär, whose senses differ in pragmatics (social class, register). The task
-  and the course allow LLMs; the system then counts as "closed" in the task paper.
+  förort, kvinna and skär, whose senses differ in pragmatics (social class, register). An
+  open-weight model keeps the system eligible as "open" in the task.
 - **Effect:** the LLM Subtask 2 score is filled in from `python -m src.m2_subtask2` after the
-  LLM run (see MODEL2.md).
+  GPU run (see MODEL2.md); if it does not beat 0.545 the submission keeps method = rank.

@@ -1,5 +1,5 @@
 """
-Model 2, Subtask 2 with an OPEN-WEIGHT LLM run locally on a GPU (no API, no cost).
+Model 2, Subtask 2 with an OPEN-WEIGHT LLM run locally on a GPU (open weights, no cost).
 For every usage the model reads the word, the sense definition and the sentence
 with the target marked, and we take score = logit("YES") - logit("NO") of its
 first answer token. One forward pass per usage, no text generation.
@@ -26,10 +26,31 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from data_loader import load_language  # noqa: E402
-from src.m2_llm import SYSTEM, USER, mark  # noqa: E402  (same prompt as the API version)
 
 DEFAULT_MODEL = 'Qwen/Qwen2.5-7B-Instruct'
 PROMPT_VERSION = 'v1'
+
+SYSTEM = (
+    "You are an expert in historical lexical semantics. You decide whether a word in a "
+    "sentence is used in one specific sense, given that sense's dictionary definition. "
+    "Sentences come from historical and modern corpora (1800s to today) and may use old "
+    "spelling or contain OCR errors. Sense distinctions can be fine-grained and pragmatic "
+    "(for example social class, a title versus an occupation, physical placement versus "
+    "disposal), so read the definition closely, including what it excludes. "
+    "Answer with exactly one word: YES if the target word in the sentence expresses the "
+    "defined sense, NO otherwise."
+)
+
+USER = (
+    "Word: {word}\n"
+    "Definition of the sense: {definition}\n\n"
+    "Sentence (the target occurrence is between [[ and ]]):\n{sentence}\n\n"
+    "Is [[{target}]] used in the defined sense? Answer YES or NO."
+)
+
+
+def mark(text, s, e):
+    return f'{text[:s]}[[{text[s:e]}]]{text[e:]}'
 
 
 def cache_path(model):
@@ -87,7 +108,10 @@ def main(argv=None):
         tok.pad_token = tok.eos_token
     gpu = torch.cuda.is_available()
     dtype = (torch.bfloat16 if gpu and torch.cuda.is_bf16_supported() else torch.float16) if gpu else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=dtype,
+    import transformers
+    major, minor = (int(x) for x in transformers.__version__.split('.')[:2])
+    kw = 'dtype' if (major, minor) >= (4, 56) else 'torch_dtype'
+    model = AutoModelForCausalLM.from_pretrained(a.model, **{kw: dtype},
                                                  device_map='auto' if gpu else None).eval()
     yes = token_ids(tok, ['YES', 'Yes', 'yes'])
     no = token_ids(tok, ['NO', 'No', 'no'])

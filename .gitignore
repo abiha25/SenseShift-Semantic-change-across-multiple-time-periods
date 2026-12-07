@@ -9,7 +9,6 @@ __pycache__/
 # Archives and files waiting to be deleted
 *.zip
 _to_delete/
-Claude outputs/
 # Internal notes (not part of the repository)
 report/*.docx
 # Saved usage vectors (large; kept on Google Drive)

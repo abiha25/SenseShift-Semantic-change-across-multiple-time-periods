@@ -14,3 +14,4 @@ torch>=2.0
 transformers>=4.40
 pyyaml>=6.0        # Assignment 2: configs/default.yaml
 pytest>=8.0        # Assignment 2: tests/ (python -m pytest tests -q)
+accelerate>=0.30     # Model 2: open-weight LLM on a GPU (device_map)

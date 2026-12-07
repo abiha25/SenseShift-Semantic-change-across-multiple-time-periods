@@ -8,14 +8,12 @@ so only Subtask 2 differs. Scored with the official scorer under the A3 nested s
               cosines; usages in the high component are 1 (label-free per word)
   s2_cluster  cluster-level smoothing: score = mean of the usage's cosine rank and its
               Model 2 cluster's mean cosine rank, then a rank threshold tuned on 9 words
-  s3_llm      LLM yes/no per usage (src/m2_llm.py cache, API); zero-shot, nothing tuned.
-              Unparsed answers fall back to s0_rank for that usage.
   s4_local    open-weight LLM on a local GPU (src/m2_llm_local.py cache):
               score = logp(YES) - logp(NO); threshold tuned on the 9 non-test words.
   s4_local_zs same scores, zero-shot rule score > 0 (nothing tuned).
 
     python -m src.m2_subtask2                     # all variants that can run
-    python -m src.m2_subtask2 --systems s3_llm
+    python -m src.m2_subtask2 --systems s4_local s4_local_zs
 """
 from __future__ import annotations
 
@@ -37,7 +35,6 @@ from src.model2 import load_vectors, save_run, unit  # noqa: E402
 from src.splits import load_splits  # noqa: E402
 
 FINAL_S1 = REPO / 'results' / 'runs' / '20261207-151211_model2_m2_final_seed42'
-LLM_MODEL = 'claude-opus-5-5'
 
 
 def cosines(df, V, Dvec):
@@ -81,21 +78,6 @@ def cluster_smoothed(df, cos, labels):
     return 0.5 * r + 0.5 * within_word_rank(df, cm)
 
 
-def llm_predictions(df, fallback, model=LLM_MODEL, language='SV'):
-    from src.m2_llm import PROMPT_VERSION, cache_path, load_cache
-    cache = load_cache(cache_path(model))
-    pred, n_miss, n_bad = fallback.copy(), 0, 0
-    for i, r in enumerate(df.itertuples()):
-        c = cache.get(f'{language}|{r.word}|{r.sentence_id}|{PROMPT_VERSION}')
-        if c is None:
-            n_miss += 1
-        elif c['pred'] is None:
-            n_bad += 1
-        else:
-            pred[i] = int(c['pred'])
-    return pred, {'model': model, 'prompt_version': PROMPT_VERSION, 'missing': n_miss, 'unparsed': n_bad}
-
-
 def local_scores(df, model):
     from src.m2_llm_local import PROMPT_VERSION, cache_path, load_cache
     cache = load_cache(cache_path(model))
@@ -123,7 +105,7 @@ def threshold_raw(df, score, folds):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--systems', nargs='+', default=['s0_rank', 's1_gmm', 's2_cluster', 's3_llm'])
+    ap.add_argument('--systems', nargs='+', default=['s0_rank', 's1_gmm', 's2_cluster', 's4_local', 's4_local_zs'])
     ap.add_argument('--local-model', default='Qwen/Qwen2.5-7B-Instruct')
     ap.add_argument('--vectors', default=str(REPO / 'vectors' / 'xllex_raw.npz'))
     a = ap.parse_args(argv)
@@ -149,11 +131,6 @@ def main(argv=None):
         elif name == 's2_cluster':
             pred, info = rank_threshold(df, cluster_smoothed(df, cos, labels_arr), folds)
             info = {'threshold': info}
-        elif name == 's3_llm':
-            pred, info = llm_predictions(df, s0)
-            if info['missing'] == len(df):
-                print('s3_llm: no cached LLM answers yet; run python -m src.m2_llm first')
-                continue
         elif name in ('s4_local', 's4_local_zs'):
             sc = local_scores(df, a.local_model)
             if np.isnan(sc).any():

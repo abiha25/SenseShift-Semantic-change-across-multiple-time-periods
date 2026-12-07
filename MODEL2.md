@@ -33,11 +33,12 @@ All runs and what they show: `EXPERIMENTS.md`.
    1a BCubed F1 on the other 9 words. In all 10 folds m = 5, so small senses survive.
 3. **Change (1b).** JSD between the cluster distributions of consecutive periods
    (computed by the official scorer from the 1a labels).
-4. **Subtask 2.** Zero-shot yes/no from `claude-opus-5-5` for every usage (`src/m2_llm.py`):
-   the word, the sense definition and the sentence with the target marked. The encoder-based
+4. **Subtask 2.** An open-weight LLM (Qwen2.5-Instruct, run locally, `src/m2_llm_local.py`)
+   reads the word, the sense definition and the sentence with the target marked; score =
+   log P(YES) - log P(NO), threshold tuned on the 9 non-test words. The encoder-based
    variants (cosine rank 0.545, per-word mixture 0.503, cluster smoothing 0.515) cannot handle
    the words whose senses differ in pragmatics (cosine AUC at or below 0.5 on fru, förort,
-   kvinna, skär). Usages without an LLM answer fall back to the cosine rank (top 20% per word).
+   kvinna, skär). Usages without an LLM score fall back to the cosine rank (top 20% per word).
 
 Five other clustering variants were tried and rejected (per-word cuts, dominant +
 outlier clusters, APD-agreement selection); see `EXPERIMENTS.md`.
@@ -57,7 +58,7 @@ All settings were the same in all 10 folds: cut at the 80th percentile of the po
 within-word distances, min cluster size 5, Subtask 2 fallback rank 0.8.
 
 ```
-python -m src.m2_llm --data <test data dir> --language EN        # Subtask 2 answers (paid API)
+python -m src.m2_llm_local --data <test data dir> --language EN  # Subtask 2 scores (GPU)
 python -m src.m2_predict --data <test data dir> --language EN --out submissions/EN
 ```
 
@@ -65,7 +66,7 @@ This writes `EN_subtask1.jsonl`, `EN_subtask2.jsonl` and `EN_submission.zip` for
 On the dev data, the predictor reproduces 0.815 / 0.556 / 0.545 with no gold labels, and the
 official format check passes.
 
-## Subtask 2 with an open-weight LLM on a GPU (no API key)
+## Subtask 2 with an open-weight LLM on a GPU
 
 `src/m2_llm_local.py` runs Qwen2.5-Instruct locally: one forward pass per usage, score =
 log P(YES) - log P(NO), cached in `results/llm_cache/`. Open-weight systems are the ones that

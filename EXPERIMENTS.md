@@ -93,7 +93,7 @@ Model 2 final is above every baseline on all three metrics.
 | 2026-12-07 | 20261207-153508_model2_m2_final_s0_rank_seed42 | s0 cosine rank, threshold on 9 words (0.8 in all folds) | **0.545** |
 | 2026-12-07 | 20261207-153529_model2_m2_final_s1_gmm_seed42 | s1 per-word 2-component mixture on cosine | 0.503 |
 | 2026-12-07 | 20261207-153549_model2_m2_final_s2_cluster_seed42 | s2 usage rank + cluster mean rank | 0.515 |
-| pending | (python -m src.m2_subtask2 --systems s3_llm) | s3 LLM yes/no, claude-opus-5-5, zero-shot | to fill in |
+| pending | (python -m src.m2_subtask2 --systems s4_local s4_local_zs) | s4 Qwen2.5-7B-Instruct logP(YES)-logP(NO), threshold on 9 words / zero-shot > 0 | to fill in |
 
 Per-word AUC of the usage-definition cosine (XL-LEXEME): exportera 0.99, motiv 0.97, suga 0.97,
 fröken 0.81, herre 0.79, dumpa 0.60, förort 0.52, skär 0.50, fru 0.48, kvinna 0.32. Gold positive

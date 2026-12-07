@@ -23,15 +23,12 @@ subtask1:                          # 1a labels; 1b is computed from them by the 
   selection_objective: 1a          # how the per-fold settings were chosen on the dev words
 
 subtask2:
-  method: llm                      # llm (API) | local (open-weight on GPU) | rank
+  method: rank                     # rank | local (open-weight LLM scores, src/m2_llm_local.py)
   local:
     model: Qwen/Qwen2.5-7B-Instruct  # src/m2_llm_local.py: score = logp(YES) - logp(NO)
     threshold: 0.0                   # score >= threshold -> 1 (set from the dev run)
-  llm:
-    model: claude-opus-5-5         # src/m2_llm.py, zero-shot yes/no, effort low
-    prompt_version: v1             # cached in results/llm_cache/<model>.jsonl
   rank_fallback_threshold: 0.8     # within-word cosine rank >= 0.8 -> 1 (10/10 folds);
-                                   # used for usages with no LLM answer, or when method = rank
+                                   # used when method = rank, or for usages with no LLM score
 
 dev_scores:                        # Swedish dev, nested LOWO, official scorer
   1a_bcubed_f1: 0.815
