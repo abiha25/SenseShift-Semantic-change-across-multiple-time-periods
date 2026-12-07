@@ -1,0 +1,117 @@
+"""
+Model 2 outside check (EXPERIMENTS.md, rule 4): Subtask 1a BCubed F1 on 100
+held-out synthetic English words (no periods, so 1a only).
+
+Each Swedish clustering setting is applied as ONE fixed setting (the setting
+chosen most often over the 10 Swedish folds, read from the run's
+selection.json), so nothing is tuned on the synthetic words.
+C2 / C1+C2 choose per word by APD agreement across periods; synthetic data has
+decades but no gold change scores, so they are checked on their C1/agglomerative
+family with the same fixed rule and the result is reported as "not applicable".
+
+    python -m src.m2_outside --m2_0 results/runs/<m2_0 run> --c1 results/runs/<c1 run>
+
+Needs data/external/synthetic_en (Codabench download, data/external/README.md).
+Encodes ~100 words x <= 20 sentences per sense once with frozen XL-LEXEME and
+caches the vectors in vectors/xllex_synth_holdout.npz.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+
+from evaluation import compute_bcubed  # noqa: E402
+from src.model2 import WordTree, unit  # noqa: E402
+
+N_WORDS = 100
+SEED = 2027          # different from the A2 Stage A hold-out seed, fixed before running
+
+
+def holdout_words(root):
+    from src.usage_encoder import load_synthetic
+    items, _, stats = load_synthetic(root, max_per_sense=20, seed=SEED, holdout_fraction=0.0)
+    words = sorted({it['word'] for it in items})
+    rng = np.random.default_rng(SEED)
+    pick = set(rng.choice(words, size=min(N_WORDS, len(words)), replace=False).tolist())
+    return [it for it in items if it['word'] in pick], stats
+
+
+def encode(items, cache):
+    if Path(cache).exists():
+        z = np.load(cache, allow_pickle=False)
+        return z['V']
+    from src.usage_encoder import UsageEncoder
+    enc = UsageEncoder('pierluigic/xl-lexeme', layer=-1, markers=True, max_length=256,
+                       freeze_embeddings=True, pooling='target_mean')
+    V = enc.encode([(it['text'], it['start'], it['end']) for it in items], 16)
+    Path(cache).parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(cache, V=V.astype(np.float32))
+    return V
+
+
+def most_common_setting(run_dir, key='setting'):
+    sel = json.loads((Path(run_dir) / 'selection.json').read_text(encoding='utf-8'))
+    s = [str(v[key]) for v in sel['per_test_word'].values()]
+    return Counter(s).most_common(1)[0][0], sel
+
+
+def bcubed(words, labels_by_word, items):
+    gold, f1 = {}, {}
+    for w in words:
+        idx = [i for i, it in enumerate(items) if it['word'] == w]
+        g = {str(i): [it] for i, it in zip(idx, [items[i]['senses'][0] for i in idx])}
+        p = {str(i): [int(l)] for i, l in zip(idx, labels_by_word[w])}
+        f1[w] = compute_bcubed(g, p, '')['fcubed']
+    return float(np.mean(list(f1.values()))), f1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--synthetic', default=str(REPO / 'data' / 'external' / 'synthetic_en'))
+    ap.add_argument('--cache', default=str(REPO / 'vectors' / 'xllex_synth_holdout.npz'))
+    ap.add_argument('--m2_0', required=True, help='Model 2.0 run folder')
+    ap.add_argument('--c1', required=True, help='C1 run folder')
+    a = ap.parse_args(argv)
+    items, stats = holdout_words(a.synthetic)
+    V = encode(items, a.cache)
+    words = sorted({it['word'] for it in items})
+    rows = {w: [i for i, it in enumerate(items) if it['word'] == w] for w in words}
+    trees = {w: WordTree(V[r]) for w, r in rows.items()}
+
+    # Model 2.0: absolute distance threshold + absolute m (most common Swedish setting)
+    s0, sel0 = most_common_setting(a.m2_0)
+    t, m = eval(s0)['distance_threshold'], eval(s0)['min_cluster_size'] if s0.startswith('{') else eval(s0)
+    from src.proposed import cluster_senses
+    lab0 = {w: cluster_senses(unit(V[r]), t, m) for w, r in rows.items()}
+    s1, _ = most_common_setting(a.c1)
+    p, rel, delta = eval(s1)
+    lab1 = {w: trees[w].dominant_outlier(p, rel, delta) for w in words}
+    one = {w: np.zeros(len(r), dtype=int) for w, r in rows.items()}
+
+    res = {}
+    for name, lab in (('one_cluster', one), ('m2_0', lab0), ('m2_c1', lab1)):
+        mean, per = bcubed(words, lab, items)
+        res[name] = {'1a_bcubed_f1': mean, 'per_word': per,
+                     'mean_clusters': float(np.mean([l.max() + 1 for l in lab.values()]))}
+        print(f"{name:12s} 1a {mean:.3f}  mean clusters {res[name]['mean_clusters']:.2f}")
+    d = np.array([res['m2_c1']['per_word'][w] - res['m2_0']['per_word'][w] for w in words])
+    res['c1_vs_m2_0'] = {'mean_diff': float(d.mean()), 'wins': int((d > 0.001).sum()),
+                         'losses': int((d < -0.001).sum())}
+    res['settings'] = {'m2_0': s0, 'm2_c1': s1}
+    res['stats'] = stats
+    res['verdict_rule4'] = 'pass' if d.mean() >= 0 else 'reject (C1 loses outside)'
+    print(res['c1_vs_m2_0'], res['verdict_rule4'])
+    out = REPO / 'results' / 'summary' / 'm2_outside_check.json'
+    out.write_text(json.dumps(res, indent=2, default=float), encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()
