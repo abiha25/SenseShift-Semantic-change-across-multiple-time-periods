@@ -63,8 +63,15 @@ C1 separation: a non-dominant cluster C (size >= m) is kept if
 (mean distance C-to-dominant - mean distance within C) / mean distance of the word >= delta.
 Usages of dropped clusters go to the nearest kept centroid. The dominant cluster is never split.
 
-C3 (graph clustering) only if R2 shows DWUG-style gold (see RULES_NOTES.md).
-Up to 2 more clustering variants may be added later (6 in total).
+| m2_c1_1a | C4: C1 chosen on 1a only | the C1 grid | per fold on the 9 non-test words, objective '1a' | 1a | m2_0 |
+| m2_relm | C5: per-word cut + relative m alone (A3 merge rule otherwise; isolates the "absolute m = 30" fix) | own-distance cut p {5,10,20,30,40,50} x relative m r {0.03,0.05,0.10,0.15} | per fold on the 9 non-test words, 'combined' | 1a | m2_0 |
+
+C4 and C5 were added on 7 Dec 2026 after the code test on random vectors and
+**before** the first run on real XL-LEXEME vectors. That makes 6 clustering variants,
+the maximum (rule 5); no more clustering variants reach the full LOWO run.
+
+C3 (graph clustering) is not run: R2 shows the gold is a dictionary-style inventory,
+not DWUG usage graphs (RULES_NOTES.md).
 
 **Choice (D3).** Among variants that pass rule 3 against Model 2.0, take the one with
 the highest mean of (1a, 1b). If none passes, Model 2.0 clustering is the hand-over.

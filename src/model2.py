@@ -252,12 +252,24 @@ def run_m2_0(cfg, df, V, folds, scorer):
                     'objective': cl['selection_objective'], 'per_test_word': chosen}
 
 
-def run_c1(cfg, df, V, folds, scorer, trees):
+def run_c1(cfg, df, V, folds, scorer, trees, objective=None):
+    objective = objective or cfg['clustering']['selection_objective']
     grid = {s: {w: trees[w].dominant_outlier(*s) for w in trees} for s in c1_grid()}
-    labels, chosen = choose_on_nine(df, grid, folds, scorer, cfg['clustering']['selection_objective'])
+    labels, chosen = choose_on_nine(df, grid, folds, scorer, objective)
     return labels, {'procedure': 'C1 dominant + outlier, setting chosen on the 9 non-test words',
                     'grid (pct, rel_m, delta)': c1_grid(),
-                    'objective': cfg['clustering']['selection_objective'], 'per_test_word': chosen}
+                    'objective': objective, 'per_test_word': chosen}
+
+
+def run_relm(cfg, df, V, folds, scorer, trees):
+    """C5: A3 agglomerative rule, but cut and m set from each word's own
+    distances and size (the 'absolute m = 30' fix alone)."""
+    grid = {s: {w: trees[w].agglo_rel_m(*s) for w in trees} for s in c2_grid() if s != ('one',)}
+    obj = cfg['clustering']['selection_objective']
+    labels, chosen = choose_on_nine(df, grid, folds, scorer, obj)
+    return labels, {'procedure': 'C5 per-word cut + relative m, chosen on the 9 non-test words',
+                    'grid (pct, rel_m)': [s for s in c2_grid() if s != ('one',)],
+                    'objective': obj, 'per_test_word': chosen}
 
 
 def run_c2(df, V, trees, apd, family):
@@ -280,6 +292,8 @@ DESCRIPTIONS = {
     'm2_c1': 'Model 2 C1: frozen XL-LEXEME + dominant/outlier per-word clustering',
     'm2_c2': 'Model 2 C2: frozen XL-LEXEME + per-word APD-agreement clustering',
     'm2_c1c2': 'Model 2 C1+C2: dominant/outlier grid chosen per word by APD agreement',
+    'm2_c1_1a': 'Model 2 C4: C1 with the setting chosen on 1a only (9 non-test words)',
+    'm2_relm': 'Model 2 C5: per-word cut + relative m (A3 rule otherwise)',
 }
 
 
@@ -294,9 +308,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', default=str(REPO / 'configs' / 'default.yaml'))
     ap.add_argument('--vectors', default=str(REPO / 'vectors' / 'xllex_raw.npz'))
-    ap.add_argument('--systems', nargs='+', default=['m2_0', 'm2_c1', 'm2_c2', 'm2_c1c2'])
+    ap.add_argument('--systems', nargs='+', default=['m2_0', 'm2_c1', 'm2_c2', 'm2_c1c2', 'm2_c1_1a', 'm2_relm'])
+    ap.add_argument('--results-dir', default=None, help='override output.results_dir (for tests)')
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
+    if a.results_dir:
+        cfg['output']['results_dir'] = a.results_dir
     cfg['model']['frozen_encoder'] = 'pierluigic/xl-lexeme'
     cfg['model']['layer'] = -1
     cfg['preprocessing']['spelling_normalisation'] = False
@@ -318,6 +335,10 @@ def main(argv=None):
             labels, sel = run_m2_0(cfg, df, V, folds, scorer)
         elif name == 'm2_c1':
             labels, sel = run_c1(cfg, df, V, folds, scorer, trees)
+        elif name == 'm2_c1_1a':
+            labels, sel = run_c1(cfg, df, V, folds, scorer, trees, objective='1a')
+        elif name == 'm2_relm':
+            labels, sel = run_relm(cfg, df, V, folds, scorer, trees)
         elif name in ('m2_c2', 'm2_c1c2'):
             labels, sel = run_c2(df, V, trees, apd, name.split('_')[1])
         else:

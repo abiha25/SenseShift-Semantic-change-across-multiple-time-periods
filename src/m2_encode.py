@@ -66,7 +66,8 @@ def main(argv=None):
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out, V=V.astype(np.float32), D=D.astype(np.float32), D_words=np.array(words),
-                        sentence_id=df['sentence_id'].astype(str).values, word=df['word'].values,
+                        sentence_id=np.array([str(s) for s in df['sentence_id']], dtype=str),
+                        word=np.array([str(w) for w in df['word']], dtype=str),
                         model=MODEL_ID, pooling='target_mean_last_layer_markers_excluded',
                         spelling='raw', case='original')
     print(f'saved {out}: V {V.shape}, D {D.shape}, {time.time() - t0:.0f}s')
