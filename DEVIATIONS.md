@@ -211,3 +211,13 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 - **Effect:** the LLM scored 0.453 (tuned) and 0.449 (zero-shot), and a cosine + LLM rank
   average at most 0.534, so the submission keeps the cosine rank (`method: rank`, 0.545).
   The LLM helps on kvinna, förort and herre but loses badly on suga, exportera and motiv.
+
+### D18. Re-downloaded dev data differs in five skär sentences (8 Dec 2026)
+- **What:** the dev.zip downloaded from Codabench on 8 Dec 2026 differs from the copy in `data/SV/`
+  in 5 of 1,983 usages, all of *skär* (1896-1899). The new file crops 20-36 characters of earlier
+  context so that the given offsets point at the target; our copy has the full sentence with offsets
+  that the shared loader already repairs. Labels, definitions and all other usages are identical.
+- **Effect:** none. Re-encoding the 5 sentences from the new file and re-running Model 2 changes the
+  pooled cut from 0.38353 to 0.3836 and changes no cluster label and no Subtask 2 label, so all scores
+  stay 0.815 / 0.556 / 0.545. `data/SV/` is kept unchanged so that the split fingerprint and every
+  earlier run remain reproducible.
