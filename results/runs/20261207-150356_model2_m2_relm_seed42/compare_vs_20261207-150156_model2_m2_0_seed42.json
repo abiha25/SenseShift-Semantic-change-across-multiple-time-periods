@@ -1,0 +1,12 @@
+{
+  "previous": "20261207-150156_model2_m2_0_seed42",
+  "candidate": "20261207-150356_model2_m2_relm_seed42",
+  "target": "1a",
+  "checks": {
+    "mean_higher": false,
+    "wins 2 / losses 7 / ties 1 (>= 60% of decided)": false,
+    "1b drop +0.533 <= 0.02": false,
+    "2 drop +0.000 <= 0.02": true
+  },
+  "keep": false
+}

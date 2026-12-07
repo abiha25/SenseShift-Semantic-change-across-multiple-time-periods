@@ -1,0 +1,189 @@
+{
+  "procedure": "C5 per-word cut + relative m, chosen on the 9 non-test words",
+  "grid (pct, rel_m)": [
+    [
+      5,
+      0.03
+    ],
+    [
+      5,
+      0.05
+    ],
+    [
+      5,
+      0.1
+    ],
+    [
+      5,
+      0.15
+    ],
+    [
+      10,
+      0.03
+    ],
+    [
+      10,
+      0.05
+    ],
+    [
+      10,
+      0.1
+    ],
+    [
+      10,
+      0.15
+    ],
+    [
+      20,
+      0.03
+    ],
+    [
+      20,
+      0.05
+    ],
+    [
+      20,
+      0.1
+    ],
+    [
+      20,
+      0.15
+    ],
+    [
+      30,
+      0.03
+    ],
+    [
+      30,
+      0.05
+    ],
+    [
+      30,
+      0.1
+    ],
+    [
+      30,
+      0.15
+    ],
+    [
+      40,
+      0.03
+    ],
+    [
+      40,
+      0.05
+    ],
+    [
+      40,
+      0.1
+    ],
+    [
+      40,
+      0.15
+    ],
+    [
+      50,
+      0.03
+    ],
+    [
+      50,
+      0.05
+    ],
+    [
+      50,
+      0.1
+    ],
+    [
+      50,
+      0.15
+    ]
+  ],
+  "objective": "combined",
+  "per_test_word": {
+    "dumpa": {
+      "setting": [
+        20,
+        0.15
+      ],
+      "mean_f1_on_selection_words": 0.7371370672519055
+    },
+    "exportera": {
+      "setting": [
+        50,
+        0.15
+      ],
+      "mean_f1_on_selection_words": 0.7150763717611628
+    },
+    "fru": {
+      "setting": [
+        50,
+        0.15
+      ],
+      "mean_f1_on_selection_words": 0.7130335041444701
+    },
+    "fröken": {
+      "setting": [
+        5,
+        0.1
+      ],
+      "mean_f1_on_selection_words": 0.7494017990878479
+    },
+    "förort": {
+      "setting": [
+        5,
+        0.1
+      ],
+      "mean_f1_on_selection_words": 0.751011191683557
+    },
+    "herre": {
+      "setting": [
+        20,
+        0.15
+      ],
+      "mean_f1_on_selection_words": 0.7343431290169655
+    },
+    "kvinna": {
+      "setting": [
+        50,
+        0.15
+      ],
+      "mean_f1_on_selection_words": 0.7245421649176883
+    },
+    "motiv": {
+      "setting": [
+        20,
+        0.15
+      ],
+      "mean_f1_on_selection_words": 0.7365632365951871
+    },
+    "skär": {
+      "setting": [
+        5,
+        0.1
+      ],
+      "mean_f1_on_selection_words": 0.7798041217814656
+    },
+    "suga": {
+      "setting": [
+        5,
+        0.1
+      ],
+      "mean_f1_on_selection_words": 0.8048206605456927
+    }
+  },
+  "encoder": "pierluigic/xl-lexeme (frozen, raw spelling, original case)",
+  "pooling": "target_mean, last layer, <t></t> markers excluded",
+  "subtask2": "cosine(usage, definition) -> within-word rank -> threshold on 9 words",
+  "subtask2_rank_threshold": {
+    "dumpa": 0.8,
+    "exportera": 0.8,
+    "fru": 0.8,
+    "fröken": 0.8,
+    "förort": 0.8,
+    "herre": 0.8,
+    "kvinna": 0.8,
+    "motiv": 0.8,
+    "skär": 0.8,
+    "suga": 0.8
+  }
+}

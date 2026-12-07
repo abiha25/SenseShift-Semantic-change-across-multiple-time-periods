@@ -39,9 +39,9 @@ The A3 significance rule (CI excludes 0 and p < 0.05) is still reported, but wit
 
 - Encoder: `pierluigic/xl-lexeme`, frozen; raw spelling, original case; target in
   `<t> ... </t>`; last layer, mean over the target's sub-words (markers excluded).
-  The official `WordTransformer` wrapper does not install on Python 3.14 /
-  transformers 5, so the same weights are loaded with plain transformers
-  (`src/m2_encode.py`), which is the wrapper's target pooling. Vectors:
+  The official `WordTransformer` wrapper was not installed here (the install was not
+  run in this environment; see HANDOFF.md, open item). The same weights are loaded
+  with plain transformers (`src/m2_encode.py`): A1-style target-mean pooling. Vectors:
   `vectors/xllex_raw.npz` (all runs read these; deterministic, no seeds).
 - Split `data/splits/SV_splits.json` (A3 nested LOWO); official scorer via
   `src/evaluate.py`.
@@ -80,3 +80,31 @@ the highest mean of (1a, 1b). If none passes, Model 2.0 clustering is the hand-o
 
 | Date | Run folder | System | 1a | 1b | 1b within-era | S2 | Rule 3 verdict | Note |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-07 | 20261207-150156_model2_m2_0_seed42 | m2_0 (Model 2.0, floor) | 0.773 | 0.446 | 0.509 | 0.545 | floor | 1a above one cluster (0.756); 1b below A1's 0.617 by 0.17 -> rule 1 diagnosis below |
+| 2026-12-07 | 20261207-150245_model2_m2_c1_seed42 | m2_c1 | 0.670 | 0.192 | 0.120 | 0.545 | REJECT (1a: 3 wins / 5 losses) | splits near-monosemous words into 2 |
+| 2026-12-07 | 20261207-150302_model2_m2_c2_seed42 | m2_c2 | 0.536 | 0.069 | -0.056 | 0.545 | REJECT (1b pooled and within-era lower) | APD agreement over-splits (up to 8 clusters) |
+| 2026-12-07 | 20261207-150320_model2_m2_c1c2_seed42 | m2_c1c2 | 0.572 | 0.182 | 0.044 | 0.545 | REJECT (1b lower) | |
+| 2026-12-07 | 20261207-150339_model2_m2_c1_1a_seed42 | m2_c1_1a | 0.670 | 0.192 | 0.120 | 0.545 | REJECT (1a: 3 / 5) | same choices as C1 |
+| 2026-12-07 | 20261207-150356_model2_m2_relm_seed42 | m2_relm | 0.643 | -0.088 | -0.220 | 0.545 | REJECT (1a: 2 / 7) | |
+
+Verdicts: `compare_vs_*.json` in each run folder (`python -m src.m2_compare`).
+Subtask 2 is the same in every run (0.545), so its column does not decide anything here.
+
+### Rule 1 diagnosis (7 Dec 2026)
+
+The A1 selection code (`src/pretrained_baseline.run_subtask1`, 9-word LOWO) on the same
+new vectors gives exactly 1a 0.773 / 1b 0.446 with the 'combined' objective, so the A3
+nested pipeline reproduces the A1 protocol. The gap to A1's 0.617 is in the **vectors**:
+A1's raw-spelling XL-LEXEME vectors came from the official wrapper and behave
+differently (A1 K-means rho 0.65 vs 0.28 now; A1 1a 0.742 vs 0.773 now). So the A1
+number 0.617 is **not confirmed** and must not be quoted for Model 2 (plan, Component 1).
+Diagnostic only, not a variant and not used for any choice: objective '1a' on these
+vectors would give 1a 0.815 / 1b 0.556; '1b' gives 0.759 / 0.378.
+
+### Decision D3 (end of Step 2)
+
+No clustering variant passes rule 3. **Model 2.0's clustering is the hand-over**
+(rule 6). Against the bars (rule 2): 1a 0.773 > 0.756 (one cluster) **passes**;
+1b 0.446 < 0.496 (frozen XLM-R) **fails**; Subtask 2 0.545 > 0.465 (Model 1) and
+> 0.441 (random) **passes**.
+Rule 4 (outside check on synthetic English) is still pending: data not on this machine.

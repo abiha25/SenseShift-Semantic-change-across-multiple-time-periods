@@ -67,8 +67,8 @@ def bcubed(words, labels_by_word, items):
     gold, f1 = {}, {}
     for w in words:
         idx = [i for i, it in enumerate(items) if it['word'] == w]
-        g = {str(i): [it] for i, it in zip(idx, [items[i]['senses'][0] for i in idx])}
-        p = {str(i): [int(l)] for i, l in zip(idx, labels_by_word[w])}
+        g = {f"{w};{i}": [items[i]["senses"][0]] for i in idx}
+        p = {f"{w};{i}": [int(l)] for i, l in zip(idx, labels_by_word[w])}
         f1[w] = compute_bcubed(g, p, '')['fcubed']
     return float(np.mean(list(f1.values()))), f1
 
@@ -88,11 +88,11 @@ def main(argv=None):
 
     # Model 2.0: absolute distance threshold + absolute m (most common Swedish setting)
     s0, sel0 = most_common_setting(a.m2_0)
-    t, m = eval(s0)['distance_threshold'], eval(s0)['min_cluster_size'] if s0.startswith('{') else eval(s0)
+    t, m = json.loads(s0.replace('(', '[').replace(')', ']'))
     from src.proposed import cluster_senses
-    lab0 = {w: cluster_senses(unit(V[r]), t, m) for w, r in rows.items()}
+    lab0 = {w: cluster_senses(unit(V[r]), float(t), int(m)) for w, r in rows.items()}
     s1, _ = most_common_setting(a.c1)
-    p, rel, delta = eval(s1)
+    p, rel, delta = json.loads(s1.replace('(', '[').replace(')', ']'))
     lab1 = {w: trees[w].dominant_outlier(p, rel, delta) for w in words}
     one = {w: np.zeros(len(r), dtype=int) for w, r in rows.items()}
 
