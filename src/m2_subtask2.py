@@ -8,8 +8,11 @@ so only Subtask 2 differs. Scored with the official scorer under the A3 nested s
               cosines; usages in the high component are 1 (label-free per word)
   s2_cluster  cluster-level smoothing: score = mean of the usage's cosine rank and its
               Model 2 cluster's mean cosine rank, then a rank threshold tuned on 9 words
-  s3_llm      LLM yes/no per usage (src/m2_llm.py cache); zero-shot, nothing tuned.
+  s3_llm      LLM yes/no per usage (src/m2_llm.py cache, API); zero-shot, nothing tuned.
               Unparsed answers fall back to s0_rank for that usage.
+  s4_local    open-weight LLM on a local GPU (src/m2_llm_local.py cache):
+              score = logp(YES) - logp(NO); threshold tuned on the 9 non-test words.
+  s4_local_zs same scores, zero-shot rule score > 0 (nothing tuned).
 
     python -m src.m2_subtask2                     # all variants that can run
     python -m src.m2_subtask2 --systems s3_llm
@@ -93,9 +96,35 @@ def llm_predictions(df, fallback, model=LLM_MODEL, language='SV'):
     return pred, {'model': model, 'prompt_version': PROMPT_VERSION, 'missing': n_miss, 'unparsed': n_bad}
 
 
+def local_scores(df, model):
+    from src.m2_llm_local import PROMPT_VERSION, cache_path, load_cache
+    cache = load_cache(cache_path(model))
+    score = np.full(len(df), np.nan)
+    for i, r in enumerate(df.itertuples()):
+        c = cache.get(f'SV|{r.word}|{r.sentence_id}|{PROMPT_VERSION}')
+        if c is not None:
+            score[i] = c['score']
+    return score
+
+
+def threshold_raw(df, score, folds):
+    """Threshold on the raw score, tuned per fold on the 9 non-test words."""
+    y, w = df['target_sense'].values, df['word'].values
+    pred, thr = np.zeros(len(df), dtype=int), {}
+    for fold in folds:
+        test, sel = fold['test'][0], selection_words(fold)
+        tr, te = np.isin(w, sel), w == test
+        grid = np.unique(np.round(np.percentile(score[tr], np.arange(2, 99, 2)), 4))
+        t = tune_threshold(y[tr], score[tr], w[tr], grid)
+        pred[te] = (score[te] >= t).astype(int)
+        thr[test] = t
+    return pred, thr
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--systems', nargs='+', default=['s0_rank', 's1_gmm', 's2_cluster', 's3_llm'])
+    ap.add_argument('--local-model', default='Qwen/Qwen2.5-7B-Instruct')
     ap.add_argument('--vectors', default=str(REPO / 'vectors' / 'xllex_raw.npz'))
     a = ap.parse_args(argv)
     cfg = load_config(str(REPO / 'configs' / 'default.yaml'))
@@ -125,10 +154,22 @@ def main(argv=None):
             if info['missing'] == len(df):
                 print('s3_llm: no cached LLM answers yet; run python -m src.m2_llm first')
                 continue
+        elif name in ('s4_local', 's4_local_zs'):
+            sc = local_scores(df, a.local_model)
+            if np.isnan(sc).any():
+                print(f'{name}: {int(np.isnan(sc).sum())} usages have no local LLM score; '
+                      f'run python -m src.m2_llm_local --model {a.local_model} first')
+                continue
+            if name == 's4_local':
+                pred, info = threshold_raw(df, sc, folds)
+                info = {'model': a.local_model, 'threshold': info}
+            else:
+                pred, info = (sc > 0).astype(int), {'model': a.local_model, 'rule': 'score > 0'}
         else:
             raise ValueError(name)
         sel = {'subtask1': f'labels from {FINAL_S1.name}', 'subtask2_method': name, 'subtask2_info': info}
-        run_dir, res = save_run(cfg, df, f'm2_final_{name}', f'Model 2 final, Subtask 2 = {name}',
+        tag = name if not name.startswith('s4') else f"{name}_{a.local_model.split('/')[-1]}"
+        run_dir, res = save_run(cfg, df, f'm2_final_{tag}', f'Model 2 final, Subtask 2 = {name}',
                                 labels, pred, graded, sel)
         sc = res['scores']
         print(f"{name:11s} S2 {sc['2_macro_f1']:.3f}  (1a {sc['1a_bcubed_f1']:.3f}, 1b {sc['1b_spearman']:.3f})"

@@ -74,6 +74,18 @@ def subtask2(df, V, Dvec, cfg, language):
     if s2['method'] == 'llm':
         from src.m2_subtask2 import llm_predictions
         pred, info = llm_predictions(df, pred, s2['llm']['model'], language)
+    elif s2['method'] == 'local':
+        from src.m2_llm_local import PROMPT_VERSION, cache_path, load_cache
+        loc = s2['local']
+        cache = load_cache(cache_path(loc['model']))
+        miss = 0
+        for i, r in enumerate(df.itertuples()):
+            c = cache.get(f'{language}|{r.word}|{r.sentence_id}|{PROMPT_VERSION}')
+            if c is None:
+                miss += 1
+            else:
+                pred[i] = int(c['score'] >= float(loc['threshold']))
+        info = {'method': 'local', 'model': loc['model'], 'threshold': loc['threshold'], 'missing': miss}
     return pred, info
 
 
