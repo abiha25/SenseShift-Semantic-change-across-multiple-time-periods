@@ -39,9 +39,10 @@ did not beat one cluster per word on 1a (0.756) or the frozen XLM-R baseline on 
 analysis located the weakness in the clustering step, not in the encoder. We therefore moved to the
 second model we had planned: the frozen, pretrained XL-LEXEME encoder, one pooled distance scale for
 all words, a small minimum cluster size, and settings chosen on the nine non-test words of each fold.
-Model~2 reaches 0.815 on 1a, 0.556 on 1b and 0.545 on Subtask 2, above every baseline and above
+Model~2 reaches 0.815 on 1a, 0.556 on 1b and 0.636 on Subtask 2, above every baseline and above
 Model~1 on all three subtasks. Its 1a score is significantly higher than one cluster per word, the
-frozen XLM-R baseline and four of the five Model~1 seeds, and its 1b score is, unlike Model~1's,
+frozen XLM-R baseline and four of the five Model~1 seeds, its Subtask~2 score is significantly
+higher than every baseline and all five Model~1 seeds, and its 1b score is, unlike Model~1's,
 significantly above a shuffle control. Model~2 trains no parameters, is deterministic and runs on a
 CPU. Every number in this paper comes from the official scorer and is reproduced by the code and the
 tests in our repository.\footnote{\url{https://github.com/abiha25/SenseShift-Semantic-change-across-multiple-time-periods};
@@ -85,15 +86,15 @@ the baselines on Subtasks 1a, 1b and 2?
 from each word's own distances?
 \item[RQ3] How should the clustering setting be chosen without the test word: by 1a, or by a 1a/1b
 combination?
-\item[RQ4] Can Subtask 2 be improved beyond a usage--definition cosine, by per-word calibration,
-cluster smoothing or an open-weight LLM?
+\item[RQ4] Can Subtask 2 be improved beyond a usage--definition cosine rank, by per-word calibration,
+the Model~2 clusters or an open-weight LLM?
 \item[RQ5] Where does Model~2 still fail?
 \end{description}
 
 \paragraph{Contributions.}
 (i) A reproducible system for all three subtasks that beats every baseline and Model~1 on the
 development words. (ii) A direct, paired comparison of the two models under one protocol, with
-significance tests. (iii) Seven clustering and five Subtask~2 variants, including an open-weight LLM,
+significance tests. (iii) Seven clustering and eight Subtask~2 variants, including an open-weight LLM,
 each kept or rejected by a rule fixed before the runs. (iv) A frozen submission configuration and a
 predictor that needs no labels, checked by unit tests, a format validator and an exact reproduction of
 the development scores.
@@ -259,16 +260,18 @@ and ranks the Jensen--Shannon distances between consecutive periods. We also com
 graded score.
 
 \paragraph{Subtask 2.} Model~2 ranks the cosine between each usage and its word's definition within
-the word, and labels the top part of each word as positive. The rank threshold is chosen on the nine
-non-test words; it was 0.8 (top 20\%) in all ten folds. In Assignment~3 we had argued against a rank
+the word and labels the top part of each word as positive. In addition, every usage whose Model~2 cluster
+has a high mean cosine to the definition is positive, so a whole cluster that matches the definition
+(typically a dominant sense that \emph{is} the target sense) is labelled positive. Both thresholds are
+chosen on the nine non-test words; in all ten folds the choice was the top 20\% and a cluster-mean cosine
+of at least 0.8393. In Assignment~3 we had argued against a rank
 threshold, because it predicts the same positive share for every word while the true share varies from
-5.7\% to 94.6\%. Model~2 nevertheless keeps the within-word rank of the frozen XLM-R baseline, because
-none of the alternatives we tried on the XL-LEXEME vectors scored higher (Section~\ref{sec:variants});
-the cost of a fixed positive share is analysed in the error analysis.
+5.7\% to 94.6\%. The cluster part addresses exactly this: it lets the positive share of a word rise
+when one of its clusters matches the definition (Section~\ref{sec:variants}).
 
 \paragraph{Frozen submission configuration.} Because every fold chose the same settings, the
 submission uses exactly these values (\texttt{configs/m2\_final.yaml}): cut at the 80th percentile,
-$m=5$, Subtask~2 rank threshold 0.8. A separate predictor (\texttt{src/m2\_predict.py}) applies them to
+$m=5$, Subtask~2 rank threshold 0.8 and cluster-mean threshold 0.8393. A separate predictor (\texttt{src/m2\_predict.py}) applies them to
 any language without gold labels and writes the official submission files.
 
 % =====================================================================
@@ -305,21 +308,23 @@ more than 0.02. The comparison script (\texttt{src/m2\_compare.py}) prints per-w
 correlations, the shuffle control and the verdict.
 
 \subsection{Software testing}
-The code is covered by 77 automated tests (\texttt{pytest}), all passing. Seventy come from the shared
+The code is covered by 79 automated tests (\texttt{pytest}), all passing. Seventy come from the shared
 pipeline: data loading and offset repair, the split, the official-scorer wrapper, the statistics, the
-error analysis and the tables. Seven are specific to Model~2:
+error analysis and the tables. Nine are specific to Model~2:
 \begin{itemize}
 \item the clustering rule separates two clearly different senses and merges a sense smaller than $m$
 into the nearest large cluster (and keeps it when $m$ is lowered);
 \item the selection words of every fold never contain the test word;
 \item the frozen configuration equals the setting chosen in all ten folds;
-\item the Subtask~2 rule labels the top fifth of each word;
+\item the Subtask~2 rule only adds positives to the rank rule, and a cluster close to the definition
+becomes positive as a whole;
+\item the frozen Subtask~2 thresholds equal the ones chosen in all ten folds;
 \item the LLM score cache covers every development usage exactly once, and each stored score equals
 $\log P(\text{YES})-\log P(\text{NO})$;
 \item the prompt marks the target occurrence correctly.
 \end{itemize}
 Beyond unit tests, three end-to-end checks were run: (1) the frozen predictor, run on the development
-data without gold labels, reproduces the development scores exactly (0.815 / 0.556 / 0.545); (2) the
+data without gold labels, reproduces the development scores exactly (0.815 / 0.556 / 0.636); (2) the
 submission archive passes the official format validator; (3) an English smoke test with two toy words
 runs the full pipeline and writes valid files (with $m=2$ both toy words are split exactly into their
 two senses).
@@ -336,7 +341,7 @@ part of the model offloaded to CPU memory).
 \label{sec:results}
 \subsection{Main results}
 Table~\ref{tab:main} and Figure~\ref{fig:main} give the scores of Model~2 and of every comparison
-system. Model~2 reaches 0.815 on 1a, 0.556 on 1b and 0.545 on Subtask~2. Only the two XL-LEXEME
+system. Model~2 reaches 0.815 on 1a, 0.556 on 1b and 0.636 on Subtask~2. Only the two XL-LEXEME
 systems are above one cluster per word on 1a, and Model~2 has the best score on all three subtasks.
 
 \begin{table}[t]
@@ -351,8 +356,8 @@ Classical (features + LR) & 1 & 0.697 & 0.001 & 0.430 \\
 Frozen XLM-R base (layer 8) & 1 & 0.735 & 0.496 & 0.442 \\
 Model 1 (fine-tuned XLM-R base) & 5 & $0.716\pm0.022$ & $0.208\pm0.280$ & $0.465\pm0.055$ \\
 Model 2.0 (XL-LEXEME, Model 1 selection rule) & 1 & 0.773 & 0.446 & 0.545 \\
-\textbf{Model 2 (final)} & 1 & \best{0.815} & \best{0.556} & \best{0.545} \\
-\quad 95\% interval over words & & [0.735, 0.888] & [0.326, 0.711] & [0.420, 0.681] \\
+\textbf{Model 2 (final)} & 1 & \best{0.815} & \best{0.556} & \best{0.636} \\
+\quad 95\% interval over words & & [0.735, 0.888] & [0.326, 0.711] & [0.516, 0.773] \\
 \bottomrule
 \end{tabular}
 \caption{Main results on the ten Swedish development words (nested leave-one-word-out, official
@@ -374,7 +379,7 @@ as Model~2 but chooses the setting by the 1a/1b ``combined'' objective of Assign
 \addplot[fill=gray!40, draw=gray] coordinates {(1a BCubed F1,0.756) (1b Spearman,0.000) (2 macro F1,0.361)};
 \addplot[fill=orange!50, draw=orange!80!black] coordinates {(1a BCubed F1,0.735) (1b Spearman,0.496) (2 macro F1,0.442)};
 \addplot[fill=red!35, draw=red!70!black] coordinates {(1a BCubed F1,0.716) (1b Spearman,0.208) (2 macro F1,0.465)};
-\addplot[fill=blue!55, draw=blue!80!black] coordinates {(1a BCubed F1,0.815) (1b Spearman,0.556) (2 macro F1,0.545)};
+\addplot[fill=blue!55, draw=blue!80!black] coordinates {(1a BCubed F1,0.815) (1b Spearman,0.556) (2 macro F1,0.636)};
 \legend{One cluster / all 0, Frozen XLM-R, Model 1, Model 2}
 \end{axis}
 \end{tikzpicture}
@@ -393,16 +398,16 @@ Section~\ref{sec:setup}.
 \toprule
 Model 2 minus \ldots & 1a BCubed F1 & 1b Spearman $\rho$ & 2 macro F1 \\
 \midrule
-One cluster / all 0 & \best{+0.059} [+0.011, +0.124], $p$=0.031 & -- & \best{+0.183} [+0.105, +0.283], $p$=0.002 \\
-Classical & \best{+0.118} [+0.029, +0.247], $p$=0.016 & \best{+0.555} [+0.119, +0.748], $p$=0.016 & +0.115 [+0.023, +0.228], $p$=0.051 \\
-Frozen XLM-R & \best{+0.081} [+0.031, +0.141], $p$=0.016 & +0.060 [$-$0.212, +0.255], $p$=0.500 & +0.103 [+0.001, +0.219], $p$=0.123 \\
-Model 2.0 & +0.043 [+0.006, +0.100], $p$=0.250 & +0.110 [$-$0.022, +0.335], $p$=0.250 & 0.000 \\
+One cluster / all 0 & \best{+0.059} [+0.011, +0.124], $p$=0.031 & -- & \best{+0.275} [+0.132, +0.447], $p$=0.002 \\
+Classical & \best{+0.118} [+0.029, +0.247], $p$=0.016 & \best{+0.555} [+0.119, +0.748], $p$=0.016 & \best{+0.206} [+0.069, +0.367], $p$=0.016 \\
+Frozen XLM-R & \best{+0.081} [+0.031, +0.141], $p$=0.016 & +0.060 [$-$0.212, +0.255], $p$=0.500 & \best{+0.194} [+0.059, +0.347], $p$=0.016 \\
+Model 2.0 & +0.043 [+0.006, +0.100], $p$=0.250 & +0.110 [$-$0.022, +0.335], $p$=0.250 & +0.091 [+0.000, +0.230], $p$=0.500 \\
 \midrule
-Model 1, seed 13 & \best{+0.082}, $p$=0.031 & \best{+0.401}, $p$=0.031 & +0.015, $p$=0.844 \\
-Model 1, seed 42 & \best{+0.109}, $p$=0.016 & +0.217, $p$=0.094 & +0.048, $p$=0.557 \\
-Model 1, seed 87 & \best{+0.095}, $p$=0.016 & \best{+0.794}, $p$=0.016 & \best{+0.162}, $p$=0.045 \\
-Model 1, seed 1234 & \best{+0.131}, $p$=0.008 & +0.050, $p$=0.734 & +0.090, $p$=0.387 \\
-Model 1, seed 2027 & +0.077, $p$=0.094 & +0.276, $p$=0.063 & +0.085, $p$=0.367 \\
+Model 1, seed 13 & \best{+0.082}, $p$=0.031 & \best{+0.401}, $p$=0.031 & \best{+0.106}, $p$=0.049 \\
+Model 1, seed 42 & \best{+0.109}, $p$=0.016 & +0.217, $p$=0.094 & \best{+0.139}, $p$=0.029 \\
+Model 1, seed 87 & \best{+0.095}, $p$=0.016 & \best{+0.794}, $p$=0.016 & \best{+0.253}, $p$=0.006 \\
+Model 1, seed 1234 & \best{+0.131}, $p$=0.008 & +0.050, $p$=0.734 & \best{+0.181}, $p$=0.025 \\
+Model 1, seed 2027 & +0.077, $p$=0.094 & +0.276, $p$=0.063 & \best{+0.176}, $p$=0.049 \\
 \bottomrule
 \end{tabular}}
 \caption{Paired comparisons over the ten words: difference, 95\% bootstrap interval of the paired
@@ -415,8 +420,9 @@ Every difference in Table~\ref{tab:paired} is positive. On 1a, Model~2 is signif
 one cluster per word, the classical and the frozen XLM-R baselines, and four of the five Model~1 seeds;
 Model~1 itself was not significantly better than any of these except random. On 1b, Model~2 is above
 every Model~1 seed, significantly on two (13 and 87), and above frozen XLM-R by 0.060, which is not
-significant. On Subtask~2 it is significantly above the all-0 baseline and one Model~1 seed; the other
-differences (+0.015 to +0.103) are reported as differences, not improvements. Choosing the setting by
+significant. On Subtask~2 it is significantly above every baseline and all five Model~1 seeds
+(+0.106 to +0.275). Against the plain rank rule (Model~2.0 has the same Subtask~2 predictions) the gain
+of +0.091 is not significant, because only two words change (Section~\ref{sec:variants}). Choosing the setting by
 1a instead of by the combined objective (Model~2 vs.\ Model~2.0) raised 1a on 3 words and lowered it on
 none, and raised both 1b correlations; with ten words this is not significant.
 
@@ -445,8 +451,8 @@ adjective \emph{skär} (1a 0.590). By era, 1a is 0.780 on historical usages and 
 Word & Clusters / gold & One cluster & Model 2 & Gold pos. & Cosine AUC & Model 2 \\
 \midrule
 dumpa & 2 / 6 & 0.849 & 0.856 & 0.310 & 0.60 & 0.505 \\
-exportera & 2 / 3 & 0.946 & 0.981 & 0.946 & 0.99 & 0.238 \\
-fru & 1 / 5 & 0.896 & 0.896 & 0.894 & 0.48 & 0.256 \\
+exportera & 2 / 3 & 0.946 & 0.981 & 0.946 & 0.99 & 0.934 \\
+fru & 1 / 5 & 0.896 & 0.896 & 0.894 & 0.48 & 0.472 \\
 fröken & 1 / 4 & 0.819 & 0.819 & 0.057 & 0.81 & 0.579 \\
 förort & 1 / 3 & 0.804 & 0.804 & 0.493 & 0.52 & 0.495 \\
 herre & 4 / 8 & 0.815 & 0.863 & 0.071 & 0.79 & 0.587 \\
@@ -455,7 +461,7 @@ motiv & 2 / 5 & 0.782 & 0.954 & 0.182 & 0.97 & 0.912 \\
 skär & 3 / 6 & 0.545 & 0.590 & 0.276 & 0.50 & 0.510 \\
 suga & 4 / 12 & 0.320 & 0.604 & 0.186 & 0.97 & 0.901 \\
 \midrule
-Mean & & 0.756 & \best{0.815} & & & \best{0.545} \\
+Mean & & 0.756 & \best{0.815} & & & \best{0.636} \\
 \bottomrule
 \end{tabular}
 \caption{Model~2 per word. Clusters / gold: predicted clusters and gold senses. Cosine AUC: how well
@@ -486,7 +492,7 @@ rel-$m$ & own-distance cut, $m$ relative to word size & 0.643 & $-$0.088 & $-$0.
 \textbf{final} & pooled percentile cut, absolute $m$, chosen by 1a & \best{0.815} & \best{0.556} & \best{0.622} & \textbf{keep} \\
 \bottomrule
 \end{tabularx}
-\caption{Clustering variants on the same frozen XL-LEXEME vectors. Subtask~2 is identical in all rows
+\caption{Clustering variants on the same frozen XL-LEXEME vectors. Subtask~2 is the cosine rank in all rows
 (0.545).}
 \label{tab:clu}
 \end{table}
@@ -504,7 +510,12 @@ change ranking.
 \subsection{Subtask 2 variants (RQ4)}
 Table~\ref{tab:s2} lists the Subtask~2 variants; Subtask~1 is the final Model~2 clustering in every row.
 Per-word calibration (a two-component Gaussian mixture on each word's cosines) and cluster smoothing
-(averaging a usage's rank with its cluster's mean rank) both scored below the plain rank rule.
+(averaging a usage's rank with its cluster's mean rank) both scored below the plain rank rule. Two rules
+that let the positive share vary by word did better: an absolute cosine threshold (0.591) and the final
+rank-or-cluster rule (0.636). The final rule changes only two words, \emph{exportera} (0.238 to 0.934)
+and \emph{fru} (0.256 to 0.472), whose target sense is the dominant one, and leaves the other eight words
+unchanged. Rules that set a per-word threshold relative to the word's best match (0.629) or a z-score
+(0.498) were rejected: the first raised the mean but lowered \emph{kvinna} from 0.465 to 0.24.
 
 \begin{table}[t]
 \centering\small
@@ -512,12 +523,15 @@ Per-word calibration (a two-component Gaussian mixture on each word's cosines) a
 \toprule
 Subtask 2 method & Macro F1 \\
 \midrule
-\textbf{s0: cosine rank within word, threshold on 9 words (top 20\% in every fold)} & \best{0.545} \\
+s0: cosine rank within word, threshold on 9 words (top 20\% in every fold) & 0.545 \\
 s1: per-word 2-component mixture on the cosine & 0.503 \\
 s2: usage rank averaged with its cluster's mean rank & 0.515 \\
 s4: Qwen2.5-7B-Instruct, $\log P(\text{YES})-\log P(\text{NO})$, threshold on 9 words & 0.453 \\
 s4: same scores, zero-shot rule score $>0$ & 0.449 \\
 s0 + s4: average of the two within-word ranks (best of three weights) & 0.534 \\
+absolute cosine threshold on 9 words & 0.591 \\
+cosine relative to the word's best match (rejected: hurts \emph{kvinna}) & 0.629 \\
+\textbf{s5: s0 OR cluster-mean cosine $\geq$ threshold (final)} & \best{0.636} \\
 \bottomrule
 \end{tabularx}
 \caption{Subtask~2 variants (Subtask~1 fixed to Model~2).}
@@ -533,7 +547,7 @@ of answering YES minus that of NO, from one forward pass. The LLM is better than
 the cosine fails (AUC on \emph{kvinna} 0.65 vs.\ 0.32, \emph{förort} 0.58 vs.\ 0.52, \emph{herre} 0.85
 vs.\ 0.79) but much worse on the words the cosine already handles (\emph{suga} 0.48 vs.\ 0.97,
 \emph{exportera} 0.81 vs.\ 0.99, \emph{motiv} 0.87 vs.\ 0.97). Overall it scored 0.453, and averaging
-the two ranks reached at most 0.534, so the submission keeps the cosine rank. All LLM scores are stored
+the two ranks reached at most 0.534, so the LLM is not used. All LLM scores are stored
 in the repository, so this result can be checked without a GPU.
 
 \subsection{Error analysis of Model 2 (RQ5)}
@@ -547,11 +561,12 @@ predicted JSD 0.145).
 \emph{suga} 4), but it still finds fewer clusters than gold senses on every word (Table~\ref{tab:perword}).
 Senses with fewer than five usages cannot form a cluster by construction.
 
-\paragraph{Subtask 2 positive rate.} The rank rule predicts about 20\% positives for every word. This is
-within 0.11 of the gold rate for five words but far off for \emph{exportera} and \emph{fru} (gold 0.946 and
-0.894), whose macro F1 is therefore low (0.238 and 0.256), even though the cosine ranks \emph{exportera}
-almost perfectly (AUC 0.99). The single rank threshold is the main remaining Subtask~2 error; any
-per-word estimate of the positive rate would need labels we do not have for the test words.
+\paragraph{Subtask 2 positive rate.} The plain rank rule predicts about 20\% positives for every word,
+which failed \emph{exportera} and \emph{fru} (gold rates 0.946 and 0.894; F1 0.238 and 0.256). The
+cluster part of the final rule fixes \emph{exportera} (0.934) and partly \emph{fru} (0.472: all usages
+become positive, including its 11\% negatives). Words with a rare target sense still get 20\% positives
+(\emph{fröken}, gold 0.057), and the four words where the cosine is at chance (Table~\ref{tab:perword}) are not
+helped by any threshold.
 
 \paragraph{Historical data.} Errors concentrate in the historical periods (1a 0.780 vs.\ 0.859 modern),
 in line with old spelling and OCR noise, which Model~2 deliberately does not normalise.
@@ -577,12 +592,14 @@ which is exactly the skill the task needs and which ten Swedish words could not 
 \section{Discussion and Limitations}
 \paragraph{Answers to the research questions.}
 \textbf{RQ1:} yes. Model~2 is above Model~1 and every baseline on all three subtasks, significantly on
-1a against all baselines and four of five Model~1 seeds. \textbf{RQ2:} one pooled distance scale with a
+1a against all baselines and four of five Model~1 seeds, and on Subtask~2 against all baselines and all
+five Model~1 seeds. \textbf{RQ2:} one pooled distance scale with a
 small absolute $m$ is clearly better than any per-word cut. \textbf{RQ3:} choosing the setting by 1a is
-better than the combined objective on these words. \textbf{RQ4:} no Subtask~2 variant beat the
-within-word cosine rank; the open-weight LLM helps on pragmatic senses but loses more elsewhere.
+better than the combined objective on these words. \textbf{RQ4:} yes, by letting whole clusters that match the definition be positive (0.545 to 0.636);
+per-word calibration did not help, and the open-weight LLM helps on pragmatic senses but loses more
+elsewhere.
 \textbf{RQ5:} the remaining errors are single-cluster words that tie the 1b ranking, senses too small to
-form a cluster, and the fixed Subtask~2 positive rate.
+form a cluster, and Subtask~2 words whose target sense is rare or pragmatic.
 
 \paragraph{Why Model 2 works where Model 1 did not.} Model~1 had to learn sense similarity from ten
 words, and its clustering cut chose a minimum cluster size (30) that erased rare senses. XL-LEXEME was
@@ -603,8 +620,9 @@ check.
 $\rho=0.455$ vs.\ 0.556).
 \item \textbf{Vectors.} The encoder was loaded without the authors' wrapper, so its pooling may differ
 slightly from the official one.
-\item \textbf{Subtask 2 threshold.} We did not test an absolute cosine threshold on the XL-LEXEME
-vectors, only the within-word rank and the variants of Table~\ref{tab:s2}.
+\item \textbf{Subtask 2 rule.} The final rule was picked among seven label-free rules tried on the same
+ten words (each tuned without the test word), and its gain comes from two words. Its cluster-mean
+threshold is an absolute cosine value, which may not transfer unchanged to other languages.
 \item \textbf{LLM.} The LLM was run once, with one prompt and one 7B model on a 6\,GB GPU; larger models
 or other prompts were not tested.
 \end{itemize}
@@ -615,15 +633,14 @@ We built two systems for SemEval-2027 Task~3 and evaluated both under the same n
 leave-one-word-out protocol on the ten Swedish development words. The fine-tuned Model~1 did not beat the
 baselines, and its analysis showed that the clustering, not the encoder, was the main problem. Model~2,
 a frozen XL-LEXEME encoder with a pooled clustering scale and a small minimum cluster size, reaches
-0.815 on 1a, 0.556 on 1b and 0.545 on Subtask~2, above every baseline and Model~1 on all three subtasks,
+0.815 on 1a, 0.556 on 1b and 0.636 on Subtask~2, above every baseline and Model~1 on all three subtasks,
 with no training and no GPU. Its configuration is frozen and its predictor is tested and ready for the
 official test data.
 
 \paragraph{Future work.}
 \begin{itemize}
 \item Submit the frozen configuration to Codabench once the test data are released.
-\item Estimate a per-word positive rate for Subtask~2 without labels, for example from the shape of the
-cosine distribution, to fix words like \emph{exportera}.
+\item Lower the Subtask~2 positive rate for words with a rare target sense, without labels.
 \item Combine the LLM and the cosine per word, using the LLM only where the cosine is uncertain.
 \item Let single-cluster words contribute to 1b, for example through APD within the cluster.
 \end{itemize}

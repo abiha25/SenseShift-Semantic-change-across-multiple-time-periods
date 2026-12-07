@@ -8,7 +8,8 @@ No gold labels are used, so this is what runs on the test data.
 Needs <data dir>/<LANG>/usages.jsonl; Subtask 2 also needs definitions.jsonl.
 Writes <LANG>_subtask1.jsonl, <LANG>_subtask2.jsonl and <LANG>_submission.zip.
 Vectors are cached in vectors/xllex_raw_<LANG>_<hash>.npz.
-Subtask 2: method 'local' reads open-weight LLM scores from results/llm_cache (run
+Subtask 2: method 'rank_or_cluster' (used): top 20% per word, or a whole cluster whose mean
+usage-definition cosine is high. Method 'local' reads open-weight LLM scores from results/llm_cache (run
 src.m2_llm_local first with the same --data/--language); usages without a score, or
 method 'rank', use the cosine-rank rule.
 """
@@ -65,14 +66,20 @@ def cluster(df, V, pct, m):
     return lab, t
 
 
-def subtask2(df, V, Dvec, cfg, language):
+def subtask2(df, V, Dvec, cfg, language, labels=None):
     s2 = cfg['subtask2']
     X = unit(V)
     cos = np.array([X[i] @ unit(Dvec[w]) for i, w in enumerate(df['word'])])
     rank = pd.Series(cos, index=df.index).groupby(df['word']).rank(pct=True).values
     pred = (rank >= s2['rank_fallback_threshold']).astype(int)
     info = {'method': 'rank'}
-    if s2['method'] == 'local':
+    if s2['method'] == 'rank_or_cluster':
+        cm = pd.Series(cos).groupby([df['word'].values, labels]).transform('mean').values
+        t = float(s2['cluster_mean_threshold'])
+        pred = (pred.astype(bool) | (cm >= t)).astype(int)
+        info = {'method': 'rank_or_cluster', 'rank': s2['rank_fallback_threshold'], 'cluster_mean': t,
+                'usages in whole-positive clusters': int((cm >= t).sum())}
+    elif s2['method'] == 'local':
         from src.m2_llm_local import PROMPT_VERSION, cache_path, load_cache
         loc = s2['local']
         cache = load_cache(cache_path(loc['model']))
@@ -109,7 +116,7 @@ def main(argv=None):
           f'clusters per word {pd.Series(lab).groupby(df.word.values).max().add(1).to_dict()}')
     f2 = None
     if Dvec:
-        pred, info = subtask2(df, V, Dvec, cfg, lang)
+        pred, info = subtask2(df, V, Dvec, cfg, lang, lab)
         f2 = out / f'{lang}_subtask2.jsonl'
         write_subtask2(df.assign(_q=pred), '_q', f2)
         print(f'Subtask 2: {info}; positive rate {pred.mean():.3f}')

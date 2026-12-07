@@ -1,0 +1,30 @@
+{
+  "started": "2026-12-08T00:35:07",
+  "config_file": "F:\\work\\SenseShift\\configs\\default.yaml",
+  "command": "F:\\work\\SenseShift\\src\\m2_subtask2.py --systems s0_rank s5_rank_or_cluster",
+  "git": {
+    "commit": "f745e35270820964c3c2007178b284a5a4548703",
+    "uncommitted_changes": true
+  },
+  "data_fingerprint": "ac3c4874234f570e227bb9879c18db3c27da4cd7d40474b7b93dd5bd3eb109c8",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "executable": "C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "packages": {
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "scipy": "1.17.0",
+      "sklearn": "1.8.0",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.26.0",
+      "bcubed": "unknown",
+      "yaml": "6.0.3"
+    },
+    "cuda_available": false,
+    "gpu": null,
+    "cuda_version": null
+  },
+  "system": "m2_final_s5_rank_or_cluster",
+  "description": "Model 2 final, Subtask 2 = s5_rank_or_cluster"
+}

@@ -55,6 +55,29 @@ def test_subtask2_rank_rule_labels_top_fifth_of_each_word():
     assert pred['2_pred_positive_rate'].between(0.19, 0.22).all()
 
 
+def test_subtask2_rank_or_cluster_setting_is_frozen_and_used():
+    cfg = yaml.safe_load((REPO / 'configs' / 'm2_final.yaml').read_text(encoding='utf-8'))
+    run = REPO / cfg['dev_scores']['s2_run']
+    sel = json.loads((run / 'selection.json').read_text(encoding='utf-8'))
+    chosen = {tuple(v) for v in sel['subtask2_info']['rank, cluster-mean cosine thresholds'].values()}
+    assert chosen == {(cfg['subtask2']['rank_fallback_threshold'], cfg['subtask2']['cluster_mean_threshold'])}
+    assert cfg['subtask2']['method'] == 'rank_or_cluster'
+
+
+def test_rank_or_cluster_only_adds_positives():
+    from src.m2_predict import subtask2
+    df = pd.DataFrame({'word': ['w'] * 10})
+    d = np.eye(4)[0]
+    V = np.array([d + 0.01 * i * np.eye(4)[1] for i in range(10)])
+    cfg = {'subtask2': {'method': 'rank_or_cluster', 'rank_fallback_threshold': 0.8,
+                        'cluster_mean_threshold': 0.99}}
+    labels = np.array([0] * 5 + [1] * 5)
+    pred, _ = subtask2(df, V, {'w': d}, cfg, 'SV', labels)
+    cfg['subtask2']['method'] = 'rank'
+    base, _ = subtask2(df, V, {'w': d}, cfg, 'SV', labels)
+    assert (pred >= base).all() and pred[:5].all()  # cluster 0 is close to the definition
+
+
 def test_llm_cache_covers_every_dev_usage_once():
     path = REPO / 'results' / 'llm_cache' / 'Qwen__Qwen2.5-7B-Instruct.jsonl'
     rows = [json.loads(x) for x in path.read_text(encoding='utf-8').splitlines() if x.strip()]

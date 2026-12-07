@@ -32,9 +32,10 @@ We describe SenseShift, our system for SemEval-2027 Task~3 on semantic change ac
 periods. The system embeds every usage of a target word with the frozen XL-LEXEME encoder, clusters the
 usages of each word with average-linkage clustering on one distance scale pooled over all words, and
 derives change between consecutive periods from the cluster distributions; for target-sense detection it
-ranks the similarity between each usage and the sense definition within the word. On the Swedish
+ranks the similarity between each usage and the sense definition within the word and lets whole clusters
+that match the definition be positive. On the Swedish
 development data, under nested leave-one-word-out evaluation with the official scorer, it reaches a
-BCubed F1 of 0.815 (Subtask 1a), a Spearman $\rho$ of 0.556 (1b) and a macro F1 of 0.545 (Subtask 2),
+BCubed F1 of 0.815 (Subtask 1a), a Spearman $\rho$ of 0.556 (1b) and a macro F1 of 0.636 (Subtask 2),
 above all our baselines. An earlier system that fine-tuned XLM-R base on sense pairs did not beat a
 one-cluster baseline (0.716 / 0.208 / 0.465); its error analysis showed that the clustering step, not the
 encoder, was the bottleneck. The final system trains no parameters and runs on a CPU. We release code,
@@ -104,10 +105,13 @@ $m$ can be as small as 5, so rare senses can survive. The setting $(t, m)$ is ch
 between the cluster distributions of consecutive periods.
 
 \paragraph{Target sense (2).} For each usage we compute the cosine between its vector and the definition
-vector, rank it within the word, and label the top fraction of each word as positive.
+vector and rank it within the word. A usage is positive if it is in the top fraction of its word
+\emph{or} if its cluster from Subtask 1a has a high mean cosine to the definition. The second part lets a
+word's positive share follow the data: when the dominant sense is the target sense, its whole cluster
+becomes positive.
 
-\paragraph{Submission.} All settings are fixed before the test phase (80th percentile cut, $m=5$, top
-20\% positive for Subtask~2; Section~\ref{sec:results}), and a label-free predictor writes the official
+\paragraph{Submission.} All settings are fixed before the test phase (80th percentile cut, $m=5$; for
+Subtask~2 the top 20\% or a cluster-mean cosine $\geq 0.8393$; Section~\ref{sec:results}), and a label-free predictor writes the official
 files for any language.
 
 % =====================================================================
@@ -124,7 +128,7 @@ predictions for 1b). A difference counts as significant only if the interval of 
 excludes zero and $p<0.05$. For 1b we add a shuffle control that permutes each word's labels across
 periods, keeping cluster sizes, to test whether the score reflects \emph{when} senses change.
 
-\paragraph{Testing.} 77 unit tests cover data loading, the split (no test word ever enters selection),
+\paragraph{Testing.} 79 unit tests cover data loading, the split (no test word ever enters selection),
 the scorer wrapper, the statistics and the Model~2 rules. The frozen predictor reproduces the
 development scores exactly without labels, and its output passes the official format validator.
 
@@ -136,8 +140,7 @@ feature-based system; the frozen XLM-R base encoder with the same clustering; an
 \section{Results}
 \label{sec:results}
 Table~\ref{tab:main} gives the development results. The final system is the best system on all three
-subtasks. In every fold the same setting was chosen (80th percentile cut, $m=5$, top 20\%), which we
-therefore fix for the test phase.
+subtasks. In every fold the same settings were chosen, which we therefore fix for the test phase.
 
 \begin{table}[t]
 \centering\small
@@ -150,7 +153,8 @@ Random (5 seeds) & 0.314 & 0.104 & 0.441 \\
 Classical & 0.697 & 0.001 & 0.430 \\
 Frozen XLM-R base & 0.735 & 0.496 & 0.442 \\
 Fine-tuned XLM-R (5 seeds) & 0.716 & 0.208 & 0.465 \\
-\textbf{SenseShift (final)} & \textbf{0.815} & \textbf{0.556} & \textbf{0.545} \\
+\quad with cosine rank only & 0.815 & 0.556 & 0.545 \\
+\textbf{SenseShift (final)} & \textbf{0.815} & \textbf{0.556} & \textbf{0.636} \\
 \midrule
 Official test & \todo{--} & \todo{--} & \todo{--} \\
 \bottomrule
@@ -163,8 +167,9 @@ added after the evaluation phase.}
 \paragraph{Significance.} On 1a, the final system is significantly better than one cluster per word
 ($+0.059$, $p=0.031$), the frozen XLM-R baseline ($+0.081$, $p=0.016$) and four of the five fine-tuned
 seeds. On 1b it is above every fine-tuned seed (significantly for two) and above frozen XLM-R by $0.060$,
-which is not significant. On Subtask~2 it is significantly above the all-0 baseline ($+0.183$,
-$p=0.002$); the gains over the other systems (up to $+0.10$) are not significant with ten words.
+which is not significant. On Subtask~2 it is significantly above every baseline and all five fine-tuned seeds ($+0.106$ to
+$+0.275$, $p\leq0.049$); the cluster rule's own gain over the plain rank rule ($+0.091$) comes from two
+words and is not significant.
 
 \paragraph{Change signal.} The shuffle control reaches $\rho=0.455$ against the observed 0.556
 ($p=0.035$), so the 1b score reflects the timing of sense change and not only cluster sizes, which was
@@ -186,33 +191,42 @@ words and make cluster sizes incomparable across words, which breaks the pooled 
 setting by 1a rather than by a 1a/1b combination also helped both scores (1a $0.773\to0.815$, 1b
 $0.446\to0.556$), because the combination overfits to the training words' period pairs.
 
+\paragraph{Subtask 2: positive rate.} The plain rank rule labels 20\% of every word positive, which
+fails words whose target sense dominates (\emph{exportera}, gold rate 0.95: F1 0.24 despite cosine AUC
+0.99). Letting a whole cluster be positive when its mean cosine to the definition is high fixes it (0.93)
+and helps \emph{fru} (0.26 to 0.47) without changing any other word. Per-word Gaussian-mixture calibration
+(0.503), cluster smoothing (0.515) and thresholds relative to each word's best match (0.629, but
+\emph{kvinna} drops from 0.46 to 0.24) were rejected.
+
 \paragraph{Subtask 2 and LLMs.} The usage--definition cosine separates the classes well for five words
 (AUC 0.79--0.99) but is at or below chance for four words whose senses differ in pragmatics (e.g.\ social
 class or a title versus an occupation). We scored every usage with the open-weight Qwen2.5-7B-Instruct,
 using $\log P(\text{YES})-\log P(\text{NO})$ for ``is the target used in this sense?''. It is better
 where the cosine fails (\emph{kvinna} AUC 0.65 vs.\ 0.32) but much worse on easy words (\emph{suga} 0.48
-vs.\ 0.97), and overall scores 0.453; a rank average with the cosine reaches 0.534. Per-word mixture
-calibration (0.503) and cluster smoothing (0.515) also stayed below the plain rank rule.
+vs.\ 0.97), and overall scores 0.453; a rank average with the cosine reaches 0.534, below even the
+plain rank rule (0.545).
 
 \paragraph{Remaining errors.} Four words remain single clusters, which is right for 1a but ties 27 of 60
 period pairs at zero change; the cross-era step is under-predicted (mean JSD 0.145 vs.\ gold 0.396).
-Senses with fewer than five usages cannot form a cluster. The fixed 20\% positive rate fails words whose
-target sense dominates (\emph{exportera}, gold rate 0.95: F1 0.24 despite cosine AUC 0.99).
+Senses with fewer than five usages cannot form a cluster. Words with a rare target sense still receive 20\%
+positives (\emph{fröken}, gold rate 0.06).
 
 % =====================================================================
 \section{Conclusion}
 A frozen Word-in-Context encoder with a pooled clustering scale and a small minimum cluster size beats a
 fine-tuned encoder and all our baselines on the Swedish development data, with no training and no GPU.
 The most useful lesson was methodological: a careful error analysis of a failed system pointed directly
-to the component worth changing. Future work: a label-free per-word estimate of the Subtask~2 positive
-rate, and using the LLM only where embeddings are uncertain.
+to the component worth changing. Future work: a label-free way to lower the Subtask~2 positive rate for
+rare target senses, and using the LLM only where embeddings are uncertain.
 
 \section*{Limitations}
 All results are on ten labelled Swedish words, so many differences are not significant, and the decision
 to move from the fine-tuned to the frozen system, and to choose settings by 1a, was made after seeing
 development results; the official test set is the only clean check \todo{add test results}. The encoder
 was loaded without the authors' wrapper, so pooling may differ slightly. Part of the 1b score still
-comes from cluster sizes. The LLM was tested with one prompt and one 7B model.
+comes from cluster sizes. The Subtask~2 rule was picked among seven label-free rules on the same ten
+words, and its cluster threshold is an absolute cosine value that may not transfer unchanged to other
+languages. The LLM was tested with one prompt and one 7B model.
 
 % =====================================================================
 \begin{thebibliography}{99}
@@ -282,7 +296,10 @@ Per-word cut, relative $m$ & 0.643 & $-$0.088 & $-$0.220 \\
 \midrule
 Subtask 2 (final clusters) & \multicolumn{3}{c}{macro F1} \\
 \midrule
-\textbf{Cosine rank, top 20\%} & \multicolumn{3}{c}{\textbf{0.545}} \\
+Cosine rank, top 20\% & \multicolumn{3}{c}{0.545} \\
+Absolute cosine threshold & \multicolumn{3}{c}{0.591} \\
+Relative to word's best match & \multicolumn{3}{c}{0.629} \\
+\textbf{Rank OR cluster (final)} & \multicolumn{3}{c}{\textbf{0.636}} \\
 Per-word Gaussian mixture & \multicolumn{3}{c}{0.503} \\
 Cluster-smoothed rank & \multicolumn{3}{c}{0.515} \\
 Qwen2.5-7B, tuned / zero-shot & \multicolumn{3}{c}{0.453 / 0.449} \\

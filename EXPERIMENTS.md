@@ -100,7 +100,15 @@ Per-word AUC, cosine vs LLM: dumpa 0.60/0.54, exportera 0.99/0.81, fru 0.48/0.39
 0.81/0.67, förort 0.51/0.58, herre 0.79/0.85, kvinna 0.32/0.65, motiv 0.97/0.87, skär
 0.50/0.53, suga 0.97/0.48. The LLM helps only where the cosine fails (kvinna, förort, herre).
 Averaging the two within-word ranks (cosine weight 0.25 / 0.5 / 0.75, threshold on 9 words)
-gives 0.497 / 0.534 / 0.526, still below 0.545. Subtask 2 stays s0 (cosine rank).
+gives 0.497 / 0.534 / 0.526, still below 0.545.
+
+| 2026-12-08 | 20261208-003507_model2_m2_final_s5_rank_or_cluster_seed42 | **s5 s0 OR cluster-mean cosine >= t (rank 0.8, t 0.8393 in 10/10 folds)** | **0.636** |
+
+Label-free positive-rate rules, each tuned per fold on the 9 non-test words (local macro F1):
+absolute cosine 0.591, s5 rank OR cluster 0.636, cosine minus word max 0.629 (kvinna 0.46 -> 0.24),
+cluster-mean cosine alone 0.501, within-word z-score 0.498. s5 changes only exportera (0.238 -> 0.934)
+and fru (0.256 -> 0.472). Paired tests: s5 is significantly above every baseline and all 5 Model 1
+seeds on Subtask 2; vs s0 +0.091, p = 0.50 (two words). **Subtask 2 = s5 from now on.**
 
 Per-word AUC of the usage-definition cosine (XL-LEXEME): exportera 0.99, motiv 0.97, suga 0.97,
 fröken 0.81, herre 0.79, dumpa 0.60, förort 0.52, skär 0.50, fru 0.48, kvinna 0.32. Gold positive

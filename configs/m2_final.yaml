@@ -23,15 +23,18 @@ subtask1:                          # 1a labels; 1b is computed from them by the 
   selection_objective: 1a          # how the per-fold settings were chosen on the dev words
 
 subtask2:
-  method: rank                     # rank (used) | local (open-weight LLM: dev 0.453 < 0.545, not used)
+  method: rank_or_cluster          # used: dev 0.636 | rank: 0.545 | local (open-weight LLM): 0.453
+  cluster_mean_threshold: 0.8393   # whole cluster positive if its mean usage-definition cosine
+                                   # >= this (chosen with rank 0.8 in 10/10 folds)
   local:
     model: Qwen/Qwen2.5-7B-Instruct  # src/m2_llm_local.py: score = logp(YES) - logp(NO)
     threshold: 0.0                   # score >= threshold -> 1 (only if method = local)
   rank_fallback_threshold: 0.8     # within-word cosine rank >= 0.8 -> 1 (10/10 folds);
-                                   # used when method = rank, or for usages with no LLM score
+                                   # also the rank part of rank_or_cluster
 
 dev_scores:                        # Swedish dev, nested LOWO, official scorer
   1a_bcubed_f1: 0.815
   1b_spearman: 0.556
-  2_macro_f1_rank: 0.545
+  2_macro_f1: 0.636               # rank_or_cluster (rank alone: 0.545)
   run: results/runs/20261207-151211_model2_m2_final_seed42
+  s2_run: results/runs/20261208-003507_model2_m2_final_s5_rank_or_cluster_seed42

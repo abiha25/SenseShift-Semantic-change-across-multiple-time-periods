@@ -11,6 +11,9 @@ so only Subtask 2 differs. Scored with the official scorer under the A3 nested s
   s4_local    open-weight LLM on a local GPU (src/m2_llm_local.py cache):
               score = logp(YES) - logp(NO); threshold tuned on the 9 non-test words.
   s4_local_zs same scores, zero-shot rule score > 0 (nothing tuned).
+  s5_rank_or_cluster  s0 OR "the usage's Model 2 cluster has a high mean cosine to the
+              definition", so a dominant cluster that matches the definition is positive as a
+              whole; both thresholds tuned on the 9 non-test words.
 
     python -m src.m2_subtask2                     # all variants that can run
     python -m src.m2_subtask2 --systems s4_local s4_local_zs
@@ -78,6 +81,30 @@ def cluster_smoothed(df, cos, labels):
     return 0.5 * r + 0.5 * within_word_rank(df, cm)
 
 
+def rank_or_cluster(df, cos, labels, folds, rank_grid=None, q_grid=range(50, 99, 4)):
+    """s5: positive if the usage is in the word's top rank fraction OR its cluster's mean
+    cosine to the definition is high (a whole dominant-sense cluster can be positive).
+    Both thresholds are chosen per fold on the 9 non-test words."""
+    from sklearn.metrics import f1_score
+    y, w = df['target_sense'].values, df['word'].values
+    rank = within_word_rank(df, cos)
+    cm = pd.Series(cos).groupby([w, labels]).transform('mean').values
+    rank_grid = rank_grid or [round(x, 2) for x in np.arange(0.05, 1.0, 0.05)]
+    grid = [(r, t) for r in rank_grid for t in np.unique(np.round(np.percentile(cm, list(q_grid)), 4))]
+
+    def macro(p, words):
+        return np.mean([f1_score(y[w == x], p[w == x], average='macro', zero_division=0) for x in words])
+
+    pred, chosen = np.zeros(len(df), dtype=int), {}
+    for fold in folds:
+        test, sel = fold['test'][0], selection_words(fold)
+        best = max(grid, key=lambda g: macro(((rank >= g[0]) | (cm >= g[1])).astype(int), sel))
+        te = w == test
+        pred[te] = ((rank[te] >= best[0]) | (cm[te] >= best[1])).astype(int)
+        chosen[test] = [float(best[0]), float(best[1])]
+    return pred, chosen
+
+
 def local_scores(df, model):
     from src.m2_llm_local import PROMPT_VERSION, cache_path, load_cache
     cache = load_cache(cache_path(model))
@@ -131,6 +158,9 @@ def main(argv=None):
         elif name == 's2_cluster':
             pred, info = rank_threshold(df, cluster_smoothed(df, cos, labels_arr), folds)
             info = {'threshold': info}
+        elif name == 's5_rank_or_cluster':
+            pred, info = rank_or_cluster(df, cos, labels_arr, folds)
+            info = {'rank, cluster-mean cosine thresholds': info}
         elif name in ('s4_local', 's4_local_zs'):
             sc = local_scores(df, a.local_model)
             if np.isnan(sc).any():

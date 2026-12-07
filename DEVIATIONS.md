@@ -221,3 +221,14 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   pooled cut from 0.38353 to 0.3836 and changes no cluster label and no Subtask 2 label, so all scores
   stay 0.815 / 0.556 / 0.545. `data/SV/` is kept unchanged so that the split fingerprint and every
   earlier run remain reproducible.
+
+### D19. Subtask 2 rule changed to rank OR cluster (8 Dec 2026)
+- **What:** Subtask 2 labels a usage 1 if it is in its word's top 20% by usage-definition cosine
+  OR its Model 2 cluster has a mean cosine to the definition >= 0.8393 (both chosen on the 9
+  non-test words, the same in all 10 folds). Dev macro F1 0.636 (was 0.545).
+- **Why:** the error analysis showed the fixed 20% positive share fails words whose target
+  sense is the dominant one (exportera, fru).
+- **Caveat:** the rule was picked among seven label-free rules tried on the same ten words after
+  seeing the error analysis, and its gain comes from two words (vs the rank rule: +0.091,
+  p = 0.50). The cluster threshold is an absolute cosine value and may not transfer unchanged to
+  other languages.

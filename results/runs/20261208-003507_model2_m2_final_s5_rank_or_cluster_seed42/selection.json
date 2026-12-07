@@ -1,0 +1,48 @@
+{
+  "subtask1": "labels from 20261207-151211_model2_m2_final_seed42",
+  "subtask2_method": "s5_rank_or_cluster",
+  "subtask2_info": {
+    "rank, cluster-mean cosine thresholds": {
+      "dumpa": [
+        0.8,
+        0.8393
+      ],
+      "exportera": [
+        0.8,
+        0.8393
+      ],
+      "fru": [
+        0.8,
+        0.8393
+      ],
+      "fröken": [
+        0.8,
+        0.8393
+      ],
+      "förort": [
+        0.8,
+        0.8393
+      ],
+      "herre": [
+        0.8,
+        0.8393
+      ],
+      "kvinna": [
+        0.8,
+        0.8393
+      ],
+      "motiv": [
+        0.8,
+        0.8393
+      ],
+      "skär": [
+        0.8,
+        0.8393
+      ],
+      "suga": [
+        0.8,
+        0.8393
+      ]
+    }
+  }
+}
