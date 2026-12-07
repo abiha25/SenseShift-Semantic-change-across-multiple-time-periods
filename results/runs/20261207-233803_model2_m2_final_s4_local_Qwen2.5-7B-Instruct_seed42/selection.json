@@ -1,0 +1,19 @@
+{
+  "subtask1": "labels from 20261207-151211_model2_m2_final_seed42",
+  "subtask2_method": "s4_local",
+  "subtask2_info": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "threshold": {
+      "dumpa": 2.75,
+      "exportera": 3.125,
+      "fru": 2.875,
+      "fröken": 3.425,
+      "förort": 2.875,
+      "herre": 2.875,
+      "kvinna": 2.5,
+      "motiv": 3.0,
+      "skär": 2.875,
+      "suga": 2.8751
+    }
+  }
+}

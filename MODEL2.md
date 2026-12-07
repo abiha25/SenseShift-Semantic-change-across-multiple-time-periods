@@ -33,12 +33,13 @@ All runs and what they show: `EXPERIMENTS.md`.
    1a BCubed F1 on the other 9 words. In all 10 folds m = 5, so small senses survive.
 3. **Change (1b).** JSD between the cluster distributions of consecutive periods
    (computed by the official scorer from the 1a labels).
-4. **Subtask 2.** An open-weight LLM (Qwen2.5-Instruct, run locally, `src/m2_llm_local.py`)
-   reads the word, the sense definition and the sentence with the target marked; score =
-   log P(YES) - log P(NO), threshold tuned on the 9 non-test words. The encoder-based
-   variants (cosine rank 0.545, per-word mixture 0.503, cluster smoothing 0.515) cannot handle
-   the words whose senses differ in pragmatics (cosine AUC at or below 0.5 on fru, förort,
-   kvinna, skär). Usages without an LLM score fall back to the cosine rank (top 20% per word).
+4. **Subtask 2.** XL-LEXEME cosine between the usage and the definition (as a pseudo-usage
+   "word: definition"), ranked within each word; the top 20% are 1 (threshold 0.8, chosen on
+   the 9 non-test words in all 10 folds). Three alternatives were tried and did not beat it
+   (0.545): per-word mixture 0.503, cluster smoothing 0.515, and an open-weight LLM
+   (Qwen2.5-7B-Instruct, log P(YES) - log P(NO)) 0.453 tuned / 0.449 zero-shot. The LLM is
+   better than the cosine on kvinna (AUC 0.65 vs 0.32), herre and förort, but much worse on
+   suga (0.48 vs 0.97), exportera and motiv; averaging the two ranks gives at most 0.534.
 
 Five other clustering variants were tried and rejected (per-word cuts, dominant +
 outlier clusters, APD-agreement selection); see `EXPERIMENTS.md`.
@@ -55,10 +56,9 @@ python -m src.m2_compare results/runs/20261207-150156_model2_m2_0_seed42 results
 ## Submission (frozen: `configs/m2_final.yaml`)
 
 All settings were the same in all 10 folds: cut at the 80th percentile of the pooled
-within-word distances, min cluster size 5, Subtask 2 fallback rank 0.8.
+within-word distances, min cluster size 5, Subtask 2 cosine rank 0.8. No GPU is needed.
 
 ```
-python -m src.m2_llm_local --data <test data dir> --language EN  # Subtask 2 scores (GPU)
 python -m src.m2_predict --data <test data dir> --language EN --out submissions/EN
 ```
 
@@ -66,7 +66,7 @@ This writes `EN_subtask1.jsonl`, `EN_subtask2.jsonl` and `EN_submission.zip` for
 On the dev data, the predictor reproduces 0.815 / 0.556 / 0.545 with no gold labels, and the
 official format check passes.
 
-## Subtask 2 with an open-weight LLM on a GPU
+## Subtask 2 with an open-weight LLM on a GPU (tried, not used)
 
 `src/m2_llm_local.py` runs Qwen2.5-Instruct locally: one forward pass per usage, score =
 log P(YES) - log P(NO), cached in `results/llm_cache/`. Open-weight systems are the ones that
@@ -78,7 +78,11 @@ python -m src.m2_llm_local                       # writes results/llm_cache/Qwen
 python -m src.m2_subtask2 --systems s4_local s4_local_zs
 ```
 
-`s4_local` tunes the score threshold on the 9 non-test words; `s4_local_zs` uses score > 0.
+`s4_local` tunes the score threshold on the 9 non-test words (0.453); `s4_local_zs` uses
+score > 0 (0.449). Both are below the cosine rank (0.545), so the submission keeps
+`method: rank`. The 7B run took 14 minutes on a 6 GB laptop GPU (RTX 4050, part of the model
+offloaded to CPU). On Windows with the newest `transformers`, hub kernels are switched off
+(`USE_HUB_KERNELS=NO`, set by the script) because they need `triton`.
 
 ## Optional checks
 

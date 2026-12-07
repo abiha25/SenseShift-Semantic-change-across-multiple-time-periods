@@ -93,7 +93,14 @@ Model 2 final is above every baseline on all three metrics.
 | 2026-12-07 | 20261207-153508_model2_m2_final_s0_rank_seed42 | s0 cosine rank, threshold on 9 words (0.8 in all folds) | **0.545** |
 | 2026-12-07 | 20261207-153529_model2_m2_final_s1_gmm_seed42 | s1 per-word 2-component mixture on cosine | 0.503 |
 | 2026-12-07 | 20261207-153549_model2_m2_final_s2_cluster_seed42 | s2 usage rank + cluster mean rank | 0.515 |
-| pending | (python -m src.m2_subtask2 --systems s4_local s4_local_zs) | s4 Qwen2.5-7B-Instruct logP(YES)-logP(NO), threshold on 9 words / zero-shot > 0 | to fill in |
+| 2026-12-07 | 20261207-233803_model2_m2_final_s4_local_Qwen2.5-7B-Instruct_seed42 | s4 Qwen2.5-7B-Instruct logP(YES)-logP(NO), threshold on 9 words | 0.453 |
+| 2026-12-07 | 20261207-233831_model2_m2_final_s4_local_zs_Qwen2.5-7B-Instruct_seed42 | s4 same scores, zero-shot score > 0 | 0.449 |
+
+Per-word AUC, cosine vs LLM: dumpa 0.60/0.54, exportera 0.99/0.81, fru 0.48/0.39, fröken
+0.81/0.67, förort 0.51/0.58, herre 0.79/0.85, kvinna 0.32/0.65, motiv 0.97/0.87, skär
+0.50/0.53, suga 0.97/0.48. The LLM helps only where the cosine fails (kvinna, förort, herre).
+Averaging the two within-word ranks (cosine weight 0.25 / 0.5 / 0.75, threshold on 9 words)
+gives 0.497 / 0.534 / 0.526, still below 0.545. Subtask 2 stays s0 (cosine rank).
 
 Per-word AUC of the usage-definition cosine (XL-LEXEME): exportera 0.99, motiv 0.97, suga 0.97,
 fröken 0.81, herre 0.79, dumpa 0.60, förort 0.52, skär 0.50, fru 0.48, kvinna 0.32. Gold positive

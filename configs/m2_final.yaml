@@ -23,10 +23,10 @@ subtask1:                          # 1a labels; 1b is computed from them by the 
   selection_objective: 1a          # how the per-fold settings were chosen on the dev words
 
 subtask2:
-  method: rank                     # rank | local (open-weight LLM scores, src/m2_llm_local.py)
+  method: rank                     # rank (used) | local (open-weight LLM: dev 0.453 < 0.545, not used)
   local:
     model: Qwen/Qwen2.5-7B-Instruct  # src/m2_llm_local.py: score = logp(YES) - logp(NO)
-    threshold: 0.0                   # score >= threshold -> 1 (set from the dev run)
+    threshold: 0.0                   # score >= threshold -> 1 (only if method = local)
   rank_fallback_threshold: 0.8     # within-word cosine rank >= 0.8 -> 1 (10/10 folds);
                                    # used when method = rank, or for usages with no LLM score
 

@@ -201,14 +201,13 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   The objective was compared on the dev words, so this is a dev-set choice; the frozen setting
   (80th percentile, m = 5) was the same in all 10 folds.
 
-### D17. Subtask 2 by an open-weight LLM (7 Dec 2026)
-- **What:** Subtask 2 scores every usage with `Qwen/Qwen2.5-7B-Instruct` run locally
+### D17. Open-weight LLM for Subtask 2 tried, not used (7 Dec 2026)
+- **What:** every usage was scored with `Qwen/Qwen2.5-7B-Instruct` run locally
   (`src/m2_llm_local.py`, prompt v1): score = log P(YES) - log P(NO) for "is the target used
-  in this sense?". The threshold is tuned on the 9 non-test words of each fold. Every score is
-  stored in `results/llm_cache/`. Usages without a score use the XL-LEXEME cosine-rank rule (0.8).
-- **Why:** encoder-based variants did not beat the cosine-rank floor (0.545): per-word
-  calibration 0.503, cluster smoothing 0.515. The cosine AUC is near or below chance on fru,
-  förort, kvinna and skär, whose senses differ in pragmatics (social class, register). An
-  open-weight model keeps the system eligible as "open" in the task.
-- **Effect:** the LLM Subtask 2 score is filled in from `python -m src.m2_subtask2` after the
-  GPU run (see MODEL2.md); if it does not beat 0.545 the submission keeps method = rank.
+  in this sense?", threshold tuned on the 9 non-test words of each fold. All scores are stored
+  in `results/llm_cache/`.
+- **Why:** encoder-based variants did not beat the cosine-rank floor (0.545), and the cosine
+  AUC is near or below chance on fru, förort, kvinna and skär.
+- **Effect:** the LLM scored 0.453 (tuned) and 0.449 (zero-shot), and a cosine + LLM rank
+  average at most 0.534, so the submission keeps the cosine rank (`method: rank`, 0.545).
+  The LLM helps on kvinna, förort and herre but loses badly on suga, exportera and motiv.

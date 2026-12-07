@@ -1,0 +1,8 @@
+{
+  "subtask1": "labels from 20261207-151211_model2_m2_final_seed42",
+  "subtask2_method": "s4_local_zs",
+  "subtask2_info": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "rule": "score > 0"
+  }
+}
