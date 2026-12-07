@@ -1,5 +1,5 @@
 """
-Tests for the Assignment 3 options (Person 1). No model download needed:
+Tests for the Assignment 3 options. No model download needed:
 
     python -m pytest tests -q
 

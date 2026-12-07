@@ -1,5 +1,5 @@
 """
-Model 2 outside check (EXPERIMENTS.md, rule 4): Subtask 1a BCubed F1 on 100
+Model 2 outside check: Subtask 1a BCubed F1 on 100
 held-out synthetic English words (no periods, so 1a only).
 
 Each Swedish clustering setting is applied as ONE fixed setting (the setting
@@ -9,7 +9,7 @@ C2 / C1+C2 choose per word by APD agreement across periods; synthetic data has
 decades but no gold change scores, so they are checked on their C1/agglomerative
 family with the same fixed rule and the result is reported as "not applicable".
 
-    python -m src.m2_outside --m2_0 results/runs/<m2_0 run> --c1 results/runs/<c1 run>
+    python -m src.m2_outside --m2_0 results/runs/<m2_0 run> --final results/runs/<candidate run>
 
 Needs data/external/synthetic_en (Codabench download, data/external/README.md).
 Encodes ~100 words x <= 20 sentences per sense once with frozen XL-LEXEME and
@@ -78,7 +78,7 @@ def main(argv=None):
     ap.add_argument('--synthetic', default=str(REPO / 'data' / 'external' / 'synthetic_en'))
     ap.add_argument('--cache', default=str(REPO / 'vectors' / 'xllex_synth_holdout.npz'))
     ap.add_argument('--m2_0', required=True, help='Model 2.0 run folder')
-    ap.add_argument('--c1', required=True, help='C1 run folder')
+    ap.add_argument('--final', required=True, help='candidate run folder (e.g. m2_final)')
     a = ap.parse_args(argv)
     items, stats = holdout_words(a.synthetic)
     V = encode(items, a.cache)
@@ -86,29 +86,30 @@ def main(argv=None):
     rows = {w: [i for i, it in enumerate(items) if it['word'] == w] for w in words}
     trees = {w: WordTree(V[r]) for w, r in rows.items()}
 
-    # Model 2.0: absolute distance threshold + absolute m (most common Swedish setting)
-    s0, sel0 = most_common_setting(a.m2_0)
-    t, m = json.loads(s0.replace('(', '[').replace(')', ']'))
-    from src.proposed import cluster_senses
-    lab0 = {w: cluster_senses(unit(V[r]), float(t), int(m)) for w, r in rows.items()}
-    s1, _ = most_common_setting(a.c1)
-    p, rel, delta = json.loads(s1.replace('(', '[').replace(')', ']'))
-    lab1 = {w: trees[w].dominant_outlier(p, rel, delta) for w in words}
-    one = {w: np.zeros(len(r), dtype=int) for w, r in rows.items()}
+    def labels_for(run_dir):
+        st, _ = most_common_setting(run_dir)
+        vals = json.loads(st.replace('(', '[').replace(')', ']'))
+        if len(vals) == 2:                     # (distance threshold, min cluster size)
+            from src.proposed import cluster_senses
+            return st, {w: cluster_senses(unit(V[r]), float(vals[0]), int(vals[1])) for w, r in rows.items()}
+        return st, {w: trees[w].dominant_outlier(*vals) for w in words}   # C1 (pct, rel_m, delta)
 
+    s0, lab0 = labels_for(a.m2_0)
+    s1, lab1 = labels_for(a.final)
+    one = {w: np.zeros(len(r), dtype=int) for w, r in rows.items()}
     res = {}
-    for name, lab in (('one_cluster', one), ('m2_0', lab0), ('m2_c1', lab1)):
+    for name, lab in (('one_cluster', one), ('m2_0', lab0), ('candidate', lab1)):
         mean, per = bcubed(words, lab, items)
         res[name] = {'1a_bcubed_f1': mean, 'per_word': per,
                      'mean_clusters': float(np.mean([l.max() + 1 for l in lab.values()]))}
         print(f"{name:12s} 1a {mean:.3f}  mean clusters {res[name]['mean_clusters']:.2f}")
-    d = np.array([res['m2_c1']['per_word'][w] - res['m2_0']['per_word'][w] for w in words])
-    res['c1_vs_m2_0'] = {'mean_diff': float(d.mean()), 'wins': int((d > 0.001).sum()),
-                         'losses': int((d < -0.001).sum())}
-    res['settings'] = {'m2_0': s0, 'm2_c1': s1}
+    d = np.array([res['candidate']['per_word'][w] - res['m2_0']['per_word'][w] for w in words])
+    res['candidate_vs_m2_0'] = {'mean_diff': float(d.mean()), 'wins': int((d > 0.001).sum()),
+                                'losses': int((d < -0.001).sum())}
+    res['settings'] = {'m2_0': s0, 'candidate': s1}
     res['stats'] = stats
-    res['verdict_rule4'] = 'pass' if d.mean() >= 0 else 'reject (C1 loses outside)'
-    print(res['c1_vs_m2_0'], res['verdict_rule4'])
+    res['verdict'] = 'holds outside' if d.mean() >= 0 else 'loses outside'
+    print(res['candidate_vs_m2_0'], res['verdict'])
     out = REPO / 'results' / 'summary' / 'm2_outside_check.json'
     out.write_text(json.dumps(res, indent=2, default=float), encoding='utf-8')
 

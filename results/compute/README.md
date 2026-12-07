@@ -8,7 +8,7 @@ Peak GPU memory was logged with `nvidia-smi` every 5 seconds during the Kaggle r
 (`gpu_logs/<run>.csv`, columns: timestamp, MiB used on GPU 0). It was not logged for the
 two Colab runs of Assignment 2 (seeds 42 and 13).
 
-## Ablation runs E5-E7 (Assignment 3, Person 2)
+## Ablation runs E5-E7 (Assignment 3)
 
 The 20 rows `*_proposed_abl_*` were added from each run's `run_info.json` and `selection.json`
 (`timing`) and the `nvidia-smi` logs in `ablations_seed1234/` and `ablations_seed2027/`

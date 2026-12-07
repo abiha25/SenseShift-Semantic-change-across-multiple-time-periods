@@ -1,5 +1,5 @@
 """
-Figures for the paper (Assignment 3, Person 2; report Sections 7 and 8.1).
+Figures for the paper (Assignment 3; report Sections 7 and 8.1).
 
 Reads ONLY results/summary/ (written by python -m src.run_pipeline report), so
 every plotted number is a number in the summary tables:

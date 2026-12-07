@@ -1,0 +1,111 @@
+{
+  "procedure": "A3 pretrained baseline (pooled thresholds, absolute m)",
+  "distance_thresholds": [
+    0.0358,
+    0.0471,
+    0.0569,
+    0.0664,
+    0.0867,
+    0.1105,
+    0.1435,
+    0.192,
+    0.2641,
+    0.3835,
+    0.556
+  ],
+  "min_cluster_sizes": [
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "objective": "1a",
+  "per_test_word": {
+    "dumpa": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.810835120000355
+    },
+    "exportera": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.7970006691617371
+    },
+    "fru": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.8064300436477319
+    },
+    "fröken": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.8149968351276141
+    },
+    "förort": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.8166062277233231
+    },
+    "herre": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.8100467869410646
+    },
+    "kvinna": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.81856264942501
+    },
+    "motiv": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.8000216850016965
+    },
+    "skär": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.8403935065263561
+    },
+    "suga": {
+      "setting": [
+        0.3835,
+        5
+      ],
+      "mean_f1_on_selection_words": 0.8388772330266351
+    }
+  },
+  "encoder": "pierluigic/xl-lexeme (frozen, raw spelling, original case)",
+  "pooling": "target_mean, last layer, <t></t> markers excluded",
+  "subtask2": "cosine(usage, definition) -> within-word rank -> threshold on 9 words",
+  "subtask2_rank_threshold": {
+    "dumpa": 0.8,
+    "exportera": 0.8,
+    "fru": 0.8,
+    "fröken": 0.8,
+    "förort": 0.8,
+    "herre": 0.8,
+    "kvinna": 0.8,
+    "motiv": 0.8,
+    "skär": 0.8,
+    "suga": 0.8
+  }
+}

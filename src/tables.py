@@ -1,5 +1,5 @@
 """
-Subgroup and efficiency tables for the paper (Assignment 3, Person 3).
+Subgroup and efficiency tables for the paper (Assignment 3).
 
 Reads only files that already exist: results/summary/ (summary.csv,
 subgroups_seed_mean.csv), results/compute/compute.csv, the run folders
@@ -255,7 +255,7 @@ def _save_tex(directory, name, text, encoding=None):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Subgroup and efficiency tables (Person 3).')
+    ap = argparse.ArgumentParser(description='Subgroup and efficiency tables.')
     ap.add_argument('--results', default='results')
     ap.add_argument('--data', default='data')
     ap.add_argument('--no-errors', action='store_true', help='skip the error-rate subgroup table')

@@ -5,12 +5,14 @@ Everything runs from the saved vectors (vectors/xllex_raw.npz, src/m2_encode.py)
 so a run takes seconds and is deterministic (no seeds, nothing trained).
 The split, the official scorer and the evaluation script are the A3 ones.
 
-Systems (EXPERIMENTS.md fixes the grids BEFORE any run):
+Systems:
   m2_0     Model 2.0 = the floor. Exactly the A3 pretrained-baseline procedure
            (src/baselines.run_pretrained) with XL-LEXEME vectors instead of
            frozen XLM-R: one pooled distance grid (percentiles of all words'
            distances), absolute min cluster size m in {5,10,15,20,30},
            setting chosen per fold on the 9 non-test words ('combined').
+  m2_final Model 2 final for Subtask 1: same grid as m2_0, setting chosen per
+           fold on the 9 non-test words by mean 1a BCubed F1.
   m2_c1    C1 dominant + outlier clusters: cut set per word from that word's
            own distances, m relative to the word's size, a small cluster
            survives only if it is clearly tighter than its distance to the
@@ -23,7 +25,7 @@ Systems (EXPERIMENTS.md fixes the grids BEFORE any run):
 
 Subtask 2 and graded change are the same in every system (cosine to the
 definition -> within-word rank -> threshold tuned on the 9 non-test words;
-APD), so the clustering is the only difference. Subtask 2 is Person B's step.
+APD), so the clustering is the only difference. Subtask 2 methods are in a separate step.
 
     python -m src.model2 --systems m2_0 m2_c1 m2_c2 m2_c1c2
 """
@@ -56,7 +58,7 @@ from src.proposed import score_change  # noqa: E402
 from src.splits import load_splits  # noqa: E402
 
 # ---------------------------------------------------------------------------
-# Grids: fixed in EXPERIMENTS.md (rule 5) before the first Model 2 run
+# Grids (listed in EXPERIMENTS.md)
 # ---------------------------------------------------------------------------
 C1_PCT = (10, 20, 30, 50)          # cut = p-th percentile of the word's OWN pairwise distances
 C1_REL_M = (0.03, 0.05, 0.08)      # m_small = max(3, ceil(r * n_usages))
@@ -242,14 +244,15 @@ def choose_on_nine(df, grid_labels, folds, scorer, objective):
     return select_clustering(grid_labels, gs, scorer, single, folds, objective)
 
 
-def run_m2_0(cfg, df, V, folds, scorer):
+def run_m2_0(cfg, df, V, folds, scorer, objective=None):
     cl = cfg['clustering']
+    objective = objective or cl['selection_objective']
     thresholds = pb.quantile_thresholds(df, V, tuple(cl['threshold_percentiles']))
     grid = pb.cluster_all_words(df, V, thresholds, cl['min_cluster_sizes'])
-    labels, chosen = choose_on_nine(df, grid, folds, scorer, cl['selection_objective'])
+    labels, chosen = choose_on_nine(df, grid, folds, scorer, objective)
     return labels, {'procedure': 'A3 pretrained baseline (pooled thresholds, absolute m)',
                     'distance_thresholds': thresholds, 'min_cluster_sizes': cl['min_cluster_sizes'],
-                    'objective': cl['selection_objective'], 'per_test_word': chosen}
+                    'objective': objective, 'per_test_word': chosen}
 
 
 def run_c1(cfg, df, V, folds, scorer, trees, objective=None):
@@ -292,6 +295,7 @@ DESCRIPTIONS = {
     'm2_c1': 'Model 2 C1: frozen XL-LEXEME + dominant/outlier per-word clustering',
     'm2_c2': 'Model 2 C2: frozen XL-LEXEME + per-word APD-agreement clustering',
     'm2_c1c2': 'Model 2 C1+C2: dominant/outlier grid chosen per word by APD agreement',
+    'm2_final': 'Model 2 final (Subtask 1): frozen XL-LEXEME + agglomerative, setting chosen on the 9 non-test words by 1a F1',
     'm2_c1_1a': 'Model 2 C4: C1 with the setting chosen on 1a only (9 non-test words)',
     'm2_relm': 'Model 2 C5: per-word cut + relative m (A3 rule otherwise)',
 }
@@ -335,6 +339,8 @@ def main(argv=None):
             labels, sel = run_m2_0(cfg, df, V, folds, scorer)
         elif name == 'm2_c1':
             labels, sel = run_c1(cfg, df, V, folds, scorer, trees)
+        elif name == 'm2_final':
+            labels, sel = run_m2_0(cfg, df, V, folds, scorer, objective='1a')
         elif name == 'm2_c1_1a':
             labels, sel = run_c1(cfg, df, V, folds, scorer, trees, objective='1a')
         elif name == 'm2_relm':

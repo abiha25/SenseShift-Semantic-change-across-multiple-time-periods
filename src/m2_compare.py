@@ -1,10 +1,10 @@
 """
-Model 2 keep/reject check (EXPERIMENTS.md, rule 3).
+Model 2 keep/reject check between two runs.
 
     python -m src.m2_compare <previous_run_dir> <candidate_run_dir> --target 1a|1b|2
 
 Prints per-word wins, pooled and within-era rho, the shuffle control, and the
-verdict of rule 3 for the candidate against the previous step:
+keep/reject verdict for the candidate against the previous step:
   * 1a / 2 : candidate mean higher AND it wins on >= 60% of the words where the
              two runs differ (|diff| >= 0.001; at least 3 such words; with no
              ties this is the plan's "6 of 10 words")
@@ -100,7 +100,7 @@ def main(argv=None):
         print(f'\nper-word {m}: wins {w}, losses {l}, ties {t}')
         print('  ' + '  '.join(f'{k} {v:+.3f}' for k, v in d.items()))
     v = verdict(prev, cand, a.target)
-    print(f'\nRule 3, target {a.target}:')
+    print(f'\nKeep check, target {a.target}:')
     for k, ok in v['checks'].items():
         print(f"  [{'x' if ok else ' '}] {k}")
     print(f"VERDICT: {'KEEP' if v['keep'] else 'REJECT'}")

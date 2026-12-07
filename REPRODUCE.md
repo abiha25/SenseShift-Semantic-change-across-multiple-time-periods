@@ -131,7 +131,7 @@ records the commit.
 
 Times are from `results/compute/compute.csv` (37.9 ± 2.7 GPU minutes per run of the proposed
 system). The notebooks that produced the runs are in `notebooks/`: `proposed_model.ipynb` and
-`baselines.ipynb` (Colab, Assignment 2), `a3_person1_main_runs_kaggle.ipynb`,
+`baselines.ipynb` (Colab, Assignment 2), `a3_main_runs_kaggle.ipynb`,
 `Ablations_seed1234_kaggle.ipynb` and `Ablations_seed2027_kaggle.ipynb` (Kaggle, Assignment 3).
 Kaggle runs pass `--set output.results_dir=... --set output.checkpoints_dir=...`; the exact
 command of every run is in its `run_info.json`. Copy new run folders into

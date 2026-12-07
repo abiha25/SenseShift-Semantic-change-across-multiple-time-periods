@@ -7,9 +7,9 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 
 ## Changes to the protocol
 
-### D1. Compute platform: Kaggle instead of Google Colab (Person 1, 24 Nov 2026)
+### D1. Compute platform: Kaggle instead of Google Colab (24 Nov 2026)
 - **What:** seeds 87, 1234 and 2027 of the main system and the frozen last-layer run (E2) ran on
-  Kaggle (`notebooks/a3_person1_main_runs_kaggle.ipynb`). Seeds 42 and 13 (Assignment 2) ran on Colab.
+  Kaggle (`notebooks/a3_main_runs_kaggle.ipynb`). Seeds 42 and 13 (Assignment 2) ran on Colab.
 - **Why:** no Colab GPU could be assigned on 24 Nov 2026.
 - **Effect:** same GPU type (Tesla T4) and the same code. Library versions differ: Colab used
   PyTorch 2.14.1 and Transformers 5.22.1, Kaggle PyTorch 2.11.0 and Transformers 5.20.2. Both are
@@ -17,7 +17,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   cannot be separated from seed variation with five seeds. The Stage A training data was identical
   on both platforms (672,420 lines, 35,692 removed, 2,193 training words; see `training_history.json`).
 
-### D2. Synthetic set stored as `sentences.bin` on Kaggle (Person 1, 24 Nov 2026)
+### D2. Synthetic set stored as `sentences.bin` on Kaggle (24 Nov 2026)
 - **What:** `sentences.zip` was uploaded to a private Kaggle dataset under the name `sentences.bin`
   and unpacked by the notebook.
 - **Why:** Kaggle unpacks uploaded zip files and rejects four file names that contain an apostrophe
@@ -26,7 +26,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   the word from the `lemma` field, not from the file name. `metadata.zip` is not read by any code
   and is not needed.
 
-### D3. Runs started from a git clone (Person 1, 24 Nov 2026)
+### D3. Runs started from a git clone (24 Nov 2026)
 - **What:** the Assignment 3 runs were started from a fresh clone of the repository at commit
   `6278e43`, with no local changes (`uncommitted_changes: false` in `run_info.json`).
 - **Why:** the Assignment 2 runs copied the code from a Drive zip, so their `run_info.json` has
@@ -34,7 +34,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 - **Effect:** the commit is known for every Assignment 3 run. Seeds 42 and 13 keep `git: null`;
   their code is the Assignment 2 code that `run_pipeline verify` still reproduces exactly.
 
-### D4. Name of the frozen last-layer run (E2) (Person 1, 24 Nov 2026)
+### D4. Name of the frozen last-layer run (E2) (24 Nov 2026)
 - **What:** E2 runs as `proposed_frozen_last` (`--name frozen_last --set training.enabled=false
   --set model.layer=-1`).
 - **Why:** every frozen run is otherwise named `proposed_frozen`, and the summary keeps only the
@@ -42,7 +42,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 - **Effect:** both frozen runs appear in `results/summary/` (layer 8: `proposed_frozen`; last
   layer: `proposed_frozen_last`).
 
-### D5. Seed 87: Stage A collapsed; kept in the results (Person 1, 24 Nov 2026)
+### D5. Seed 87: Stage A collapsed; kept in the results (24 Nov 2026)
 - **What happened:** in the run of seed 87, Stage A lowered the pair AUC on the held-out synthetic
   words from 0.608 to 0.511 (chance level). The other four seeds raised it to 0.735-0.759. Its final
   Stage A loss was 0.073 (others 0.059-0.061), its Stage B losses stayed near 0.064 in every fold
@@ -53,13 +53,13 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   mean. The collapse is reported as a finding about training stability.
 - **Not done:** a rerun of the seed-87 Stage A (to tell a reproducible instability from a
   non-deterministic GPU effect) and a Stage A run with a sixth seed were prepared
-  (`notebooks/a3_person1_seed87_diagnosis_kaggle.ipynb`) but could not run before the deadline,
+  (`notebooks/a3_seed87_diagnosis_kaggle.ipynb`) but could not run before the deadline,
   because no Kaggle GPU became free. The cause of the collapse is therefore open.
 - **Effect:** the standard deviations over seeds include this run. Under Assignment 2 the
   collapse was not caught because Stage A keeps its final weights by design (it only monitors
   the held-out AUC), while Stage B keeps its best epoch.
 
-### D6. Stage A guard for the final configuration (Person 1, 24 Nov 2026)
+### D6. Stage A guard for the final configuration (24 Nov 2026)
 - **What:** new key `training.stage_a_guard` (default `false`). With `true`, Stage A keeps its
   pre-training weights if training does not raise the pair AUC on the held-out synthetic words.
   It is switched on only in `configs/final.yaml`.
@@ -68,7 +68,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 - **Effect:** no reported result uses the guard (all runs have `stage_a_guard: false`). The default
   keeps the Stage A checkpoint key unchanged (pinned in `tests/test_final_config.py`).
 
-### D7. Final configuration (E8) includes seed 87 (Person 1, 24 Nov 2026)
+### D7. Final configuration (E8) includes seed 87 (24 Nov 2026)
 - **What:** `configs/final.yaml` fixes the Stage B epochs, t, m and tau to their medians over all
   50 folds of the five seeds (`python -m src.final_config`): 1 epoch, t = 0.2117, m = 30,
   tau = 0.7855. Per-fold values: `results/summary/final_config.json`.
@@ -76,7 +76,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   based on results.
 - **Effect:** without seed 87 the medians are the same except tau (0.7814 instead of 0.7855).
 
-### D8. GPU memory logged only on Kaggle (Person 1, 24 Nov 2026)
+### D8. GPU memory logged only on Kaggle (24 Nov 2026)
 - **What:** peak GPU memory comes from `nvidia-smi`, logged every 5 s during the Kaggle runs
   (`results/compute/`). It was not logged for the Assignment 2 Colab runs.
 - **Effect:** the compute table reports peak memory for E2 and seeds 87, 1234 and 2027 only
@@ -92,16 +92,16 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 - **JSD + APD combination** (`src/combine_change.py`) for E3: mean of the two percentile ranks per
   period pair, ranks taken over all 65 consecutive pairs (not only the 60 the scorer keeps).
 - **Final configuration** script (`src/final_config.py`) and compute record (`results/compute/`).
-- **Comparisons and subgroups over seeds** (`src/seed_stats.py`, Person 2): `results/summary/seed_comparisons.csv` (see D11) and `subgroups_seed_mean.csv` (mean, min and max over seeds of each run's `subgroups.csv`). **Figures** (`src/make_figures.py`, reads only `results/summary/`) in `results/figures/`.
-- **Reproducibility package** (Person 4, 3 Dec 2026): `REPRODUCE.md` (run order, expected outputs,
+- **Comparisons and subgroups over seeds** (`src/seed_stats.py`): `results/summary/seed_comparisons.csv` (see D11) and `subgroups_seed_mean.csv` (mean, min and max over seeds of each run's `subgroups.csv`). **Figures** (`src/make_figures.py`, reads only `results/summary/`) in `results/figures/`.
+- **Reproducibility package** (3 Dec 2026): `REPRODUCE.md` (run order, expected outputs,
   data and split, where checkpoints and vectors are) and `requirements-lock.txt` (the package
   versions recorded in `run_info.json`). Documentation only; no code or result changes.
 
 ## Further entries
 
-<!-- Person 2, 3, 4: add your deviations below in the same format (D9, D10, ...). -->
+<!-- Add new deviations below in the same format (D9, D10, ...). -->
 
-### D9. Training ablations (E5-E7) on seeds 1234 and 2027 instead of 42 and 13 (Person 2, 28 Nov 2026)
+### D9. Training ablations (E5-E7) on seeds 1234 and 2027 instead of 42 and 13 (28 Nov 2026)
 - **What:** the ten training ablations run with seeds 1234 and 2027
   (`notebooks/Ablations_seed1234_kaggle.ipynb`, `notebooks/Ablations_seed2027_kaggle.ipynb`).
   The work plan named seeds 42 and 13.
@@ -124,7 +124,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   does not remove. It is about a tenth of the spread of this AUC over seeds (0.735-0.759);
   ablation differences of this size are not attributed to the ablated setting.
 
-### D10. Two seeds for the training ablations, five for the others (Person 2, 28 Nov 2026)
+### D10. Two seeds for the training ablations, five for the others (28 Nov 2026)
 - **What:** E5-E7 use two seeds; E3 and E4 (no training: they reuse saved predictions or
   vectors) use all five seeds. The Assignment 2 protocol planned five seeds for every ablation.
 - **Why:** five seeds for E5-E7 would be 50 runs of about 40 minutes; the time before the
@@ -132,7 +132,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 - **Effect:** the training ablations are compared on two seeds only; Section 8.1 treats
   them as indicative, and a difference counts only under the decision rule.
 
-### D11. Decision rule over several seeds (Person 2, 28 Nov 2026)
+### D11. Decision rule over several seeds (28 Nov 2026)
 - **What:** `src/seed_stats.py` applies the rule of Assignment 2 Section 10.2 ("applied to the
   scores averaged over seeds"). For 1a and Subtask 2 the per-word scores are averaged over the
   paired seeds and the exact sign-flip test is run on the 10 per-word differences. For 1b and
@@ -144,7 +144,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
 - **Effect:** `results/summary/seed_comparisons.csv`; the single-seed tests in
   `comparisons.csv` are unchanged.
 
-### D12. E4 re-clustering run on a laptop CPU from the saved vectors (Person 2, 29 Nov 2026)
+### D12. E4 re-clustering run on a laptop CPU from the saved vectors (29 Nov 2026)
 - **What:** the E4 runs (`*_proposed_ft_syn_sv_kmeans_absolute_seed*` for all five seeds; the
   `nine_words`, `fixed` and `validation_bcubed` rules for seeds 13, 87, 1234 and 2027) ran with
   `python -m src.proposed recluster` on a Windows laptop (CPU; scipy 1.16.3, scikit-learn 1.6.1,
@@ -161,7 +161,7 @@ Everyone adds their own entries; the paper summarises this file in Section 6.6.
   Section 8.1 reports no APD result for E4. The vectors are not stored in the repository
   (`.gitignore`); they stay on Kaggle and the Assignment 2 Drive.
 
-### D13. Error categories: one usage rule amended before inspecting examples (Person 3, 30 Nov 2026)
+### D13. Error categories: one usage rule amended before inspecting examples (30 Nov 2026)
 - **What:** the error categories of Section 8.2 were written down in `ERROR_CATEGORIES.md`
   before any example was read, as the work plan requires. The usage-level rule of
   `over_split_dominant` was then changed once: the first version tagged "misplaced usages of the
