@@ -65,6 +65,20 @@ This writes `EN_subtask1.jsonl`, `EN_subtask2.jsonl` and `EN_submission.zip` for
 On the dev data, the predictor reproduces 0.815 / 0.556 / 0.545 with no gold labels, and the
 official format check passes.
 
+## Subtask 2 with an open-weight LLM on a GPU (no API key)
+
+`src/m2_llm_local.py` runs Qwen2.5-Instruct locally: one forward pass per usage, score =
+log P(YES) - log P(NO), cached in `results/llm_cache/`. Open-weight systems are the ones that
+compete for the task prize. GPU with 16 GB or more: `Qwen/Qwen2.5-7B-Instruct` (default);
+8-12 GB: `--model Qwen/Qwen2.5-3B-Instruct`.
+
+```
+python -m src.m2_llm_local                       # writes results/llm_cache/Qwen__Qwen2.5-7B-Instruct.jsonl
+python -m src.m2_subtask2 --systems s4_local s4_local_zs
+```
+
+`s4_local` tunes the score threshold on the 9 non-test words; `s4_local_zs` uses score > 0.
+
 ## Optional checks
 
 - **Synthetic English outside check** (1a on 100 held-out synthetic words; needs the
