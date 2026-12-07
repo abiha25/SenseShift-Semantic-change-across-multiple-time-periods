@@ -87,6 +87,8 @@ def main(argv=None):
     ap.add_argument('--cpu', action='store_true', help='allow running without a GPU (slow; tests only)')
     a = ap.parse_args(argv)
 
+    import os
+    os.environ.setdefault('USE_HUB_KERNELS', 'NO')  # hub kernels need triton (not on Windows)
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     if not torch.cuda.is_available() and not a.cpu:
