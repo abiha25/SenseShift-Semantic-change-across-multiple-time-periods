@@ -97,12 +97,26 @@ def main(argv=None):
     s0, lab0 = labels_for(a.m2_0)
     s1, lab1 = labels_for(a.final)
     one = {w: np.zeros(len(r), dtype=int) for w, r in rows.items()}
+    # the submitted rule (src/m2_predict.py): percentile of THIS language's pooled distances
+    import pandas as pd
+    import yaml
+    from src.m2_predict import cluster
+    cfg = yaml.safe_load((REPO / 'configs' / 'm2_final.yaml').read_text(encoding='utf-8'))['subtask1']
+    df = pd.DataFrame({'word': [it['word'] for it in items]})
+    lab_all, t_frozen = cluster(df, V, cfg['threshold_percentile'], cfg['min_cluster_size'])
+    lab_frozen = {w: lab_all[r] for w, r in rows.items()}
+    print(f"frozen predictor cut on these words: {t_frozen:.4f} (Swedish: 0.3835)")
     res = {}
-    for name, lab in (('one_cluster', one), ('m2_0', lab0), ('candidate', lab1)):
+    for name, lab in (('one_cluster', one), ('m2_0', lab0), ('candidate', lab1), ('frozen_predictor', lab_frozen)):
         mean, per = bcubed(words, lab, items)
         res[name] = {'1a_bcubed_f1': mean, 'per_word': per,
                      'mean_clusters': float(np.mean([l.max() + 1 for l in lab.values()]))}
         print(f"{name:12s} 1a {mean:.3f}  mean clusters {res[name]['mean_clusters']:.2f}")
+    res['frozen_predictor']['cut'] = t_frozen
+    d1 = np.array([res['frozen_predictor']['per_word'][w] - res['one_cluster']['per_word'][w] for w in words])
+    res['frozen_vs_one_cluster'] = {'mean_diff': float(d1.mean()), 'wins': int((d1 > 0.001).sum()),
+                                    'losses': int((d1 < -0.001).sum())}
+    print('frozen predictor vs one cluster:', res['frozen_vs_one_cluster'])
     d = np.array([res['candidate']['per_word'][w] - res['m2_0']['per_word'][w] for w in words])
     res['candidate_vs_m2_0'] = {'mean_diff': float(d.mean()), 'wins': int((d > 0.001).sum()),
                                 'losses': int((d < -0.001).sum())}
