@@ -105,7 +105,8 @@ gives 0.497 / 0.534 / 0.526, still below 0.545. Subtask 2 stays s0 (cosine rank)
 Per-word AUC of the usage-definition cosine (XL-LEXEME): exportera 0.99, motiv 0.97, suga 0.97,
 fröken 0.81, herre 0.79, dumpa 0.60, förort 0.52, skär 0.50, fru 0.48, kvinna 0.32. Gold positive
 rates range from 0.057 (fröken) to 0.946 (exportera). No threshold on this score can fix the
-words whose AUC is at or below 0.5: their senses differ in pragmatics, so Subtask 2 goes to the LLM.
+words whose AUC is at or below 0.5: their senses differ in pragmatics. The LLM run above was the attempt to fix
+this; it did not beat the cosine rank overall.
 
 ## Frozen predictor and checks (src/m2_predict.py, configs/m2_final.yaml)
 
