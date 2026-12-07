@@ -19,7 +19,7 @@ Outputs (CSV) in <out>/<system>_*.csv :
     s2_by_period        gold vs predicted positive rate and recall per period
     s2_examples         a fixed-seed sample of false positives and false negatives
 
-Assignment 3 (Person 3): tag the errors of EVERY run automatically, with the
+Assignment 3: tag the errors of EVERY run automatically, with the
 categories fixed in ERROR_CATEGORIES.md, count them per system and seed, and
 export an example table:
 

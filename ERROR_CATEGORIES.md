@@ -1,4 +1,4 @@
-# Error categories (Assignment 3, Person 3)
+# Error categories (Assignment 3)
 
 Written and frozen on 30 Nov 2026, **before** any example was inspected, as the
 assignment brief requires. Every rule and threshold below is applied

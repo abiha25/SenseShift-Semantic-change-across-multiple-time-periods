@@ -1,5 +1,5 @@
 """
-Comparisons over several seeds (Assignment 3, Person 2; report Section 7 and 8.1).
+Comparisons over several seeds (Assignment 3; report Section 7 and 8.1).
 
 The decision rule of the Assignment 2 protocol (Section 10.2) says: with
 several seeds, a system is called better only if the 95% interval of the
