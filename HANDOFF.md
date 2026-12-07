@@ -47,7 +47,7 @@ with Model 2.0 under rule 3. All were rejected, by wide margins:
   across words, which destroys the pooled 1b ranking.
 
 Lesson: the A3 pooled-threshold grid with absolute m chosen on 9 words already gives
-XL-LEXEME a good cut (m = 5 chosen in most folds, so "m = 30" was a Model 1 problem, not a
+XL-LEXEME a good cut (m = 5 chosen in all 10 folds, so "m = 30" was a Model 1 problem, not a
 problem here). Per-word cuts from a word's own distances hurt because the pooled 1b ranking
 needs one shared distance scale. **Decision D3: Model 2.0 clustering** (rule 6).
 
