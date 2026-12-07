@@ -1,0 +1,283 @@
+{
+  "procedure": "C1 dominant + outlier, setting chosen on the 9 non-test words",
+  "grid (pct, rel_m, delta)": [
+    [
+      10,
+      0.03,
+      0.1
+    ],
+    [
+      10,
+      0.03,
+      0.2
+    ],
+    [
+      10,
+      0.03,
+      0.3
+    ],
+    [
+      10,
+      0.05,
+      0.1
+    ],
+    [
+      10,
+      0.05,
+      0.2
+    ],
+    [
+      10,
+      0.05,
+      0.3
+    ],
+    [
+      10,
+      0.08,
+      0.1
+    ],
+    [
+      10,
+      0.08,
+      0.2
+    ],
+    [
+      10,
+      0.08,
+      0.3
+    ],
+    [
+      20,
+      0.03,
+      0.1
+    ],
+    [
+      20,
+      0.03,
+      0.2
+    ],
+    [
+      20,
+      0.03,
+      0.3
+    ],
+    [
+      20,
+      0.05,
+      0.1
+    ],
+    [
+      20,
+      0.05,
+      0.2
+    ],
+    [
+      20,
+      0.05,
+      0.3
+    ],
+    [
+      20,
+      0.08,
+      0.1
+    ],
+    [
+      20,
+      0.08,
+      0.2
+    ],
+    [
+      20,
+      0.08,
+      0.3
+    ],
+    [
+      30,
+      0.03,
+      0.1
+    ],
+    [
+      30,
+      0.03,
+      0.2
+    ],
+    [
+      30,
+      0.03,
+      0.3
+    ],
+    [
+      30,
+      0.05,
+      0.1
+    ],
+    [
+      30,
+      0.05,
+      0.2
+    ],
+    [
+      30,
+      0.05,
+      0.3
+    ],
+    [
+      30,
+      0.08,
+      0.1
+    ],
+    [
+      30,
+      0.08,
+      0.2
+    ],
+    [
+      30,
+      0.08,
+      0.3
+    ],
+    [
+      50,
+      0.03,
+      0.1
+    ],
+    [
+      50,
+      0.03,
+      0.2
+    ],
+    [
+      50,
+      0.03,
+      0.3
+    ],
+    [
+      50,
+      0.05,
+      0.1
+    ],
+    [
+      50,
+      0.05,
+      0.2
+    ],
+    [
+      50,
+      0.05,
+      0.3
+    ],
+    [
+      50,
+      0.08,
+      0.1
+    ],
+    [
+      50,
+      0.08,
+      0.2
+    ],
+    [
+      50,
+      0.08,
+      0.3
+    ]
+  ],
+  "objective": "combined",
+  "per_test_word": {
+    "dumpa": {
+      "setting": [
+        50,
+        0.05,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.7161030609716711
+    },
+    "exportera": {
+      "setting": [
+        50,
+        0.05,
+        0.1
+      ],
+      "mean_f1_on_selection_words": 0.6978761978875675
+    },
+    "fru": {
+      "setting": [
+        50,
+        0.05,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.7239751197967691
+    },
+    "fröken": {
+      "setting": [
+        50,
+        0.05,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.7130553745204036
+    },
+    "förort": {
+      "setting": [
+        20,
+        0.08,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.7308375919544878
+    },
+    "herre": {
+      "setting": [
+        50,
+        0.05,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.729604431840012
+    },
+    "kvinna": {
+      "setting": [
+        50,
+        0.05,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.7354837805699873
+    },
+    "motiv": {
+      "setting": [
+        50,
+        0.05,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.7148868591487361
+    },
+    "skär": {
+      "setting": [
+        50,
+        0.05,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.737419810650691
+    },
+    "suga": {
+      "setting": [
+        50,
+        0.05,
+        0.3
+      ],
+      "mean_f1_on_selection_words": 0.7359035371509698
+    }
+  },
+  "encoder": "pierluigic/xl-lexeme (frozen, raw spelling, original case)",
+  "pooling": "target_mean, last layer, <t></t> markers excluded",
+  "subtask2": "cosine(usage, definition) -> within-word rank -> threshold on 9 words",
+  "subtask2_rank_threshold": {
+    "dumpa": 0.8,
+    "exportera": 0.8,
+    "fru": 0.8,
+    "fröken": 0.8,
+    "förort": 0.8,
+    "herre": 0.8,
+    "kvinna": 0.8,
+    "motiv": 0.8,
+    "skär": 0.8,
+    "suga": 0.8
+  }
+}

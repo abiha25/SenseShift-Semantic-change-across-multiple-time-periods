@@ -1,0 +1,12 @@
+{
+  "previous": "20261207-150156_model2_m2_0_seed42",
+  "candidate": "20261207-150320_model2_m2_c1c2_seed42",
+  "target": "1b",
+  "checks": {
+    "pooled_rho_higher": false,
+    "within_era_rho_higher": false,
+    "1a drop +0.201 <= 0.02": false,
+    "2 drop +0.000 <= 0.02": true
+  },
+  "keep": false
+}

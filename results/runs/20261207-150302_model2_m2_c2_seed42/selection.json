@@ -1,0 +1,100 @@
+{
+  "procedure": "c2: per-word setting chosen by APD agreement (label-free)",
+  "per_test_word": {
+    "dumpa": {
+      "setting": [
+        5,
+        0.05
+      ],
+      "apd_agreement_rho": 0.7999999999999999,
+      "n_clusters": 4
+    },
+    "exportera": {
+      "setting": [
+        30,
+        0.15
+      ],
+      "apd_agreement_rho": 0.7999999999999999,
+      "n_clusters": 2
+    },
+    "fru": {
+      "setting": [
+        5,
+        0.03
+      ],
+      "apd_agreement_rho": 0.6166666666666666,
+      "n_clusters": 3
+    },
+    "fröken": {
+      "setting": [
+        5,
+        0.03
+      ],
+      "apd_agreement_rho": 0.7999999999999999,
+      "n_clusters": 7
+    },
+    "förort": {
+      "setting": [
+        5,
+        0.03
+      ],
+      "apd_agreement_rho": 1.0,
+      "n_clusters": 8
+    },
+    "herre": {
+      "setting": [
+        50,
+        0.03
+      ],
+      "apd_agreement_rho": 0.18333333333333335,
+      "n_clusters": 3
+    },
+    "kvinna": {
+      "setting": [
+        40,
+        0.03
+      ],
+      "apd_agreement_rho": 0.35,
+      "n_clusters": 4
+    },
+    "motiv": {
+      "setting": [
+        30,
+        0.03
+      ],
+      "apd_agreement_rho": 0.9500000000000001,
+      "n_clusters": 5
+    },
+    "skär": {
+      "setting": [
+        30,
+        0.05
+      ],
+      "apd_agreement_rho": 1.0,
+      "n_clusters": 4
+    },
+    "suga": {
+      "setting": [
+        30,
+        0.1
+      ],
+      "apd_agreement_rho": 0.39999999999999997,
+      "n_clusters": 2
+    }
+  },
+  "encoder": "pierluigic/xl-lexeme (frozen, raw spelling, original case)",
+  "pooling": "target_mean, last layer, <t></t> markers excluded",
+  "subtask2": "cosine(usage, definition) -> within-word rank -> threshold on 9 words",
+  "subtask2_rank_threshold": {
+    "dumpa": 0.8,
+    "exportera": 0.8,
+    "fru": 0.8,
+    "fröken": 0.8,
+    "förort": 0.8,
+    "herre": 0.8,
+    "kvinna": 0.8,
+    "motiv": 0.8,
+    "skär": 0.8,
+    "suga": 0.8
+  }
+}
