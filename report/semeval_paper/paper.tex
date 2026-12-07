@@ -1,0 +1,295 @@
+% SenseShift at SemEval-2027 Task 3 -- system description paper (draft).
+% Use with the official ACL Overleaf template (it provides acl.sty):
+% replace the template's main .tex file with this one. References are inline below,
+% so no .bib file is needed.
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{SenseShift at SemEval-2027 Task 3: Frozen Word-in-Context Embeddings\\
+and Pooled Sense Clustering Beat a Fine-Tuned Encoder}
+
+\author{Abiha Khan \and Moteba Rehman \and Nabia Faisal \and Zohaa Mahmood \\
+Team SenseShift \\
+\texttt{\todo{affiliation and e-mail}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe SenseShift, our system for SemEval-2027 Task~3 on semantic change across multiple time
+periods. The system embeds every usage of a target word with the frozen XL-LEXEME encoder, clusters the
+usages of each word with average-linkage clustering on one distance scale pooled over all words, and
+derives change between consecutive periods from the cluster distributions; for target-sense detection it
+ranks the similarity between each usage and the sense definition within the word. On the Swedish
+development data, under nested leave-one-word-out evaluation with the official scorer, it reaches a
+BCubed F1 of 0.815 (Subtask 1a), a Spearman $\rho$ of 0.556 (1b) and a macro F1 of 0.545 (Subtask 2),
+above all our baselines. An earlier system that fine-tuned XLM-R base on sense pairs did not beat a
+one-cluster baseline (0.716 / 0.208 / 0.465); its error analysis showed that the clustering step, not the
+encoder, was the bottleneck. The final system trains no parameters and runs on a CPU. We release code,
+predictions and tests.\footnote{\url{https://github.com/abiha25/SenseShift-Semantic-change-across-multiple-time-periods}}
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+Words gain, lose and shift senses over time: Swedish \emph{fröken} was a title for an unmarried woman
+around 1900 and is now also a word for a schoolteacher. Most shared tasks on lexical semantic change
+measured change between two periods as one score per word \citep{schlechtweg2020}. SemEval-2027
+Task~3 \citep{task2027} asks for more: the senses of a word (Subtask 1a), how their distribution moves
+across many consecutive periods (1b), and whether a usage carries a given dictionary sense (Subtask 2).
+
+Our work went through three stages. An exploratory analysis of the Swedish development data identified
+the properties that make the task hard: dominant senses, rare senses, old spelling and a 90-year gap
+between two eras (Section~\ref{sec:data}). We then built a fine-tuned usage encoder in the style of
+XL-LEXEME \citep{cassotti2023}, trained on synthetic English and Swedish sense pairs. Evaluated with five
+seeds, ablations and an error analysis, it did not beat simple baselines, and the analysis located the
+problem in the clustering. Our final system therefore keeps a strong pretrained encoder frozen and
+concentrates on the clustering.
+
+Our contributions are: (1) a simple, deterministic system that beats all our baselines on all three
+subtasks of the development data; (2) a controlled comparison with a fine-tuned encoder under one
+protocol with paired significance tests; (3) negative results for per-word clustering cuts and for an
+open-weight LLM on Subtask~2, which help where embeddings fail but lose more elsewhere.
+
+% =====================================================================
+\section{Task and Data}
+\label{sec:data}
+In \textbf{Subtask 1a} every usage of a word receives a cluster label, scored with extended BCubed F1
+\citep{amigo2009} averaged over words. In \textbf{Subtask 1b} the official scorer converts the 1a labels
+into a sense distribution per period and ranks the Jensen--Shannon distances between consecutive
+periods against gold (Spearman $\rho$ over all period pairs); 1b is thus fully determined by 1a. In
+\textbf{Subtask 2} each usage is labelled 1 if it carries the given sense definition, scored with macro
+F1 per word.
+
+The Swedish development set has 1,983 usages of 10 words from ten periods: five windows in 1880--1915 and
+five in 2006--2023, giving 60 scored period pairs. Our exploratory analysis found that (i) one sense
+covers 32\% to 95\% of a word's usages, so one cluster per word already scores 0.756 on 1a; (ii) 29
+senses cover less than 10\% of their word; (iii) most gold change lies across the 90-year gap (mean gold
+JSD 0.396 vs.\ 0.215 within an era); (iv) 72\% of historical usages contain pre-1906 spellings and some
+OCR noise; (v) 13\% of usages carry more than one gold sense; and (vi) the Subtask~2 positive rate
+ranges from 5.7\% to 94.6\% across words. The test set has 132 words in six languages and no labels are
+released.
+
+% =====================================================================
+\section{System Overview}
+\label{sec:system}
+\paragraph{Usage vectors.} We use the released XL-LEXEME weights \citep{cassotti2023}, an XLM-R large
+bi-encoder \citep{conneau2020,reimers2019} trained on multilingual Word-in-Context data
+\citep{pilehvar2019,raganato2020,martelli2021}, without further training. The target is wrapped in
+\texttt{<t>}\,\texttt{</t>} and a usage vector is the mean of the last-layer states of the target's
+sub-words. Spelling and case are kept as they are, so no language-specific preprocessing is needed. A
+sense definition $\delta$ of word $w$ is encoded as the pseudo-usage ``$w$: $\delta$''.
+
+\paragraph{Sense clustering (1a).} The usages of a word from all periods are clustered together with
+average-linkage agglomerative clustering on cosine distance, so clusters are comparable across periods.
+The dendrogram is cut at a distance $t$ and clusters with fewer than $m$ usages join the large cluster
+with the nearest centroid. Two choices matter. First, candidate values of $t$ are percentiles of the
+within-word distances \emph{pooled over all words of the language}, so one cut means the same distance
+for every word: a word with close usages stays one cluster, a word with distant usages splits. Second,
+$m$ can be as small as 5, so rare senses can survive. The setting $(t, m)$ is chosen to maximise the mean
+1a score on the training words (Section~\ref{sec:setup}).
+
+\paragraph{Change (1b).} The official scorer computes the Jensen--Shannon distance \citep{lin1991}
+between the cluster distributions of consecutive periods.
+
+\paragraph{Target sense (2).} For each usage we compute the cosine between its vector and the definition
+vector, rank it within the word, and label the top fraction of each word as positive.
+
+\paragraph{Submission.} All settings are fixed before the test phase (80th percentile cut, $m=5$, top
+20\% positive for Subtask~2; Section~\ref{sec:results}), and a label-free predictor writes the official
+files for any language.
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+\paragraph{Protocol.} With only ten labelled words, we use nested leave-one-word-out: each word is the
+test word once, and every setting for it is chosen on the other nine words. The ten test-word predictions
+are scored together by the official scorer \citep{scorer2026}. The final system is deterministic, so one
+run suffices; the fine-tuned system is reported over five seeds.
+
+\paragraph{Statistics.} Scores get 95\% bootstrap intervals over words. Systems are compared with an
+exact paired permutation test over the ten words (sign flips for 1a and Subtask~2, per-word swaps of
+predictions for 1b). A difference counts as significant only if the interval of the paired difference
+excludes zero and $p<0.05$. For 1b we add a shuffle control that permutes each word's labels across
+periods, keeping cluster sizes, to test whether the score reflects \emph{when} senses change.
+
+\paragraph{Testing.} 77 unit tests cover data loading, the split (no test word ever enters selection),
+the scorer wrapper, the statistics and the Model~2 rules. The frozen predictor reproduces the
+development scores exactly without labels, and its output passes the official format validator.
+
+\paragraph{Baselines.} One cluster per word with all-0 Subtask~2 labels; random clusters; a classical
+feature-based system; the frozen XLM-R base encoder with the same clustering; and our fine-tuned encoder
+(Appendix~\ref{app:model1}).
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+Table~\ref{tab:main} gives the development results. The final system is the best system on all three
+subtasks. In every fold the same setting was chosen (80th percentile cut, $m=5$, top 20\%), which we
+therefore fix for the test phase.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+System & 1a & 1b & 2 \\
+\midrule
+One cluster / all 0 & 0.756 & 0.000 & 0.361 \\
+Random (5 seeds) & 0.314 & 0.104 & 0.441 \\
+Classical & 0.697 & 0.001 & 0.430 \\
+Frozen XLM-R base & 0.735 & 0.496 & 0.442 \\
+Fine-tuned XLM-R (5 seeds) & 0.716 & 0.208 & 0.465 \\
+\textbf{SenseShift (final)} & \textbf{0.815} & \textbf{0.556} & \textbf{0.545} \\
+\midrule
+Official test & \todo{--} & \todo{--} & \todo{--} \\
+\bottomrule
+\end{tabular}
+\caption{Swedish development results (nested leave-one-word-out, official scorer). Test scores will be
+added after the evaluation phase.}
+\label{tab:main}
+\end{table}
+
+\paragraph{Significance.} On 1a, the final system is significantly better than one cluster per word
+($+0.059$, $p=0.031$), the frozen XLM-R baseline ($+0.081$, $p=0.016$) and four of the five fine-tuned
+seeds. On 1b it is above every fine-tuned seed (significantly for two) and above frozen XLM-R by $0.060$,
+which is not significant. On Subtask~2 it is significantly above the all-0 baseline ($+0.183$,
+$p=0.002$); the gains over the other systems (up to $+0.10$) are not significant with ten words.
+
+\paragraph{Change signal.} The shuffle control reaches $\rho=0.455$ against the observed 0.556
+($p=0.035$), so the 1b score reflects the timing of sense change and not only cluster sizes, which was
+not the case for the fine-tuned system (0.180 vs.\ 0.208). Within eras, $\rho=0.622$.
+
+% =====================================================================
+\section{Analysis}
+\paragraph{Why fine-tuning failed.} The fine-tuned encoder (Appendix~\ref{app:model1}) collapsed 5.4 of 10
+words to one cluster on average and merged 27.4 of 29 rare senses; its chosen minimum cluster size was
+30. Average pairwise distance computed from its own vectors ranked change far better than its clusters
+(0.523 vs.\ 0.208). The vectors carried change information that the clustering discarded, and ten
+training words were too few to teach sense similarity. A frozen encoder that already learned sense
+similarity, together with a clustering rule that lets small senses survive, fixed both problems.
+
+\paragraph{Per-word clustering cuts hurt.} We tried five alternatives that set the cut from each word's
+own distances, including a dominant-plus-outlier rule and a per-word choice by agreement with APD. All
+were worse (1a 0.54--0.67, 1b $-0.09$--0.19; Appendix~\ref{app:variants}): they split near-monosemous
+words and make cluster sizes incomparable across words, which breaks the pooled 1b ranking. Choosing the
+setting by 1a rather than by a 1a/1b combination also helped both scores (1a $0.773\to0.815$, 1b
+$0.446\to0.556$), because the combination overfits to the training words' period pairs.
+
+\paragraph{Subtask 2 and LLMs.} The usage--definition cosine separates the classes well for five words
+(AUC 0.79--0.99) but is at or below chance for four words whose senses differ in pragmatics (e.g.\ social
+class or a title versus an occupation). We scored every usage with the open-weight Qwen2.5-7B-Instruct,
+using $\log P(\text{YES})-\log P(\text{NO})$ for ``is the target used in this sense?''. It is better
+where the cosine fails (\emph{kvinna} AUC 0.65 vs.\ 0.32) but much worse on easy words (\emph{suga} 0.48
+vs.\ 0.97), and overall scores 0.453; a rank average with the cosine reaches 0.534. Per-word mixture
+calibration (0.503) and cluster smoothing (0.515) also stayed below the plain rank rule.
+
+\paragraph{Remaining errors.} Four words remain single clusters, which is right for 1a but ties 27 of 60
+period pairs at zero change; the cross-era step is under-predicted (mean JSD 0.145 vs.\ gold 0.396).
+Senses with fewer than five usages cannot form a cluster. The fixed 20\% positive rate fails words whose
+target sense dominates (\emph{exportera}, gold rate 0.95: F1 0.24 despite cosine AUC 0.99).
+
+% =====================================================================
+\section{Conclusion}
+A frozen Word-in-Context encoder with a pooled clustering scale and a small minimum cluster size beats a
+fine-tuned encoder and all our baselines on the Swedish development data, with no training and no GPU.
+The most useful lesson was methodological: a careful error analysis of a failed system pointed directly
+to the component worth changing. Future work: a label-free per-word estimate of the Subtask~2 positive
+rate, and using the LLM only where embeddings are uncertain.
+
+\section*{Limitations}
+All results are on ten labelled Swedish words, so many differences are not significant, and the decision
+to move from the fine-tuned to the frozen system, and to choose settings by 1a, was made after seeing
+development results; the official test set is the only clean check \todo{add test results}. The encoder
+was loaded without the authors' wrapper, so pooling may differ slightly. Part of the 1b score still
+comes from cluster sizes. The LLM was tested with one prompt and one 7B model.
+
+% =====================================================================
+\begin{thebibliography}{99}
+\bibitem[{Amigó et~al.(2009)}]{amigo2009} Enrique Amigó, Julio Gonzalo, Javier Artiles, and Felisa
+Verdejo. 2009. A comparison of extrinsic clustering evaluation metrics based on formal constraints.
+\emph{Information Retrieval}, 12(4):461--486.
+\bibitem[{Cassotti et~al.(2023)}]{cassotti2023} Pierluigi Cassotti, Lucia Siciliani, Marco DeGemmis,
+Giovanni Semeraro, and Pierpaolo Basile. 2023. XL-LEXEME: WiC pretrained model for cross-lingual LEXical
+sEMantic changE. In \emph{Proceedings of ACL 2023 (Short Papers)}, pages 1577--1585.
+\bibitem[{ChangeIsKey(2026)}]{scorer2026} ChangeIsKey. 2026. SemEval-2027 Task 3: official evaluation
+scripts. \url{https://github.com/ChangeIsKey/semeval2027-task3}.
+\bibitem[{Conneau et~al.(2020)}]{conneau2020} Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav
+Chaudhary, Guillaume Wenzek, Francisco Guzmán, Edouard Grave, Myle Ott, Luke Zettlemoyer, and Veselin
+Stoyanov. 2020. Unsupervised cross-lingual representation learning at scale. In \emph{Proceedings of
+ACL 2020}, pages 8440--8451.
+\bibitem[{Lin(1991)}]{lin1991} Jianhua Lin. 1991. Divergence measures based on the Shannon entropy.
+\emph{IEEE Transactions on Information Theory}, 37(1):145--151.
+\bibitem[{Martelli et~al.(2021)}]{martelli2021} Federico Martelli, Najla Kalach, Gabriele Tola, and
+Roberto Navigli. 2021. SemEval-2021 Task 2: Multilingual and cross-lingual word-in-context
+disambiguation (MCL-WiC). In \emph{Proceedings of SemEval-2021}, pages 24--36.
+\bibitem[{Pilehvar and Camacho-Collados(2019)}]{pilehvar2019} Mohammad Taher Pilehvar and Jose
+Camacho-Collados. 2019. WiC: the word-in-context dataset for evaluating context-sensitive meaning
+representations. In \emph{Proceedings of NAACL 2019}, pages 1267--1273.
+\bibitem[{Raganato et~al.(2020)}]{raganato2020} Alessandro Raganato, Tommaso Pasini, Jose
+Camacho-Collados, and Mohammad Taher Pilehvar. 2020. XL-WiC: A multilingual benchmark for evaluating
+semantic contextualization. In \emph{Proceedings of EMNLP 2020}, pages 7193--7206.
+\bibitem[{Reimers and Gurevych(2019)}]{reimers2019} Nils Reimers and Iryna Gurevych. 2019.
+Sentence-BERT: Sentence embeddings using Siamese BERT-networks. In \emph{Proceedings of EMNLP-IJCNLP
+2019}, pages 3982--3992.
+\bibitem[{Schlechtweg et~al.(2020)}]{schlechtweg2020} Dominik Schlechtweg, Barbara McGillivray, Simon
+Hengchen, Haim Dubossarsky, and Nina Tahmasebi. 2020. SemEval-2020 Task 1: Unsupervised lexical
+semantic change detection. In \emph{Proceedings of SemEval-2020}, pages 1--23.
+\bibitem[{Tahmasebi et~al.(2026)}]{task2027} Nina Tahmasebi, Pierluigi Cassotti, Felix Morger, Lucia
+Siciliani, Eduardo Calò, Pablo Mosteiro, Stefano De~Pascale, and Mariia Fedorova. 2026. SemEval-2027
+Task 3: Semantic change across multiple time periods. In \emph{Proceedings of SemEval-2027}.
+\todo{update when published}
+\end{thebibliography}
+
+% =====================================================================
+\appendix
+\section{The Fine-Tuned Encoder}
+\label{app:model1}
+The fine-tuned system marked the target, mean-pooled the target's sub-words in the last layer of XLM-R
+base, and trained the 12 transformer layers (85M parameters; word-piece embeddings frozen) with a
+contrastive loss on usage pairs with soft labels (sense overlap). Stage~A used 50,000 pairs from the
+organisers' synthetic English data; Stage~B used the eight Swedish training words of each fold with
+era-aware pair sampling, stopping on one validation word. Clustering used the same average-linkage
+algorithm, with the cut and minimum size chosen on the validation word; Subtask~2 used one absolute
+cosine threshold. Each seed took about 38 minutes on a T4 GPU. Over five seeds it scored
+$0.716\pm0.022$ / $0.208\pm0.280$ / $0.465\pm0.055$; one seed collapsed during Stage~A ($\rho=-0.238$).
+Ablations found one significant effect: K-means instead of agglomerative clustering lowered 1a by 0.111.
+
+\section{Clustering and Subtask 2 Variants}
+\label{app:variants}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Clustering (same vectors) & 1a & 1b & 1b in-era \\
+\midrule
+Pooled cut, chosen by 1a/1b & 0.773 & 0.446 & 0.509 \\
+Dominant + outliers & 0.670 & 0.192 & 0.120 \\
+Per-word APD agreement & 0.536 & 0.069 & $-$0.056 \\
+Dominant + APD agreement & 0.572 & 0.182 & 0.044 \\
+Per-word cut, relative $m$ & 0.643 & $-$0.088 & $-$0.220 \\
+\textbf{Pooled cut, chosen by 1a} & \textbf{0.815} & \textbf{0.556} & \textbf{0.622} \\
+\midrule
+Subtask 2 (final clusters) & \multicolumn{3}{c}{macro F1} \\
+\midrule
+\textbf{Cosine rank, top 20\%} & \multicolumn{3}{c}{\textbf{0.545}} \\
+Per-word Gaussian mixture & \multicolumn{3}{c}{0.503} \\
+Cluster-smoothed rank & \multicolumn{3}{c}{0.515} \\
+Qwen2.5-7B, tuned / zero-shot & \multicolumn{3}{c}{0.453 / 0.449} \\
+Cosine + LLM rank average & \multicolumn{3}{c}{0.534} \\
+\bottomrule
+\end{tabular}
+\caption{Variants evaluated on the development words.}
+\end{table}
+
+\end{document}
