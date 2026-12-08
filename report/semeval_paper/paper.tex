@@ -1,29 +1,24 @@
-% SenseShift at SemEval-2027 Task 3 -- system description paper (draft).
-% Use with the official ACL Overleaf template (it provides acl.sty):
-% replace the template's main .tex file with this one. References are inline below,
-% so no .bib file is needed.
-\documentclass[11pt]{article}
-\usepackage[final]{acl}
-\usepackage{times}
-\usepackage{latexsym}
+% SenseShift at SemEval-2027 Task 3 -- research paper covering all three assignments.
+% Overleaf: upload paper.tex (as main.tex) and references.bib, then compile (pdfLaTeX + BibTeX).
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{microtype}
-\usepackage{inconsolata}
-\usepackage{booktabs}
-\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx}
 \usepackage{graphicx}
-\usepackage{xcolor}
-
-\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
 
 \title{SenseShift at SemEval-2027 Task 3: Frozen Word-in-Context Embeddings\\
 and Pooled Sense Clustering Beat a Fine-Tuned Encoder}
 
 \author{Abiha Khan \and Moteba Rehman \and Nabia Faisal \and Zohaa Mahmood \\
-Team SenseShift \\
-\texttt{\todo{affiliation and e-mail}}}
+Team SenseShift}
 
+\date{}
 \begin{document}
 \maketitle
 
@@ -46,14 +41,14 @@ predictions and tests.\footnote{\url{https://github.com/abiha25/SenseShift-Seman
 \section{Introduction}
 Words gain, lose and shift senses over time: Swedish \emph{fröken} was a title for an unmarried woman
 around 1900 and is now also a word for a schoolteacher. Most shared tasks on lexical semantic change
-measured change between two periods as one score per word \citep{schlechtweg2020}. SemEval-2027
-Task~3 \citep{task2027} asks for more: the senses of a word (Subtask 1a), how their distribution moves
+measured change between two periods as one score per word \citep{schlechtweg2020semeval}. SemEval-2027
+Task~3 \citep{tahmasebi2026semeval} asks for more: the senses of a word (Subtask 1a), how their distribution moves
 across many consecutive periods (1b), and whether a usage carries a given dictionary sense (Subtask 2).
 
 Our work went through three stages. An exploratory analysis of the Swedish development data identified
 the properties that make the task hard: dominant senses, rare senses, old spelling and a 90-year gap
 between two eras (Section~\ref{sec:data}). We then built a fine-tuned usage encoder in the style of
-XL-LEXEME \citep{cassotti2023}, trained on synthetic English and Swedish sense pairs. Evaluated with five
+XL-LEXEME \citep{cassotti2023xllexeme}, trained on synthetic English and Swedish sense pairs. Evaluated with five
 seeds, ablations and an error analysis, it did not beat simple baselines, and the analysis located the
 problem in the clustering. Our final system therefore keeps a strong pretrained encoder frozen and
 concentrates on the clustering.
@@ -85,9 +80,9 @@ released.
 % =====================================================================
 \section{System Overview}
 \label{sec:system}
-\paragraph{Usage vectors.} We use the released XL-LEXEME weights \citep{cassotti2023}, an XLM-R large
-bi-encoder \citep{conneau2020,reimers2019} trained on multilingual Word-in-Context data
-\citep{pilehvar2019,raganato2020,martelli2021}, without further training. The target is wrapped in
+\paragraph{Usage vectors.} We use the released XL-LEXEME weights \citep{cassotti2023xllexeme}, an XLM-R large
+bi-encoder \citep{conneau2020xlmr,reimers2019sbert} trained on multilingual Word-in-Context data
+\citep{pilehvar2019wic,raganato2020xlwic,martelli2021mclwic}, without further training. The target is wrapped in
 \texttt{<t>}\,\texttt{</t>} and a usage vector is the mean of the last-layer states of the target's
 sub-words. Spelling and case are kept as they are, so no language-specific preprocessing is needed. A
 sense definition $\delta$ of word $w$ is encoded as the pseudo-usage ``$w$: $\delta$''.
@@ -101,7 +96,7 @@ for every word: a word with close usages stays one cluster, a word with distant 
 $m$ can be as small as 5, so rare senses can survive. The setting $(t, m)$ is chosen to maximise the mean
 1a score on the training words (Section~\ref{sec:setup}).
 
-\paragraph{Change (1b).} The official scorer computes the Jensen--Shannon distance \citep{lin1991}
+\paragraph{Change (1b).} The official scorer computes the Jensen--Shannon distance \citep{lin1991divergence}
 between the cluster distributions of consecutive periods.
 
 \paragraph{Target sense (2).} For each usage we compute the cosine between its vector and the definition
@@ -153,14 +148,12 @@ Random (5 seeds) & 0.314 & 0.104 & 0.441 \\
 Classical & 0.697 & 0.001 & 0.430 \\
 Frozen XLM-R base & 0.735 & 0.496 & 0.442 \\
 Fine-tuned XLM-R (5 seeds) & 0.716 & 0.208 & 0.465 \\
-\quad with cosine rank only & 0.815 & 0.556 & 0.545 \\
+SenseShift, cosine rank only for 2 & 0.815 & 0.556 & 0.545 \\
 \textbf{SenseShift (final)} & \textbf{0.815} & \textbf{0.556} & \textbf{0.636} \\
-\midrule
-Official test & \todo{--} & \todo{--} & \todo{--} \\
 \bottomrule
 \end{tabular}
-\caption{Swedish development results (nested leave-one-word-out, official scorer). Test scores will be
-added after the evaluation phase.}
+\caption{Swedish development results (nested leave-one-word-out, official scorer). Official test
+scores are not available yet: the test data are released in January 2027.}
 \label{tab:main}
 \end{table}
 
@@ -222,48 +215,15 @@ rare target senses, and using the LLM only where embeddings are uncertain.
 \section*{Limitations}
 All results are on ten labelled Swedish words, so many differences are not significant, and the decision
 to move from the fine-tuned to the frozen system, and to choose settings by 1a, was made after seeing
-development results; the official test set is the only clean check \todo{add test results}. The encoder
+development results; the official test set is the only clean check. The encoder
 was loaded without the authors' wrapper, so pooling may differ slightly. Part of the 1b score still
 comes from cluster sizes. The Subtask~2 rule was picked among seven label-free rules on the same ten
 words, and its cluster threshold is an absolute cosine value that may not transfer unchanged to other
 languages. The LLM was tested with one prompt and one 7B model.
 
 % =====================================================================
-\begin{thebibliography}{99}
-\bibitem[{Amigó et~al.(2009)}]{amigo2009} Enrique Amigó, Julio Gonzalo, Javier Artiles, and Felisa
-Verdejo. 2009. A comparison of extrinsic clustering evaluation metrics based on formal constraints.
-\emph{Information Retrieval}, 12(4):461--486.
-\bibitem[{Cassotti et~al.(2023)}]{cassotti2023} Pierluigi Cassotti, Lucia Siciliani, Marco DeGemmis,
-Giovanni Semeraro, and Pierpaolo Basile. 2023. XL-LEXEME: WiC pretrained model for cross-lingual LEXical
-sEMantic changE. In \emph{Proceedings of ACL 2023 (Short Papers)}, pages 1577--1585.
-\bibitem[{ChangeIsKey(2026)}]{scorer2026} ChangeIsKey. 2026. SemEval-2027 Task 3: official evaluation
-scripts. \url{https://github.com/ChangeIsKey/semeval2027-task3}.
-\bibitem[{Conneau et~al.(2020)}]{conneau2020} Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav
-Chaudhary, Guillaume Wenzek, Francisco Guzmán, Edouard Grave, Myle Ott, Luke Zettlemoyer, and Veselin
-Stoyanov. 2020. Unsupervised cross-lingual representation learning at scale. In \emph{Proceedings of
-ACL 2020}, pages 8440--8451.
-\bibitem[{Lin(1991)}]{lin1991} Jianhua Lin. 1991. Divergence measures based on the Shannon entropy.
-\emph{IEEE Transactions on Information Theory}, 37(1):145--151.
-\bibitem[{Martelli et~al.(2021)}]{martelli2021} Federico Martelli, Najla Kalach, Gabriele Tola, and
-Roberto Navigli. 2021. SemEval-2021 Task 2: Multilingual and cross-lingual word-in-context
-disambiguation (MCL-WiC). In \emph{Proceedings of SemEval-2021}, pages 24--36.
-\bibitem[{Pilehvar and Camacho-Collados(2019)}]{pilehvar2019} Mohammad Taher Pilehvar and Jose
-Camacho-Collados. 2019. WiC: the word-in-context dataset for evaluating context-sensitive meaning
-representations. In \emph{Proceedings of NAACL 2019}, pages 1267--1273.
-\bibitem[{Raganato et~al.(2020)}]{raganato2020} Alessandro Raganato, Tommaso Pasini, Jose
-Camacho-Collados, and Mohammad Taher Pilehvar. 2020. XL-WiC: A multilingual benchmark for evaluating
-semantic contextualization. In \emph{Proceedings of EMNLP 2020}, pages 7193--7206.
-\bibitem[{Reimers and Gurevych(2019)}]{reimers2019} Nils Reimers and Iryna Gurevych. 2019.
-Sentence-BERT: Sentence embeddings using Siamese BERT-networks. In \emph{Proceedings of EMNLP-IJCNLP
-2019}, pages 3982--3992.
-\bibitem[{Schlechtweg et~al.(2020)}]{schlechtweg2020} Dominik Schlechtweg, Barbara McGillivray, Simon
-Hengchen, Haim Dubossarsky, and Nina Tahmasebi. 2020. SemEval-2020 Task 1: Unsupervised lexical
-semantic change detection. In \emph{Proceedings of SemEval-2020}, pages 1--23.
-\bibitem[{Tahmasebi et~al.(2026)}]{task2027} Nina Tahmasebi, Pierluigi Cassotti, Felix Morger, Lucia
-Siciliani, Eduardo Calò, Pablo Mosteiro, Stefano De~Pascale, and Mariia Fedorova. 2026. SemEval-2027
-Task 3: Semantic change across multiple time periods. In \emph{Proceedings of SemEval-2027}.
-\todo{update when published}
-\end{thebibliography}
+\bibliographystyle{plainnat}
+\bibliography{references}
 
 % =====================================================================
 \appendix
