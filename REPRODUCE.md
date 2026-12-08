@@ -169,10 +169,41 @@ the commands in step 7.
 
 All numbers are rounded to three decimals.
 
-## 10. Submitted version
+## 10. Model 2 (final system)
 
-The version of the repository that goes with the submitted paper is tagged `a3-submission`:
+Model 2 is the frozen XL-LEXEME encoder with pooled sense clustering (details: `MODEL2.md`;
+every run and variant: `EXPERIMENTS.md`). It trains nothing and needs no GPU. Steps 1-2 above
+(data, split, tests) apply unchanged; the tests then include the Model 2 tests
+(`tests/test_model2.py`).
 
 ```bash
-git checkout a3-submission
+python -m src.model2 --systems m2_final     # about 1 minute on a CPU
+python -m src.m2_subtask2 --systems s5_rank_or_cluster
+```
+
+- The XL-LEXEME vectors are committed (`vectors/xllex_raw.npz`), so no model download is
+  needed. To rebuild them: `python -m src.m2_encode` (downloads `pierluigic/xl-lexeme`,
+  about 23 minutes on a laptop CPU).
+- Expected scores (official scorer, nested leave-one-word-out): 1a **0.815**, 1b **0.556**,
+  Subtask 2 **0.636** (run folders `results/runs/*_model2_m2_final_seed42` and
+  `*_model2_m2_final_s5_rank_or_cluster_seed42`).
+- Paired tests of Model 2 against any other run:
+  `python -m src.evaluate compare <Model 2 run>/scores.json <other run>/scores.json --metric 1a`
+  (also `1b`, `2`).
+- Frozen submission configuration: `configs/m2_final.yaml`. Predictor for new data without
+  labels: `python -m src.m2_predict --data <test data dir> --language <LANG> --out submissions/<LANG>`.
+  On the dev data it reproduces 0.815 / 0.556 / 0.636 without gold labels.
+- The optional open-weight LLM run (Qwen2.5-7B-Instruct, not used in the final system) needs a
+  GPU; its scores are cached in `results/llm_cache/`, so its table rows can be checked without one.
+
+## 11. Submitted version
+
+| Tag | What it is |
+|---|---|
+| `a3-final` | The version that goes with the submitted Assignment 3 paper (Model 1 and Model 2) |
+| `a3-submission` | Model 1 only, as handed in on 3 Dec 2026 (kept for reference) |
+| `m2-final` | First complete Model 2 (before the final Subtask 2 rule) |
+
+```bash
+git checkout a3-final
 ```

@@ -36,8 +36,8 @@ whether a usage carries a given sense definition (Subtask 2). Our first system (
 XLM-R base on same-sense and different-sense usage pairs. Under nested leave-one-word-out on the ten
 labelled Swedish development words it reached 0.716 on 1a, 0.208 on 1b and 0.465 on Subtask 2, which
 did not beat one cluster per word on 1a (0.756) or the frozen XLM-R baseline on 1b (0.496). Its error
-analysis located the weakness in the clustering step, not in the encoder. We therefore moved to the
-second model we had planned: the frozen, pretrained XL-LEXEME encoder, one pooled distance scale for
+analysis located the weakness in the clustering step, not in the encoder. We therefore developed our
+fallback into a second system: the frozen, pretrained XL-LEXEME encoder, one pooled distance scale for
 all words, a small minimum cluster size, and settings chosen on the nine non-test words of each fold.
 Model~2 reaches 0.815 on 1a, 0.556 on 1b and 0.636 on Subtask 2, above every baseline and above
 Model~1 on all three subtasks. Its 1a score is significantly higher than one cluster per word, the
@@ -70,8 +70,8 @@ clear about the cause: on average 5.4 of the 10 words collapsed to a single clus
 rare senses were merged into other senses, and the change information that the vectors did carry
 (APD $\rho=0.523$) was lost in the clustering (JSD $\rho=0.208$).
 
-Alongside Model~1 the team had prepared a plan for a second model, to be used if the fine-tuned
-encoder did not beat the baselines. \textbf{Model~2} keeps the parts of the pipeline that the
+As a fallback we had kept the strongest system of our earlier experiments, the released XL-LEXEME
+encoder. After Model~1 was evaluated, we developed it into \textbf{Model~2}, which keeps the parts of the pipeline that the
 analysis did not blame and replaces the rest: it uses the frozen XL-LEXEME encoder, which was already
 the strongest system in our Assignment~1 exploration, and it reworks the clustering so that small
 senses survive and the cluster sizes of different words are comparable. Model~2 was evaluated with the
@@ -357,7 +357,7 @@ Frozen XLM-R base (layer 8) & 1 & 0.735 & 0.496 & 0.442 \\
 Model 1 (fine-tuned XLM-R base) & 5 & $0.716\pm0.022$ & $0.208\pm0.280$ & $0.465\pm0.055$ \\
 Model 2.0 (XL-LEXEME, Model 1 selection rule) & 1 & 0.773 & 0.446 & 0.545 \\
 \textbf{Model 2 (final)} & 1 & \best{0.815} & \best{0.556} & \best{0.636} \\
-\quad 95\% interval over words & & [0.735, 0.888] & [0.326, 0.711] & [0.516, 0.773] \\
+\quad 95\% interval over words & & [0.735, 0.888] & [0.326, 0.711] & [0.526, 0.759] \\
 \bottomrule
 \end{tabular}
 \caption{Main results on the ten Swedish development words (nested leave-one-word-out, official

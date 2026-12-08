@@ -6,6 +6,9 @@ Semantic change across multiple time period
 error analysis -> tables), the expected outputs, the pinned package versions
 ([`requirements-lock.txt`](requirements-lock.txt)), the data and split, and where the
 checkpoints and vectors are. Protocol changes: [`DEVIATIONS.md`](DEVIATIONS.md).
+The paper reports two systems: Model 1 (fine-tuned XLM-R base, sections below) and the final
+Model 2 (frozen XL-LEXEME with pooled sense clustering, [`MODEL2.md`](MODEL2.md); all runs in
+[`EXPERIMENTS.md`](EXPERIMENTS.md); REPRODUCE.md step 10).
 The sections below document each part of the code as it was added (Assignments 1-3).
 
 FOR DATA LOADING:
