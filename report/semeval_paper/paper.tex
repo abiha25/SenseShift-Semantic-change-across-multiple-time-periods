@@ -9,6 +9,7 @@
 \usepackage{booktabs,tabularx}
 \usepackage{graphicx}
 \usepackage{url}
+\usepackage[section]{placeins}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[numbers,sort&compress]{natbib}
@@ -156,7 +157,7 @@ in both eras, four only in modern and one only in historical periods, which give
 pairs. The test set (132 words in six languages) is released without labels in January 2027 and
 scored only on Codabench, so every number in this paper is a local development score.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lcrcrrr}
 \toprule
@@ -301,7 +302,7 @@ clearly above its shuffle control (on average 0.180 vs.\ 0.208): Model~1's 1b sc
 explained by its cluster sizes. From the same vectors, APD ranks period pairs better than the
 cluster-based JSD (0.523 vs.\ 0.208), so the vectors carry change information that the clusters lose.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/fig_seed_variation.pdf}
 \caption{Model~1: score of every seed (line: mean; grey: $\pm$ one standard deviation). Seed 87
@@ -322,7 +323,7 @@ Training is not clearly better than the frozen encoder run through the same pipe
 $p=0.094$). Given Model~1's own 1b standard deviation of 0.280, we treat every difference except
 K-means as within seed variance.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llcccl}
@@ -349,7 +350,7 @@ significant; ``mixed signs'': helps one metric and hurts another.}
 \label{tab:ablation}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/fig_ablation_effects.pdf}
 \caption{Ablation minus Model~1 on the same seeds. Circle: mean difference; ticks: individual seeds;
@@ -401,7 +402,7 @@ average-linkage clustering with settings chosen on the nine non-test words) and 
 it blamed. It has no trained parameters: everything that is chosen is a setting, and every setting
 for a test word is chosen on the other nine words (Figure~\ref{fig:m2-arch}).
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
@@ -476,7 +477,7 @@ drop by more than 0.02.
 \section{Results}
 \label{sec:results}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lcccc}
 \toprule
@@ -503,7 +504,7 @@ available yet: the test data are released in January 2027.}
 Table~\ref{tab:main} gives every system on the same split and scorer. Model~2 has the best score on
 all three subtasks, and only the two XL-LEXEME systems are above one cluster per word on 1a.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lccc}
@@ -549,7 +550,7 @@ on \emph{suga} (+0.284), the word with 12 gold senses, and \emph{motiv} (+0.171)
 dominated by one sense (\emph{fru}, \emph{fröken}, \emph{förort}, \emph{kvinna}) are kept as one
 cluster. By era, 1a is 0.780 on historical usages and 0.859 on modern ones.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lcccccc}
 \toprule
